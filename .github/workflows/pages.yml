@@ -2,6 +2,10 @@ name: deploy site
 on:
   push: { branches: [main] }
   workflow_dispatch:
+  # Data bots push with GITHUB_TOKEN, which does not trigger push workflows, so redeploy after each data run.
+  workflow_run:
+    workflows: ["data (leaderboards + API prices)"]
+    types: [completed]
 permissions:
   contents: read
   pages: write

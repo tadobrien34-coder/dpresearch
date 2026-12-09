@@ -26,6 +26,6 @@ jobs:
           git config user.name "dpresearch data bot"; git config user.email "actions@users.noreply.github.com"
           git add data/raw
           if ! git diff --cached --quiet; then
-            git commit -q -m "data: leaderboards + API prices $(date -u +%F) [skip ci]"
+            git commit -q -m "data: leaderboards + API prices $(date -u +%F)"
             for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
           fi
