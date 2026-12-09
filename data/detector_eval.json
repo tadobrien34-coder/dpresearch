@@ -1,0 +1,44 @@
+{
+ "version": "1.0.0",
+ "updated": "2026-12-09",
+ "change_rule": "Rebuilt and recalibrated only in MONTHLY runs (WEEKLY adds spot checks to history). Every change is logged in change_log.",
+ "uncertain_rule": {
+  "band": [
+   0.35,
+   0.65
+  ],
+  "weak_calibration": "bin n < 30, or 95% interval wider than 0.40, or modality not_evaluated: the result is shown as UNCERTAIN regardless of the score."
+ },
+ "models": {
+  "image": "onnx-community/ai-image-detection-ONNX",
+  "text_classifier": "onnx-community/roberta-base-openai-detector-ONNX",
+  "text_lm": "Xenova/distilgpt2"
+ },
+ "modalities": {
+  "text": {
+   "status": "not_evaluated",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null
+  },
+  "image": {
+   "status": "not_evaluated",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null
+  },
+  "video": {
+   "status": "not_evaluated",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null
+  }
+ },
+ "history": [],
+ "change_log": [
+  {
+   "date": "2026-12-09",
+   "change": "Initial file: no evaluation yet, so every result is UNCERTAIN until the first MONTHLY evaluation."
+  }
+ ]
+}

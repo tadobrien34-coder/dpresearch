@@ -1,0 +1,40 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Logged predictions (data/predictions.json); entries are append-only",
+ "type": "object",
+ "required": [
+  "updated",
+  "predictions"
+ ],
+ "properties": {
+  "predictions": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "made",
+     "statement",
+     "probability",
+     "resolve_by",
+     "status"
+    ],
+    "properties": {
+     "probability": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "status": {
+      "enum": [
+       "open",
+       "right",
+       "wrong",
+       "void"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

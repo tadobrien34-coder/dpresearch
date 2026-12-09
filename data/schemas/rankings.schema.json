@@ -1,0 +1,266 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AI rankings snapshot (data/rankings/<date>.json)",
+ "type": "object",
+ "required": [
+  "date",
+  "models",
+  "labs",
+  "method_version"
+ ],
+ "properties": {
+  "date": {
+   "type": "string",
+   "format": "date"
+  },
+  "method_version": {
+   "type": "string"
+  },
+  "models": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "rank",
+     "prev_rank",
+     "movement",
+     "model",
+     "composite_score",
+     "inputs",
+     "cost",
+     "training_compute"
+    ],
+    "properties": {
+     "rank": {
+      "type": "integer",
+      "minimum": 1
+     },
+     "prev_rank": {
+      "type": [
+       "integer",
+       "null"
+      ]
+     },
+     "movement": {
+      "type": "string",
+      "pattern": "^(NEW|–|▲\\d+|▼\\d+)$"
+     },
+     "model": {
+      "type": "string"
+     },
+     "lab": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "modality": {
+      "enum": [
+       null,
+       "text",
+       "image",
+       "video",
+       "audio",
+       "multimodal"
+      ]
+     },
+     "release_date": {
+      "type": [
+       "string",
+       "null"
+      ]
+     },
+     "composite_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1
+     },
+     "inputs": {
+      "type": "object",
+      "properties": {
+       "arena_elo": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "required": [
+           "value",
+           "source",
+           "date"
+          ],
+          "properties": {
+           "value": {},
+           "source": {
+            "type": "string",
+            "pattern": "^https?://"
+           },
+           "date": {
+            "type": "string"
+           }
+          }
+         }
+        ]
+       },
+       "aa_intelligence_index": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "required": [
+           "value",
+           "source",
+           "date"
+          ],
+          "properties": {
+           "value": {},
+           "source": {
+            "type": "string",
+            "pattern": "^https?://"
+           },
+           "date": {
+            "type": "string"
+           }
+          }
+         }
+        ]
+       },
+       "openrouter_token_share": {
+        "oneOf": [
+         {
+          "type": "null"
+         },
+         {
+          "type": "object",
+          "required": [
+           "value",
+           "source",
+           "date"
+          ],
+          "properties": {
+           "value": {},
+           "source": {
+            "type": "string",
+            "pattern": "^https?://"
+           },
+           "date": {
+            "type": "string"
+           }
+          }
+         }
+        ]
+       }
+      }
+     },
+     "log_perplexity": {},
+     "cost": {
+      "oneOf": [
+       {
+        "const": "not published"
+       },
+       {
+        "type": "object",
+        "required": [
+         "in",
+         "out",
+         "source"
+        ]
+       }
+      ]
+     },
+     "training_compute": {
+      "oneOf": [
+       {
+        "const": "not disclosed"
+       },
+       {
+        "type": "object",
+        "required": [
+         "flop",
+         "source"
+        ]
+       }
+      ]
+     },
+     "recent": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "link": {
+        "type": "string",
+        "pattern": "^https?://"
+       }
+      }
+     }
+    }
+   }
+  },
+  "labs": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "rank",
+     "prev_rank",
+     "movement",
+     "lab",
+     "flagship_model",
+     "flagship_model_rank",
+     "reported_users"
+    ],
+    "properties": {
+     "reported_users": {
+      "oneOf": [
+       {
+        "const": "not published"
+       },
+       {
+        "type": "object",
+        "required": [
+         "value",
+         "source",
+         "date"
+        ],
+        "properties": {
+         "value": {},
+         "source": {
+          "type": "string",
+          "pattern": "^https?://"
+         },
+         "date": {
+          "type": "string"
+         }
+        }
+       }
+      ]
+     },
+     "recent": {
+      "type": [
+       "object",
+       "null"
+      ],
+      "properties": {
+       "text": {
+        "type": "string",
+        "maxLength": 200
+       },
+       "link": {
+        "type": "string",
+        "pattern": "^https?://"
+       }
+      }
+     }
+    }
+   }
+  }
+ }
+}

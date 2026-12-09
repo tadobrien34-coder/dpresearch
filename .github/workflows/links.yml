@@ -1,0 +1,18 @@
+name: link check
+on:
+  schedule:
+    - cron: "30 13 * * *"  # 07:30 Central (CST), after the papers are published
+  workflow_dispatch:
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install requests
+      - run: python scripts/check_links.py --external | tee links_report.json
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: links-report, path: links_report.json }

@@ -1,0 +1,82 @@
+{
+  "version": "1.0.0",
+  "updated": "2026-12-09",
+  "change_rule": "Edited only in MONTHLY runs; every change is appended to change_log with date, field, old, new and reason.",
+  "change_log": [
+    {"date": "2026-12-09", "field": "*", "old": null, "new": "1.0.0", "reason": "Initial method (build brief, agreed with Tad Dec 9 2026)."}
+  ],
+  "ranking": {
+    "inputs": {
+      "arena_elo": {"weight": 0.4, "direction": "higher_better", "source_key": "lmarena"},
+      "aa_intelligence_index": {"weight": 0.4, "direction": "higher_better", "source_key": "artificial_analysis"},
+      "openrouter_token_share": {"weight": 0.2, "direction": "higher_better", "source_key": "openrouter_rankings", "transform": "log"}
+    },
+    "normalization": "Percentile rank among models that have the input (0 = worst, 1 = best), computed per snapshot.",
+    "composite": "Weighted mean of the available normalized inputs; weights renormalized over available inputs.",
+    "min_inputs_to_score": 1,
+    "coverage_flag": "Models scored on fewer than 2 inputs are flagged low_coverage and shown with a grey marker.",
+    "display_top": 100,
+    "labs": {
+      "rank_by": "Best composite_score among the lab's models (its flagship).",
+      "display_top": 100
+    },
+    "movement": {"up": "green ▲n", "down": "red ▼n", "same": "grey –", "new": "blue NEW"}
+  },
+  "sources": {
+    "openrouter_models": {
+      "url": "https://openrouter.ai/api/v1/models",
+      "auth": null,
+      "provides": ["price_in_usd_per_1m", "price_out_usd_per_1m", "context_length"],
+      "status": "public API; field names checked by the parser, not yet by a live run from this repo"
+    },
+    "artificial_analysis": {
+      "url": "https://artificialanalysis.ai/api/v2/data/llms/models",
+      "auth": {"header": "x-api-key", "secret": "AA_API_KEY"},
+      "provides": ["aa_intelligence_index"],
+      "status": "[unverified] endpoint and fields; the parser is tolerant and records misses in data/raw/_status.json"
+    },
+    "lmarena": {
+      "url": null,
+      "provides": ["arena_elo"],
+      "status": "No stable public API confirmed at build time. The first WEEKLY run sets the URL here (MONTHLY-only rule waived for filling a null source, logged in change_log)."
+    },
+    "openrouter_rankings": {
+      "url": null,
+      "provides": ["openrouter_token_share"],
+      "status": "No public API confirmed at build time; same rule as lmarena."
+    }
+  },
+  "bpb": {
+    "unit": "bits per byte (BPB) of UTF-8 text",
+    "corpus": {
+      "id": "pile_test",
+      "name": "The Pile, test split",
+      "why": "Fixed, public, byte-level comparable across tokenizers; the corpus most often reported for open models' language-modeling loss.",
+      "accepted_alternates": [],
+      "note": "A value on another corpus is never mixed in. If fewer than 8 verified points exist on this corpus, the estimator reports insufficient data."
+    },
+    "conversion": {
+      "from_nats_per_token": "bpb = loss_nats_per_token * n_tokens / (n_bytes * ln 2)",
+      "from_bits_per_token": "bpb = loss_bits_per_token * n_tokens / n_bytes",
+      "requires": "the tokenizer's tokens-per-byte ratio on the same corpus, from the same source"
+    },
+    "status_rules": {
+      "VERIFIED": "Published, convertible to BPB on the corpus, for this exact model version, and under 6 months old.",
+      "STALE": "6 months or older, or the model was updated since. Show the old value + date; the estimate's CI is the main number.",
+      "ESTIMATED": "Point + 95% CI from the scaling fit (or the benchmark->BPB map when compute is undisclosed).",
+      "INSUFFICIENT": "Fewer than 8 verified points: no estimate is published."
+    },
+    "stale_after_days": 182
+  },
+  "estimator": {
+    "model": "L(C) = E + A * C^(-alpha), C = training compute in FLOP",
+    "fit": "Nonlinear least squares on verified points with disclosed compute; x = C / 1e21 for conditioning.",
+    "fallback": "benchmark->BPB map: ordinary least squares of BPB on the aa_intelligence_index, fitted on verified points that have both.",
+    "ci": "95% percentile interval from a seeded bootstrap over verified points (resample points with replacement, refit).",
+    "bootstrap_samples": 1000,
+    "seed": 20261209,
+    "min_verified_points": 8,
+    "refit_modes": ["WEEKLY", "MONTHLY"],
+    "daily_rule": "DAILY reuses data/bpb/fit.json (stored bootstrap parameter draws) and never refits."
+  }
+}

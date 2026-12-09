@@ -1,0 +1,86 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "CEO & leader statements (data/statements.json)",
+ "type": "object",
+ "required": [
+  "updated",
+  "statements"
+ ],
+ "properties": {
+  "updated": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "statements": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "speaker",
+     "role",
+     "setting",
+     "kind",
+     "text",
+     "topics",
+     "link"
+    ],
+    "properties": {
+     "date": {
+      "type": "string"
+     },
+     "speaker": {
+      "type": "string"
+     },
+     "role": {
+      "type": "string"
+     },
+     "setting": {
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "quote",
+       "paraphrase"
+      ]
+     },
+     "text": {
+      "type": "string",
+      "maxLength": 400
+     },
+     "topics": {
+      "type": "array",
+      "items": {
+       "enum": [
+        "timelines",
+        "safety",
+        "openness",
+        "regulation",
+        "compute",
+        "jobs",
+        "other"
+       ]
+      }
+     },
+     "position": {
+      "type": "object",
+      "description": "Optional coded stance per topic for the shift tracker, e.g. {\"timelines\": \"AGI by 2027\"}"
+     },
+     "link": {
+      "type": "string",
+      "pattern": "^https?://"
+     },
+     "link_kind": {
+      "enum": [
+       "video",
+       "transcript",
+       "primary_text"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

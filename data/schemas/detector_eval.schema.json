@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Detector evaluation (data/detector_eval.json)",
+ "type": "object",
+ "required": [
+  "version",
+  "updated",
+  "modalities",
+  "history",
+  "change_log"
+ ],
+ "properties": {
+  "modalities": {
+   "type": "object",
+   "additionalProperties": {
+    "type": "object",
+    "required": [
+     "status",
+     "metrics",
+     "calibration"
+    ],
+    "properties": {
+     "status": {
+      "enum": [
+       "not_evaluated",
+       "evaluated"
+      ]
+     },
+     "metrics": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "accuracy",
+         "false_positive_rate",
+         "auroc",
+         "test_date",
+         "n_ai",
+         "n_human"
+        ]
+       }
+      ]
+     },
+     "calibration": {
+      "oneOf": [
+       {
+        "type": "null"
+       },
+       {
+        "type": "object",
+        "required": [
+         "method",
+         "bins"
+        ],
+        "properties": {
+         "bins": {
+          "type": "array",
+          "items": {
+           "type": "object",
+           "required": [
+            "lo",
+            "hi",
+            "n",
+            "n_ai"
+           ]
+          }
+         }
+        }
+       }
+      ]
+     }
+    }
+   }
+  },
+  "history": {
+   "type": "array"
+  },
+  "change_log": {
+   "type": "array"
+  }
+ }
+}

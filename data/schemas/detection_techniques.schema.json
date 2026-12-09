@@ -1,0 +1,85 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Detection technique tracker (data/detection/techniques.json)",
+ "type": "object",
+ "required": [
+  "updated",
+  "techniques"
+ ],
+ "properties": {
+  "updated": {
+   "type": [
+    "string",
+    "null"
+   ]
+  },
+  "techniques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "id",
+     "name",
+     "category",
+     "how_it_works",
+     "published_accuracy",
+     "weaknesses",
+     "adoption",
+     "sources",
+     "last_change"
+    ],
+    "properties": {
+     "category": {
+      "enum": [
+       "watermark",
+       "content_credentials",
+       "statistical_text",
+       "image_video_forensics",
+       "captcha_bot_detection",
+       "platform_labeling"
+      ]
+     },
+     "published_accuracy": {
+      "type": "object",
+      "required": [
+       "text",
+       "source"
+      ]
+     },
+     "weaknesses": {
+      "type": "array",
+      "items": {
+       "type": "object",
+       "required": [
+        "text",
+        "source"
+       ]
+      }
+     },
+     "adoption": {
+      "type": "object",
+      "required": [
+       "text",
+       "source"
+      ]
+     },
+     "sources": {
+      "type": "array",
+      "items": {
+       "type": "string",
+       "pattern": "^https?://"
+      },
+      "minItems": 1
+     },
+     "last_change": {
+      "type": "object",
+      "required": [
+       "date",
+       "text"
+      ]
+     }
+    }
+   }
+  }
+ }
+}

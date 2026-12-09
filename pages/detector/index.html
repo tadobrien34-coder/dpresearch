@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'; connect-src 'self' https://cdn.jsdelivr.net https://huggingface.co https://*.huggingface.co https://*.hf.co blob: data:; img-src 'self' blob: data:; media-src 'self' blob:; worker-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<title>AI detector · dpresearch</title>
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<header class="site"><a class="brand" href="../../#detector">dpresearch</a><span class="tag">AI detector · runs in your browser · <a href="../detection/">Detection research</a></span></header>
+<main tabindex="-1">
+<h1>Is this AI-made?</h1>
+<p class="q">Can this file or text be told apart from human work, and how sure can we be?</p>
+<p class="upd" id="upd"></p>
+<p class="banner">Private by design: your text and files are processed on this device and are never uploaded. The first run downloads the open-weight models from the CDN; no input is sent with those requests.</p>
+<form id="form" class="card" novalidate>
+  <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="note">What are you checking?</legend>
+    <label><input type="radio" name="kind" value="text" checked> Text</label>&nbsp;&nbsp;
+    <label><input type="radio" name="kind" value="image"> Image</label>&nbsp;&nbsp;
+    <label><input type="radio" name="kind" value="video"> Video (frames sampled)</label></fieldset>
+  <div id="textwrap"><label for="text">Text</label><textarea id="text" rows="8" style="width:100%" placeholder="Paste at least a few sentences"></textarea></div>
+  <div id="filewrap" hidden><label for="file">File</label> <input type="file" id="file"></div>
+  <p id="caveat" class="caveat"></p>
+  <button type="submit">Check</button> <span class="note" id="status" role="status"></span>
+</form>
+<div id="out"></div>
+<section class="card"><h2>How it works</h2>
+<ul>
+<li><b>Content credentials and metadata</b> (all files): looks for a C2PA manifest, IPTC/XMP "digital source type", generator text chunks and tool names.</li>
+<li><b>Open-weight classifiers</b>: an image classifier for images and sampled video frames; a text classifier plus perplexity and burstiness from a small language model, all run in the browser with ONNX.</li>
+<li><b>Calibration</b>: the raw score is mapped to the share of AI items with that score in our latest test set, with a 95% interval. Where calibration is weak, or before the first evaluation, the result is "uncertain".</li>
+</ul>
+<p class="note">Method and accuracy history: <a href="../../#method">Method</a> · <a href="../../data/detector_eval.json">detector_eval.json</a></p></section>
+</main>
+<script type="module" src="../../assets/detector.js"></script>
+</body>
+</html>

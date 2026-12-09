@@ -1,0 +1,20 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "Raw snapshot written by an Action (data/raw/<kind>/<date>/<source>.json)",
+ "type": "object",
+ "required": [
+  "source",
+  "url",
+  "fetched",
+  "rows"
+ ],
+ "properties": {
+  "url": {
+   "type": "string",
+   "pattern": "^https?://"
+  },
+  "rows": {
+   "type": "array"
+  }
+ }
+}

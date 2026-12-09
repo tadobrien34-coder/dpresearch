@@ -1,0 +1,56 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "title": "AI safety tracker (data/safety.json)",
+ "type": "object",
+ "required": [
+  "updated",
+  "incidents",
+  "frameworks",
+  "legislation"
+ ],
+ "properties": {
+  "legislation": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "name",
+     "jurisdiction",
+     "status",
+     "status_date",
+     "official_link"
+    ],
+    "properties": {
+     "official_link": {
+      "type": "string",
+      "pattern": "^https?://"
+     }
+    }
+   }
+  },
+  "incidents": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "date",
+     "summary",
+     "source"
+    ]
+   }
+  },
+  "frameworks": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "required": [
+     "lab",
+     "name",
+     "version",
+     "date",
+     "link"
+    ]
+   }
+  }
+ }
+}

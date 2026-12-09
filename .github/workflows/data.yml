@@ -1,0 +1,31 @@
+name: data (leaderboards + API prices)
+# Writes data/raw/leaderboards/<date>/ and data/raw/api_prices/<date>/ at no Claude cost, before the 3:47 AM Central run.
+on:
+  schedule:
+    - cron: "15 8 * * *"   # 02:15 Central (CST); 03:15 during CDT
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python scripts/fetch_leaderboards.py
+        env:
+          AA_API_KEY: ${{ secrets.AA_API_KEY }}
+      - run: python scripts/fetch_api_prices.py
+      - run: python scripts/validate_data.py
+      - name: Commit snapshots
+        run: |
+          git config user.name "dpresearch data bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/raw
+          if ! git diff --cached --quiet; then
+            git commit -q -m "data: leaderboards + API prices $(date -u +%F) [skip ci]"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi
