@@ -23,7 +23,25 @@ def test_null_source_is_skipped_and_recorded(tmp_path, monkeypatch):
     monkeypatch.setattr(fetchlib, "ROOT", tmp_path)
     monkeypatch.setattr(lb, "record_status", lambda n, ok, d: fetchlib.record_status(n, ok, d, root=tmp_path))
     monkeypatch.delenv("AA_API_KEY", raising=False)
+    monkeypatch.setattr(lb, "get_bytes", lambda url, **k: (_ for _ in ()).throw(RuntimeError("offline test")))
     assert lb.main() == 0
     st = json.loads((tmp_path / "data/raw/_status.json").read_text())
-    assert st["leaderboards/lmarena"]["ok"] is False and "no URL" in st["leaderboards/lmarena"]["detail"]
+    assert st["leaderboards/openrouter_rankings"]["ok"] is False and "no URL" in st["leaderboards/openrouter_rankings"]["detail"]
     assert "missing secret AA_API_KEY" in st["leaderboards/artificial_analysis"]["detail"]
+
+
+def test_lmarena_parquet_keeps_overall_at_newest_date():
+    import io
+    import pandas as pd
+    df = pd.DataFrame({"model_name": ["A", "B", "C", "D"], "organization": ["x", "y", "z", "w"],
+                       "rating": [1500.0, 1400.0, 1300.0, 1200.0], "category": ["overall", "overall", "overall", "coding"],
+                       "leaderboard_publish_date": ["2026-12-01", "2026-12-08", "2026-12-08", "2026-12-08"]})
+    buf = io.BytesIO(); df.to_parquet(buf)
+    rows = lb.parse_lmarena_parquet(buf.getvalue())
+    assert [r["model"] for r in rows] == ["B", "C"] and rows[0]["arena_elo"] == 1400.0
+
+
+def test_paged_fetch_follows_has_more(monkeypatch):
+    pages = {1: {"data": [{"name": "a"}], "pagination": {"has_more": True}}, 2: {"data": [{"name": "b"}], "pagination": {"has_more": False}}}
+    monkeypatch.setattr(lb, "get_json", lambda url, h=None, **k: pages[int(url.rsplit("=", 1)[1])])
+    assert lb.get_paged("https://x/y", {})["data"] == [{"name": "a"}, {"name": "b"}]

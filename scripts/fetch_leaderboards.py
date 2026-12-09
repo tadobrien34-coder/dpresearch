@@ -8,7 +8,7 @@ from __future__ import annotations
 import json
 import sys
 
-from fetchlib import ROOT, get_json, now, record_status, secret, write_snapshot
+from fetchlib import ROOT, UA, get_json, now, record_status, secret, write_snapshot
 
 
 def _first(d: dict, *keys):
@@ -37,6 +37,54 @@ def parse_artificial_analysis(raw) -> list[dict]:
     return rows
 
 
+def parse_lmarena_parquet(content: bytes) -> list[dict]:
+    """LMArena leaderboard-dataset, text/latest: keep category 'overall' at the newest leaderboard_publish_date."""
+    import io
+
+    import pandas as pd
+
+    df = pd.read_parquet(io.BytesIO(content))
+    need = {"model_name", "rating", "category", "leaderboard_publish_date"}
+    if not need <= set(df.columns):
+        raise RuntimeError(f"schema changed: columns {sorted(df.columns)[:12]}")
+    df = df[df["category"] == "overall"]
+    if df.empty:
+        raise RuntimeError("no rows with category 'overall'")
+    df = df[df["leaderboard_publish_date"] == df["leaderboard_publish_date"].max()]
+    return [{"model": str(r.model_name), "lab": (getattr(r, "organization", None) or None), "arena_elo": float(r.rating),
+             "publish_date": str(r.leaderboard_publish_date)} for r in df.itertuples()]
+
+
+def get_bytes(url: str, tries: int = 3, timeout: int = 120) -> bytes:
+    import time
+
+    import requests
+
+    last = None
+    for i in range(tries):
+        try:
+            r = requests.get(url, headers={"User-Agent": UA}, timeout=timeout)
+            if r.status_code == 200:
+                return r.content
+            last = f"HTTP {r.status_code}"
+        except Exception as e:
+            last = repr(e)[:200]
+        time.sleep(2 * (i + 1))
+    raise RuntimeError(last)
+
+
+def get_paged(url: str, headers: dict, max_pages: int = 20):
+    """Follow ?page=N while pagination.has_more; returns {'data': [...all items...]}."""
+    items, page = [], 1
+    while page <= max_pages:
+        raw = get_json(f"{url}?page={page}", headers)
+        items += raw.get("data", []) if isinstance(raw, dict) else raw
+        if not (isinstance(raw, dict) and (raw.get("pagination") or {}).get("has_more")):
+            break
+        page += 1
+    return {"data": items}
+
+
 def parse_generic(raw, metric: str) -> list[dict]:
     """For sources set later by a WEEKLY run: expects a list of {model, lab, value} or {name, organization, score}."""
     items = raw.get("data", raw) if isinstance(raw, dict) else raw
@@ -51,7 +99,7 @@ def parse_generic(raw, metric: str) -> list[dict]:
 
 PARSERS = {
     "artificial_analysis": parse_artificial_analysis,
-    "lmarena": lambda raw: parse_generic(raw, "arena_elo"),
+    "lmarena": lambda raw: parse_generic(raw, "arena_elo"),  # parquet path handled in main()
     "openrouter_rankings": lambda raw: parse_generic(raw, "openrouter_token_share"),
 }
 
@@ -72,8 +120,11 @@ def main() -> int:
                 continue
             headers[src["auth"]["header"]] = key
         try:
-            raw = get_json(src["url"], headers)
-            rows = parse(raw)
+            if src.get("format") == "parquet":
+                rows = parse_lmarena_parquet(get_bytes(src["url"]))
+            else:
+                raw = get_paged(src["url"], headers) if src.get("paginated") else get_json(src["url"], headers)
+                rows = parse(raw)
             if not rows:
                 raise RuntimeError("parsed 0 rows (schema changed?)")
             write_snapshot("leaderboards", name, {"source": name, "url": src["url"], "fetched": now(), "rows": rows})

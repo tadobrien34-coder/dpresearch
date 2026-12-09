@@ -3,13 +3,46 @@
   "updated": "2026-12-09",
   "change_rule": "Edited only in MONTHLY runs; every change is appended to change_log with date, field, old, new and reason.",
   "change_log": [
-    {"date": "2026-12-09", "field": "*", "old": null, "new": "1.0.0", "reason": "Initial method (build brief, agreed with Tad Dec 9 2026)."}
+    {
+      "date": "2026-12-09",
+      "field": "*",
+      "old": null,
+      "new": "1.0.0",
+      "reason": "Initial method (build brief, agreed with Tad Dec 9 2026)."
+    },
+    {
+      "date": "2026-12-09",
+      "field": "sources.artificial_analysis.url",
+      "old": "https://artificialanalysis.ai/api/v2/data/llms/models",
+      "new": "https://artificialanalysis.ai/api/v2/language/models/free",
+      "reason": "Old path returned HTTP 410; current docs list the free-tier path. Approved by Tad in chat (DAILY run, Dec 9 2026)."
+    },
+    {
+      "date": "2026-12-09",
+      "field": "sources.lmarena.url",
+      "old": null,
+      "new": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "reason": "Official public dataset confirmed from the dataset page and HF file tree; fills a null source. Approved by Tad in chat (DAILY run, Dec 9 2026)."
+    }
   ],
   "ranking": {
     "inputs": {
-      "arena_elo": {"weight": 0.4, "direction": "higher_better", "source_key": "lmarena"},
-      "aa_intelligence_index": {"weight": 0.4, "direction": "higher_better", "source_key": "artificial_analysis"},
-      "openrouter_token_share": {"weight": 0.2, "direction": "higher_better", "source_key": "openrouter_rankings", "transform": "log"}
+      "arena_elo": {
+        "weight": 0.4,
+        "direction": "higher_better",
+        "source_key": "lmarena"
+      },
+      "aa_intelligence_index": {
+        "weight": 0.4,
+        "direction": "higher_better",
+        "source_key": "artificial_analysis"
+      },
+      "openrouter_token_share": {
+        "weight": 0.2,
+        "direction": "higher_better",
+        "source_key": "openrouter_rankings",
+        "transform": "log"
+      }
     },
     "normalization": "Percentile rank among models that have the input (0 = worst, 1 = best), computed per snapshot.",
     "composite": "Weighted mean of the available normalized inputs; weights renormalized over available inputs.",
@@ -20,30 +53,50 @@
       "rank_by": "Best composite_score among the lab's models (its flagship).",
       "display_top": 100
     },
-    "movement": {"up": "green ▲n", "down": "red ▼n", "same": "grey –", "new": "blue NEW"}
+    "movement": {
+      "up": "green ▲n",
+      "down": "red ▼n",
+      "same": "grey –",
+      "new": "blue NEW"
+    }
   },
   "sources": {
     "openrouter_models": {
       "url": "https://openrouter.ai/api/v1/models",
       "auth": null,
-      "provides": ["price_in_usd_per_1m", "price_out_usd_per_1m", "context_length"],
+      "provides": [
+        "price_in_usd_per_1m",
+        "price_out_usd_per_1m",
+        "context_length"
+      ],
       "status": "public API; field names checked by the parser, not yet by a live run from this repo"
     },
     "artificial_analysis": {
-      "url": "https://artificialanalysis.ai/api/v2/data/llms/models",
-      "auth": {"header": "x-api-key", "secret": "AA_API_KEY"},
-      "provides": ["aa_intelligence_index"],
-      "status": "[unverified] endpoint and fields; the parser is tolerant and records misses in data/raw/_status.json"
+      "url": "https://artificialanalysis.ai/api/v2/language/models/free",
+      "auth": {
+        "header": "x-api-key",
+        "secret": "AA_API_KEY"
+      },
+      "provides": [
+        "aa_intelligence_index"
+      ],
+      "status": "Free-tier endpoint per https://artificialanalysis.ai/api-reference (header x-api-key; ?page=N, pagination.has_more). Previous path /api/v2/data/llms/models returned HTTP 410 on 2026-12-09. Attribution required: https://artificialanalysis.ai/. Parser fields from the docs' example response; confirmed by a live run only when _status.json says ok.",
+      "paginated": true
     },
     "lmarena": {
-      "url": null,
-      "provides": ["arena_elo"],
-      "status": "No stable public API confirmed at build time. The first WEEKLY run sets the URL here (MONTHLY-only rule waived for filling a null source, logged in change_log)."
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+      "provides": [
+        "arena_elo"
+      ],
+      "status": "Official LMArena dataset on Hugging Face (cc-by-4.0), config text, split latest; columns model_name, organization, rating, rating_lower, rating_upper, vote_count, rank, category, leaderboard_publish_date (per the dataset page). Filtered to category 'overall' at the newest leaderboard_publish_date. [unverified] row schema until a live run says ok.",
+      "format": "parquet"
     },
     "openrouter_rankings": {
       "url": null,
-      "provides": ["openrouter_token_share"],
-      "status": "No public API confirmed at build time; same rule as lmarena."
+      "provides": [
+        "openrouter_token_share"
+      ],
+      "status": "Official endpoint GET https://openrouter.ai/api/v1/datasets/rankings-daily needs an OpenRouter API key (secret OPENROUTER_API_KEY, not yet set); CC BY 4.0, cite 'Source: OpenRouter (openrouter.ai/rankings)'. URL stays null until the key exists."
     }
   },
   "bpb": {
@@ -76,7 +129,10 @@
     "bootstrap_samples": 1000,
     "seed": 20261209,
     "min_verified_points": 8,
-    "refit_modes": ["WEEKLY", "MONTHLY"],
+    "refit_modes": [
+      "WEEKLY",
+      "MONTHLY"
+    ],
     "daily_rule": "DAILY reuses data/bpb/fit.json (stored bootstrap parameter draws) and never refits."
   }
 }
