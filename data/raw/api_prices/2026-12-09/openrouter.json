@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2026-12-09T18:31:18Z",
+ "fetched": "2026-12-09T23:26:52Z",
  "rows": [
   {
    "model_id": "google/gemini-nano-banana-3",
@@ -342,7 +342,7 @@
    "lab": "inclusionai",
    "price_in_usd_per_1m": 0.3,
    "price_out_usd_per_1m": 0.9,
-   "context_length": 262144,
+   "context_length": 1048576,
    "created": 1794591958
   },
   {
@@ -637,8 +637,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash-1017",
    "model": "DeepSeek: DeepSeek V4.1 Flash 1017",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.02,
-   "price_out_usd_per_1m": 0.2,
+   "price_in_usd_per_1m": 0.045,
+   "price_out_usd_per_1m": 0.25,
    "context_length": 1048576,
    "created": 1792225624
   },
@@ -1357,7 +1357,7 @@
    "model_id": "~z-ai/glm-flash-latest",
    "model": "Z.ai: GLM Flash Latest",
    "lab": "~z-ai",
-   "price_in_usd_per_1m": 0.0399,
+   "price_in_usd_per_1m": 0.0356,
    "price_out_usd_per_1m": 0.0784,
    "context_length": 1048576,
    "created": 1787817633
@@ -1384,8 +1384,8 @@
    "model_id": "z-ai/glm-5.3-flash",
    "model": "Z.ai: GLM 5.3 Flash",
    "lab": "z-ai",
-   "price_in_usd_per_1m": 0.042,
-   "price_out_usd_per_1m": 0.184,
+   "price_in_usd_per_1m": 0.105,
+   "price_out_usd_per_1m": 0.34,
    "context_length": 1048576,
    "created": 1787752741
   },
@@ -1502,7 +1502,7 @@
    "model": "Qwen: Qwen3.8 27B (TEE)",
    "lab": "qwen",
    "price_in_usd_per_1m": 0.034,
-   "price_out_usd_per_1m": 1.25,
+   "price_out_usd_per_1m": 1.44,
    "context_length": 262144,
    "created": 1786722910
   },
@@ -1753,8 +1753,8 @@
    "model_id": "thinkingmachines/inkling",
    "model": "Thinking Machines: Inkling",
    "lab": "thinkingmachines",
-   "price_in_usd_per_1m": 1.0,
-   "price_out_usd_per_1m": 4.05,
+   "price_in_usd_per_1m": 1.25,
+   "price_out_usd_per_1m": 5.0625,
    "context_length": 1048576,
    "created": 1784325956
   },
@@ -2050,8 +2050,8 @@
    "model_id": "nvidia/nemotron-3-ultra-550b-a55b",
    "model": "NVIDIA: Nemotron 3 Ultra",
    "lab": "nvidia",
-   "price_in_usd_per_1m": 0.6,
-   "price_out_usd_per_1m": 2.4,
+   "price_in_usd_per_1m": 0.3,
+   "price_out_usd_per_1m": 1.2,
    "context_length": 262144,
    "created": 1780551208
   },
@@ -2374,8 +2374,8 @@
    "model_id": "deepseek/deepseek-v4-pro",
    "model": "DeepSeek: DeepSeek V4 Pro 0423",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.74712,
-   "price_out_usd_per_1m": 1.5075,
+   "price_in_usd_per_1m": 0.62544,
+   "price_out_usd_per_1m": 1.578,
    "context_length": 1048576,
    "created": 1777000679
   },
@@ -2455,8 +2455,8 @@
    "model_id": "google/gemma-4-26b-a4b-it",
    "model": "Google: Gemma 4 26B A4B ",
    "lab": "google",
-   "price_in_usd_per_1m": 0.09,
-   "price_out_usd_per_1m": 0.27,
+   "price_in_usd_per_1m": 0.04455,
+   "price_out_usd_per_1m": 0.16335,
    "context_length": 262144,
    "created": 1775227989
   },
@@ -2473,7 +2473,7 @@
    "model_id": "google/gemma-4-26b-a4b-it:tee",
    "model": "Google: Gemma 4 26B A4B  (TEE)",
    "lab": "google",
-   "price_in_usd_per_1m": 0.0433,
+   "price_in_usd_per_1m": 0.0498,
    "price_out_usd_per_1m": 0.159,
    "context_length": 262144,
    "created": 1775227989
@@ -2482,8 +2482,8 @@
    "model_id": "google/gemma-4-31b-it",
    "model": "Google: Gemma 4 31B",
    "lab": "google",
-   "price_in_usd_per_1m": 0.2,
-   "price_out_usd_per_1m": 0.4,
+   "price_in_usd_per_1m": 0.1,
+   "price_out_usd_per_1m": 0.34,
    "context_length": 262144,
    "created": 1775148486
   },
@@ -2500,7 +2500,7 @@
    "model_id": "google/gemma-4-31b-it:tee",
    "model": "Google: Gemma 4 31B (TEE)",
    "lab": "google",
-   "price_in_usd_per_1m": 0.096,
+   "price_in_usd_per_1m": 0.1104,
    "price_out_usd_per_1m": 0.296,
    "context_length": 131072,
    "created": 1775148486
@@ -2662,8 +2662,8 @@
    "model_id": "qwen/qwen3.5-9b",
    "model": "Qwen: Qwen3.5-9B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.085,
-   "price_out_usd_per_1m": 0.125,
+   "price_in_usd_per_1m": 0.082,
+   "price_out_usd_per_1m": 0.121,
    "context_length": 262144,
    "created": 1773152396
   },
@@ -2753,7 +2753,7 @@
    "model": "Qwen: Qwen3.5-27B (TEE)",
    "lab": "qwen",
    "price_in_usd_per_1m": 0.18,
-   "price_out_usd_per_1m": 1.5,
+   "price_out_usd_per_1m": 1.725,
    "context_length": 262144,
    "created": 1772053810
   },
