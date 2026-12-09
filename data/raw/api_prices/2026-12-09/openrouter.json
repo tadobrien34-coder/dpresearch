@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2026-12-09T18:12:32Z",
+ "fetched": "2026-12-09T18:31:18Z",
  "rows": [
   {
    "model_id": "google/gemini-nano-banana-3",
@@ -2374,7 +2374,7 @@
    "model_id": "deepseek/deepseek-v4-pro",
    "model": "DeepSeek: DeepSeek V4 Pro 0423",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.75726,
+   "price_in_usd_per_1m": 0.74712,
    "price_out_usd_per_1m": 1.5075,
    "context_length": 1048576,
    "created": 1777000679
