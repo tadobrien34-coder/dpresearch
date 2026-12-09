@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2026-12-09T09:48:51Z",
+ "fetched": "2026-12-09T18:12:32Z",
  "rows": [
   {
    "model_id": "google/gemini-nano-banana-3",
@@ -628,8 +628,8 @@
    "model_id": "minimax/minimax-m3.1-flash",
    "model": "MiniMax: MiniMax M3.1 Flash",
    "lab": "minimax",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.6,
+   "price_in_usd_per_1m": 0.075,
+   "price_out_usd_per_1m": 0.3,
    "context_length": 1048576,
    "created": 1792379569
   },
@@ -1114,7 +1114,7 @@
    "model_id": "~deepseek/deepseek-pro-latest",
    "model": "DeepSeek: DeepSeek Pro Latest",
    "lab": "~deepseek",
-   "price_in_usd_per_1m": 0.2864,
+   "price_in_usd_per_1m": 0.1294,
    "price_out_usd_per_1m": 4.4,
    "context_length": 1048576,
    "created": 1789399174
@@ -1354,15 +1354,6 @@
    "created": 1788206780
   },
   {
-   "model_id": "tencent/hy4-preview",
-   "model": "Tencent: Hy4 preview",
-   "lab": "tencent",
-   "price_in_usd_per_1m": 0.834,
-   "price_out_usd_per_1m": 2.501,
-   "context_length": 1048576,
-   "created": 1787897375
-  },
-  {
    "model_id": "~z-ai/glm-flash-latest",
    "model": "Z.ai: GLM Flash Latest",
    "lab": "~z-ai",
@@ -1555,7 +1546,7 @@
    "model_id": "deepseek/deepseek-v4-pro-0813",
    "model": "DeepSeek: DeepSeek V4 Pro 0813",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.2864,
+   "price_in_usd_per_1m": 0.1294,
    "price_out_usd_per_1m": 4.4,
    "context_length": 1048576,
    "created": 1786549364
@@ -1654,8 +1645,8 @@
    "model_id": "deepseek/deepseek-v4-flash-0731",
    "model": "DeepSeek: DeepSeek V4 Flash 0731",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.0458,
-   "price_out_usd_per_1m": 0.27,
+   "price_in_usd_per_1m": 0.06,
+   "price_out_usd_per_1m": 0.18,
    "context_length": 1048576,
    "created": 1785478908
   },
@@ -1942,8 +1933,8 @@
    "model_id": "tencent/hy3",
    "model": "Tencent: Hy3",
    "lab": "tencent",
-   "price_in_usd_per_1m": 0.132,
-   "price_out_usd_per_1m": 0.528,
+   "price_in_usd_per_1m": 0.0825,
+   "price_out_usd_per_1m": 0.33,
    "context_length": 262144,
    "created": 1783344048
   },
@@ -2320,7 +2311,7 @@
    "model_id": "qwen/qwen3.6-35b-a3b",
    "model": "Qwen: Qwen3.6 35B A3B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.1,
+   "price_in_usd_per_1m": 0.12,
    "price_out_usd_per_1m": 0.9,
    "context_length": 262144,
    "created": 1777260255
@@ -2383,8 +2374,8 @@
    "model_id": "deepseek/deepseek-v4-pro",
    "model": "DeepSeek: DeepSeek V4 Pro 0423",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.89,
-   "price_out_usd_per_1m": 1.5069,
+   "price_in_usd_per_1m": 0.75726,
+   "price_out_usd_per_1m": 1.5075,
    "context_length": 1048576,
    "created": 1777000679
   },
@@ -2446,8 +2437,8 @@
    "model_id": "z-ai/glm-5.1",
    "model": "Z.ai: GLM 5.1",
    "lab": "z-ai",
-   "price_in_usd_per_1m": 1.4,
-   "price_out_usd_per_1m": 4.4,
+   "price_in_usd_per_1m": 0.9394,
+   "price_out_usd_per_1m": 2.9524,
    "context_length": 204800,
    "created": 1775578025
   },
