@@ -75,6 +75,20 @@ def build(root: pathlib.Path, day: str) -> dict:
     def canon(name):
         return aliases.get(norm(name), name)
 
+    # Lab names differ in case between sources ("Anthropic" vs "anthropic"): one display name per case-folded key,
+    # preferring a variant that is not all lower-case, then the most frequent.
+    _variants: dict = {}
+    for _inp, _cfg in spec["inputs"].items():
+        _snap = newest(root, "leaderboards", _cfg["source_key"], day)
+        for _r in (_snap or {}).get("rows", []):
+            if _r.get("lab"):
+                _variants.setdefault(str(_r["lab"]).strip().casefold(), {}).setdefault(str(_r["lab"]).strip(), 0)
+                _variants[str(_r["lab"]).strip().casefold()][str(_r["lab"]).strip()] += 1
+    lab_display = {k: sorted(v, key=lambda s: (s == s.lower(), -v[s], s))[0] for k, v in _variants.items()}
+
+    def canon_lab(x):
+        return lab_display.get(str(x).strip().casefold(), x) if x else x
+
     inputs_meta = {}
     for inp, cfg in spec["inputs"].items():
         snap = newest(root, "leaderboards", cfg["source_key"], day)
@@ -84,8 +98,8 @@ def build(root: pathlib.Path, day: str) -> dict:
         for r in snap["rows"]:
             if r.get(inp) is None:
                 continue
-            m = models.setdefault(canon(r["model"]), {"model": canon(r["model"]), "lab": r.get("lab"), "inputs": {}})
-            m["lab"] = m["lab"] or r.get("lab")
+            m = models.setdefault(canon(r["model"]), {"model": canon(r["model"]), "lab": canon_lab(r.get("lab")), "inputs": {}})
+            m["lab"] = m["lab"] or canon_lab(r.get("lab"))
             m["inputs"][inp] = {"value": r[inp], "source": snap["url"], "date": snap["fetched"][:10]}
 
     prices = newest(root, "api_prices", "openrouter", day)
