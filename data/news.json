@@ -1,4 +1,55 @@
 {
- "updated": null,
- "items": []
+ "updated": "2026-12-10",
+ "items": [
+  {
+   "date": "2026-12-09",
+   "summary": "Nvidia's 10-Q for the quarter ended 25 Oct 2026 is on EDGAR; management concludes disclosure controls were not effective and reports material weaknesses, while the board's investigation of CEO Jensen Huang continues.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Huang is scheduled to testify behind closed doors to the House Intelligence Committee on 10 Dec, his third Capitol Hill appearance in two weeks (reported 4 Dec; outcome not yet known).",
+   "source": "https://aiweekly.co/alerts/nvidias-huang-to-testify-in-closed-house-intel-hearing-dec-10"
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "At the Senate Banking hearing Huang said Nvidia would follow whatever export policy the government sets, and described new compliance roles and a chip-tracking tool.",
+   "source": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "Mistral began marking its outputs with a text watermark and signed C2PA metadata, with a public verifier; it publishes no detection or false-positive rates.",
+   "source": "https://mistral.ai/news/content-authenticity/"
+  },
+  {
+   "date": "2026-12-01",
+   "summary": "AWS and OpenAI announced joint engineering teams, up to $25M in credits, and approved-customer access to OpenAI's GPT-6 Cyber on Bedrock.",
+   "source": "https://www.geekwire.com/2026/sam-altman-makes-aws-cameo-as-amazon-and-openai-expand-cybersecurity-partnership/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Cohere released open Apache-2.0 speech models Transcribe 2 and a Nano version, reporting a 4.39% word error rate on seven English sets (vendor figure).",
+   "source": "https://cohere.com/blog/transcribe-2"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "NeurIPS gave its 2026 Sejnowski-Hinton Prize to the 2017 elastic-weight-consolidation paper on catastrophic forgetting.",
+   "source": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "WPP Media raised its 2026 global ad-growth forecast to 11% and projects generative-search ad revenue rising from $9.8B (2026) to $22.9B (2027); these are forecasts.",
+   "source": "https://www.wppmedia.com/is/news/report-this-year-next-year-end-of-year-2026"
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "Google's November roundup lists Gemini 4 Neon, Carbon and Hydrogen, Genie 4, AlphaGenome 2 and TPU 8tx/8i Max.",
+   "source": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "DatologyAI raised a $100M Series B at a $1B valuation, co-led by Bain Capital Ventures and NEA (per a digest and Investing.com).",
+   "source": "https://www.investing.com/news/stock-market-news/ai-data-startup-datology-raises-100-million-at-1-billion-valuation-5070305"
+  }
+ ]
 }

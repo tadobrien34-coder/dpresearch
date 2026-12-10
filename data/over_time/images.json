@@ -1,6 +1,30 @@
 {
  "modality": "images",
  "question": "How far has AI image generation moved since the first notable public release, and what drove each jump?",
- "updated": null,
- "points": []
+ "updated": "2026-12-10",
+ "points": [
+  {
+   "id": "images-2026-12-08-nano-banana-3",
+   "date": "2026-12-08",
+   "model": "Nano Banana 3",
+   "lab": "Google DeepMind",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://storage.googleapis.com/deepmind-media/DeepMind.com/Models/nano-banana/layers/index.html",
+    "credit": "Google DeepMind official interactive demo (layers); not hosted by us"
+   },
+   "metric": {
+    "name": "Arena Multi-Image Edit rank / score (as reported by Latent Space)",
+    "value": "#2, 1498 (Nano Banana 2.1: #10, 1416)",
+    "source": "https://latent.space/p/ainews-nano-banana-3-editability-is-all-you-need/",
+    "date": "2026-12-09"
+   },
+   "what_changed": {
+    "text": "Google says the model splits a flat image into background, object and text layers, can export editable SVG, and upscales to 4K/8K. Latent Space reads the gain as editing rather than raw generation: its Arena table shows the smallest rise in text-to-image. Google's post gives no benchmark numbers itself.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+   }
+  }
+ ]
 }

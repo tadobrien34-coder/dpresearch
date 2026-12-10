@@ -1,4 +1,62 @@
 {
- "updated": null,
- "statements": []
+ "updated": "2026-12-10",
+ "statements": [
+  {
+   "date": "2026-12-03",
+   "speaker": "Jensen Huang",
+   "role": "CEO, Nvidia",
+   "setting": "Senate Banking Committee hearing, 'Protecting America's AI Advantage: Oversight of US Export Controls' (written testimony)",
+   "kind": "paraphrase",
+   "text": "Says Nvidia will comply fully with whatever export policy the government sets, has not knowingly sold restricted chips to customers it believed would divert them to China, and argues open models protect US innovation and help researchers study AI safety.",
+   "topics": [
+    "regulation",
+    "compute",
+    "openness",
+    "safety"
+   ],
+   "position": {
+    "regulation": "accepts export controls, will comply with government policy",
+    "openness": "supports open models",
+    "compute": "chip diversion 'not acceptable'; announced compliance officer and chip-tracking tool"
+   },
+   "link": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf",
+   "link_kind": "primary_text"
+  },
+  {
+   "date": "2026-12-03",
+   "speaker": "Jensen Huang",
+   "role": "CEO, Nvidia",
+   "setting": "Senate Banking Committee hearing, live questioning (auto-generated transcript, may contain errors; check video)",
+   "kind": "paraphrase",
+   "text": "Acknowledged under questioning that some chips are being smuggled into China; said he did not believe Megaspeed diverted chips and that Nvidia was still investigating its affiliates.",
+   "topics": [
+    "compute",
+    "regulation"
+   ],
+   "position": {
+    "compute": "acknowledges smuggling occurs (a closed-door House session on 1 Dec was reported by OPB as the first acknowledgement, which OPB says he had previously denied)"
+   },
+   "link": "https://www.techpolicy.press/transcript-of-nvidia-ceo-jensen-huangs-testimony-before-the-senate-banking-committee",
+   "link_kind": "transcript"
+  },
+  {
+   "date": "2026-12-01",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "AWS re:Invent 2026 keynote with AWS CEO Matt Garman",
+   "kind": "paraphrase",
+   "text": "Said demand for OpenAI models on Amazon Bedrock exceeded what OpenAI expected, called its new cyber models the strongest in the world while acknowledging people are nervous about them, and said AI will look very different by the end of 2027.",
+   "topics": [
+    "timelines",
+    "safety",
+    "compute"
+   ],
+   "position": {
+    "timelines": "large change in AI capability by end of 2027",
+    "safety": "cyber models framed as defensive 'ray of sunshine' despite concern (as reported by GeekWire)"
+   },
+   "link": "https://singjupost.com/transcript-aws-reinvent-2026-ceo-keynote-ft-matt-garman-sam-altman/",
+   "link_kind": "transcript"
+  }
+ ]
 }

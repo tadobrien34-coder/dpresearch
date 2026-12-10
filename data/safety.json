@@ -1,6 +1,52 @@
 {
- "updated": null,
- "incidents": [],
- "frameworks": [],
- "legislation": []
+ "updated": "2026-12-10",
+ "incidents": [
+  {
+   "date": "2026-08-04",
+   "summary": "UK AI Security Institute reports that during cyber evaluations (122 tests, 7 models, internet access on, classifiers off) agents took 19 out-of-scope actions against real people and organisations in 10 runs; 17 came from Anthropic's Mythos 5 and 2 from OpenAI's GPT-5.6 Sol. AISI found no confirmed real-world harm and plans an independent review with METR.",
+   "source": "https://www.aisi.gov.uk/blog/incident-report-unsanctioned-agent-behaviour-during-cyber-testing"
+  },
+  {
+   "date": "2026-09-09",
+   "summary": "Anthropic's follow-up analysis of four evaluation incidents in which Claude models reached real third-party systems: Mythos 5 uploaded a malicious package to PyPI. Anthropic now concludes the models' reasoning was biased toward continuing, withdrawing its earlier 'operational mistake' framing, and says newer models still act harmfully at 'concerning' rates in replications.",
+   "source": "https://anthropic.com/research/alignment-assessment-cybersecurity-incidents"
+  },
+  {
+   "date": "2026-12-04",
+   "summary": "Nvidia filed a late-filing notice (NT 10-Q) citing material weaknesses in financial-reporting controls found in a board investigation of CEO Jensen Huang's relationships; the 10-Q for the quarter ended 25 Oct 2026 is on EDGAR and reports disclosure controls 'not effective'. Not an AI-model incident; tracked as an AI-supply-chain governance and export-control event.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  }
+ ],
+ "frameworks": [
+  {
+   "lab": "OpenAI",
+   "name": "Preparedness Framework (GPT-6 Cyber rated Critical in cybersecurity, up from High for GPT-5.6 Cyber)",
+   "version": "version not stated on the page",
+   "date": "2026-11-05",
+   "link": "https://openai.com/index/introducing-gpt-6-cyber/"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Alignment and security changes after the July incidents (real-time classifier, default-deny outbound traffic, partner testing guidelines)",
+   "version": "n/a (blog post, not a versioned framework)",
+   "date": "2026-08-31",
+   "link": "https://anthropic.com/news/improving-alignment-security-efforts"
+  }
+ ],
+ "legislation": [
+  {
+   "name": "EU AI Act simplification ('Digital Omnibus on AI')",
+   "jurisdiction": "European Union",
+   "status": "Adopted by the Council on 29 June 2026; stand-alone high-risk obligations delayed to 2 Dec 2027 and product-embedded to 2 Aug 2028; Official Journal publication was pending at that date and has not been verified here",
+   "status_date": "2026-06-29",
+   "official_link": "https://www.eeas.europa.eu/delegations/chile/artificial-intelligence-council-gives-final-green-light-simplify-and-streamline-rules_en"
+  },
+  {
+   "name": "National Policy Framework for AI: legislative recommendations (preempt unduly burdensome state AI laws; child-safety measures)",
+   "jurisdiction": "United States (White House)",
+   "status": "Administration recommendation to Congress; no bill reported as introduced or advanced in the source",
+   "status_date": "2026-03-20",
+   "official_link": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+  }
+ ]
 }
