@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "items": [
   {
    "date": "2026-12-09",
@@ -50,6 +50,31 @@
    "date": "2026-12-07",
    "summary": "DatologyAI raised a $100M Series B at a $1B valuation, co-led by Bain Capital Ventures and NEA (per a digest and Investing.com).",
    "source": "https://www.investing.com/news/stock-market-news/ai-data-startup-datology-raises-100-million-at-1-billion-valuation-5070305"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Anthropic updated its August Risk Report: catastrophic-misalignment risk rated 'low' (was 'very low'), automated AI R&D risk now 'uncertain' (was 'low'); mitigations include delaying pretraining of its next frontier model until January and a trial 14-day wait before new models are used for capabilities research.",
+   "source": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "date": "2026-12-05",
+   "summary": "Anthropic and OpenAI jointly said researchers at each lab separately found weaknesses in some widely used cryptography while testing unreleased models; both reported them to the US government, are not publishing methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.",
+   "source": "https://www.anthropic.com/news/joint-statement-cryptography"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Per a Forbes preview of his opening statement (not the primary text), Huang told the House Intelligence Committee in a closed hearing that his relationship with Megaspeed executive Alice Huang was a serious personal mistake; lawmakers' reactions after the hearing were not read by this desk.",
+   "source": "https://www.forbes.com/sites/saradorn/2026/12/10/huang-will-tell-house-intel-committee-im-sorry-for-serious-mistakes/"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Per a relay, Google's SynthID Detector now also checks uploaded media for C2PA Content Credentials and the Verify AI API (images) is generally available on Google Cloud; the relay gives no accuracy figures and the Google post was not opened.",
+   "source": "https://letsdatascience.com/news/google-adds-c2pa-checks-to-synthid-detector-releases-verify-4a1a34b2"
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Funding round-up (relay): Overland AI $360M package at a $1.5B valuation, Brain Co. $150M Series B at $1B, Mecka $126M Series C at $1.4B, Formal $35M Series A led by a16z; amounts as announced, not verified.",
+   "source": "https://techstartups.com/2026/12/09/startup-funding-news-today-december-9-2026-overland-ai-brain-co-ceres-inco-ai-mecka-mottu-more/"
   }
  ]
 }

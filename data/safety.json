@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-11",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -31,6 +31,13 @@
    "version": "n/a (blog post, not a versioned framework)",
    "date": "2026-08-31",
    "link": "https://anthropic.com/news/improving-alignment-security-efforts"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Risk Report update (alignment risk 'low', automated AI R&D risk 'uncertain'; next frontier pretraining delayed to January)",
+   "version": "update to the August 2026 Risk Report",
+   "date": "2026-12-10",
+   "link": "https://www.anthropic.com/news/risk-report-updates"
   }
  ],
  "legislation": [
