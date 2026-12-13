@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2026-12-13T00:03:01Z",
+ "fetched": "2026-12-13T23:45:09Z",
  "rows": [
   {
    "model_id": "openai/gpt-6.3-astra",
@@ -151,8 +151,8 @@
    "model_id": "~moonshotai/kimi-pro-latest",
    "model": "MoonshotAI: Kimi Pro Latest",
    "lab": "~moonshotai",
-   "price_in_usd_per_1m": 0.2403,
-   "price_out_usd_per_1m": 8.1523,
+   "price_in_usd_per_1m": 0.253,
+   "price_out_usd_per_1m": 8.1,
    "context_length": 1048576,
    "created": 1796047803
   },
@@ -1231,8 +1231,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash",
    "model": "DeepSeek: DeepSeek V4.1 Flash",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.2,
+   "price_in_usd_per_1m": 0.14,
+   "price_out_usd_per_1m": 0.42,
    "context_length": 1048576,
    "created": 1789021285
   },
@@ -1367,7 +1367,7 @@
    "model": "Z.ai: GLM Flash Latest",
    "lab": "~z-ai",
    "price_in_usd_per_1m": 0.0356,
-   "price_out_usd_per_1m": 0.0784,
+   "price_out_usd_per_1m": 0.0815,
    "context_length": 1048576,
    "created": 1787817633
   },
@@ -1492,8 +1492,8 @@
    "model_id": "qwen/qwen3.8-27b",
    "model": "Qwen: Qwen3.8 27B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.06,
-   "price_out_usd_per_1m": 1.96,
+   "price_in_usd_per_1m": 0.04,
+   "price_out_usd_per_1m": 1.35,
    "context_length": 1024000,
    "created": 1786722910
   },
@@ -1582,8 +1582,8 @@
    "model_id": "nvidia/nemotron-3.5-lightning",
    "model": "NVIDIA: Nemotron 3.5 Lightning",
    "lab": "nvidia",
-   "price_in_usd_per_1m": 0.05,
-   "price_out_usd_per_1m": 0.16,
+   "price_in_usd_per_1m": 0.02,
+   "price_out_usd_per_1m": 0.09,
    "context_length": 1048576,
    "created": 1786452751
   },
@@ -1618,8 +1618,8 @@
    "model_id": "meta/muse-glimmer-30b",
    "model": "Meta: Muse Glimmer 30B",
    "lab": "meta",
-   "price_in_usd_per_1m": 0.3,
-   "price_out_usd_per_1m": 1.2,
+   "price_in_usd_per_1m": 0.13,
+   "price_out_usd_per_1m": 0.9,
    "context_length": 131072,
    "created": 1786302394
   },
@@ -2005,8 +2005,8 @@
    "model_id": "z-ai/glm-5.2",
    "model": "Z.ai: GLM 5.2",
    "lab": "z-ai",
-   "price_in_usd_per_1m": 0.007,
-   "price_out_usd_per_1m": 5.8,
+   "price_in_usd_per_1m": 0.62,
+   "price_out_usd_per_1m": 2.42,
    "context_length": 1048576,
    "created": 1781631930
   },
@@ -2311,8 +2311,8 @@
    "model_id": "qwen/qwen3.6-35b-a3b",
    "model": "Qwen: Qwen3.6 35B A3B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.12,
-   "price_out_usd_per_1m": 0.9,
+   "price_in_usd_per_1m": 0.117,
+   "price_out_usd_per_1m": 0.878,
    "context_length": 262144,
    "created": 1777260255
   },
@@ -2662,8 +2662,8 @@
    "model_id": "qwen/qwen3.5-9b",
    "model": "Qwen: Qwen3.5-9B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.085,
-   "price_out_usd_per_1m": 0.125,
+   "price_in_usd_per_1m": 0.082,
+   "price_out_usd_per_1m": 0.12,
    "context_length": 262144,
    "created": 1773152396
   },
@@ -2851,8 +2851,8 @@
    "model_id": "qwen/qwen3.5-397b-a17b",
    "model": "Qwen: Qwen3.5 397B A17B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.45,
-   "price_out_usd_per_1m": 3.0,
+   "price_in_usd_per_1m": 0.6,
+   "price_out_usd_per_1m": 3.6,
    "context_length": 262144,
    "created": 1771223018
   },
@@ -2959,8 +2959,8 @@
    "model_id": "z-ai/glm-4.7",
    "model": "Z.ai: GLM 4.7",
    "lab": "z-ai",
-   "price_in_usd_per_1m": 0.4,
-   "price_out_usd_per_1m": 1.75,
+   "price_in_usd_per_1m": 0.6,
+   "price_out_usd_per_1m": 2.2,
    "context_length": 202752,
    "created": 1766378014
   },
@@ -3319,8 +3319,8 @@
    "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
    "model": "Qwen: Qwen3 VL 235B A22B Instruct",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.21,
-   "price_out_usd_per_1m": 1.9,
+   "price_in_usd_per_1m": 0.2,
+   "price_out_usd_per_1m": 0.88,
    "context_length": 262144,
    "created": 1758668687
   },

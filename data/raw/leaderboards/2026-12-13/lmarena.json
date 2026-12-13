@@ -1,7 +1,7 @@
 {
  "source": "lmarena",
  "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
- "fetched": "2026-12-13T00:03:01Z",
+ "fetched": "2026-12-13T23:45:09Z",
  "rows": [
   {
    "model": "Gemini 4 Carbon (High)",

@@ -1,7 +1,7 @@
 {
  "source": "artificial_analysis",
  "url": "https://artificialanalysis.ai/api/v2/language/models/free",
- "fetched": "2026-12-13T00:03:00Z",
+ "fetched": "2026-12-13T23:45:09Z",
  "rows": [
   {
    "model": "MiniMax-M4 (Max)",
@@ -305,7 +305,7 @@
   },
   {
    "model": "Nex N3-Flash-Preview (max)",
-   "lab": "MOSS AI",
+   "lab": "Shanghai Innovation Institute",
    "aa_intelligence_index": 30.0,
    "release_date": "2026-12-11"
   },
