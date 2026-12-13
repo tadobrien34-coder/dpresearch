@@ -14,7 +14,7 @@ const empty = t => `<div class="empty">${t}</div>`;
 const TABS = [
   ['overview', 'Overview', 'Which AI models and labs lead right now, what moved since the last snapshot, and why?'],
   ['models', 'Models', 'Which AI models do people prefer in blind head-to-head votes (LMArena), and how do they score on an independent benchmark index?'],
-  ['labs', 'Labs', 'Which labs lead, judged by their best model, and what is each one known for?'],
+  ['labs', 'Labs', 'Which labs lead, judged by their best model in blind human-preference votes (LMArena), and what is each one known for?'],
   ['lab', 'Lab pages', 'What does each leading lab ship, claim and change over time?'],
   ['charts', 'Charts', 'What do our snapshots show when laid side by side over time?'],
   ['over-time', 'AI over time', 'How far has AI writing, image and video generation moved since the first notable release?'],
@@ -49,6 +49,12 @@ document.addEventListener('click', e => {
 }, true);
 addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('button.info[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); });
 const arenaSorted = snap => snap.models.filter(m => m.arena_rank != null).sort((a, b) => a.arena_rank - b.arena_rank || b.inputs.arena_elo.value - a.inputs.arena_elo.value);
+// Labs in Arena order: each lab's flagship = its best Arena-ranked model; ties in flagship rank share a lab rank.
+function arenaLabs(snap) {
+  const seen = new Map(); arenaSorted(snap).forEach(m => { if (m.lab && !seen.has(m.lab)) seen.set(m.lab, m); });
+  const extra = Object.fromEntries(snap.labs.map(l => [l.lab, l])); const fl = [...seen.values()];
+  return fl.map(m => ({ ...(extra[m.lab] || {}), lab: m.lab, flag: m, arenaLabRank: 1 + fl.filter(o => o.arena_rank < m.arena_rank).length }));
+}
 function ciCell(a) {
   return a && a.rating_lower != null && a.rating_upper != null ? `<a href="${esc(a.source)}" title="${esc(a.date)}" rel="noopener" target="_blank">${num(a.rating_lower)}–${num(a.rating_upper)}</a>` : '<span class="note">not in snapshot</span>';
 }
@@ -116,9 +122,24 @@ R.labs = async () => {
   const { snap } = await latestSnapshot();
   let h = head('labs', snap?.built);
   if (!snap) return h + empty('No snapshot yet.');
-  h += `<div class="tablewrap"><table id="lt"><thead><tr><th>#</th><th>Move</th><th>Lab</th><th>Flagship</th><th>Flagship rank</th><th>Reported users</th><th>Specialty</th><th>Flagship log ppl</th><th>Recent</th></tr></thead><tbody>
-  ${snap.labs.slice(0, 100).map(l => `<tr><td class="n">${l.rank}</td><td>${mv(l.movement)}</td><td><a href="#lab/${encodeURIComponent(l.lab)}">${esc(l.lab)}</a></td><td>${esc(l.flagship_model)}</td><td class="n">${l.flagship_model_rank}</td>
-  <td class="n">${typeof l.reported_users === 'object' ? `<a href="${esc(l.reported_users.source)}" title="${esc(l.reported_users.date)}">${num(l.reported_users.value)}</a>` : esc(l.reported_users)}</td><td>${esc(l.specialty || '—')}</td><td class="n">${esc(l.flagship_log_perplexity ?? '—')}</td><td>${l.recent ? link(l.recent.text, l.recent.link) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+  const labs = arenaLabs(snap), named = new Set(labs.map(l => l.lab)), rest = snap.labs.filter(l => !named.has(l.lab));
+  const has = f => labs.some(l => { const v = f(l); return v != null && v !== '' && v !== 'not published'; });
+  const cols = [
+    ['#', 'Lab rank by its best model’s Arena rank. Labs whose flagships share an Arena rank share a lab rank.', l => `<td class="n">${l.arenaLabRank}</td>`],
+    ['Lab', 'The developer, as the leaderboards name it. Opens the lab page.', l => `<td><a href="#lab/${encodeURIComponent(l.lab)}">${esc(l.lab)}</a></td>`],
+    ['Flagship', 'The lab’s highest-ranked model on LMArena, effort settings folded into one row.', l => `<td>${modelCell(l.flag)}</td>`],
+    ['Flagship Arena rank', 'That model’s rank in the Models tab.', l => `<td class="n">${l.flag.arena_rank}</td>`],
+    ['Arena rating', 'LMArena rating of the flagship from blind head-to-head votes. Links to the dataset.', l => `<td class="n">${inputCell(l.flag.inputs.arena_elo)}</td>`],
+    ['AA index', 'Artificial Analysis Intelligence Index of the same flagship, a separate benchmark score (0–100). Blank: no AA score.', l => `<td class="n">${inputCell(l.flag.inputs.aa_intelligence_index, 1)}</td>`],
+    has(l => l.reported_users) && ['Reported users', 'User count the lab itself has published, with its source.', l => `<td class="n">${typeof l.reported_users === 'object' ? `<a href="${esc(l.reported_users.source)}" title="${esc(l.reported_users.date)}">${num(l.reported_users.value)}</a>` : esc(l.reported_users || 'not published')}</td>`],
+    has(l => l.specialty) && ['Specialty', 'What the lab is known for, from the desk’s sourced notes.', l => `<td>${esc(l.specialty || '—')}</td>`],
+    has(l => l.recent) && ['Recent', 'Latest sourced news item about the lab.', l => `<td>${l.recent ? link(l.recent.text, l.recent.link) : '—'}</td>`],
+  ].filter(Boolean);
+  const a0 = labs[0]?.flag.inputs.arena_elo;
+  h += `<p class="note">Order: each lab’s best LMArena-rated model${a0 ? ` (${link('source', a0.source)}, ${esc(a0.date)})` : ''}. ${labs.length} labs have an Arena-rated model.</p>
+  <div class="tablewrap"><table id="lt"><thead><tr>${cols.map(c => th(c[0], c[1])).join('')}</tr></thead><tbody>
+  ${labs.slice(0, 100).map(l => `<tr>${cols.map(c => c[2](l)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (rest.length) h += `<details class="card"><summary>${rest.length} labs with an AA-scored model but no Arena rating</summary><ul>${rest.map(l => `<li><a href="#lab/${encodeURIComponent(l.lab)}">${esc(l.lab)}</a> <span class="note">flagship by AA-only data: ${esc(l.flagship_model)}</span></li>`).join('')}</ul></details>`;
   return h;
 };
 R.labs.after = () => { const t = $('#lt'); if (t) sortable(t); };
@@ -127,7 +148,7 @@ R.lab = async (arg) => {
   const { snap } = await latestSnapshot();
   if (!arg) {
     let h = head('lab', snap?.built);
-    return h + (snap ? `<div class="grid">${snap.labs.slice(0, 30).map(l => `<a class="card" style="text-decoration:none;color:inherit" href="#lab/${encodeURIComponent(l.lab)}"><h3>${esc(l.lab)}</h3><p class="note">#${l.rank} · flagship ${esc(l.flagship_model)}</p></a>`).join('')}</div>` : empty('No snapshot yet.'));
+    return h + (snap ? `<div class="grid">${arenaLabs(snap).slice(0, 30).map(l => `<a class="card" style="text-decoration:none;color:inherit" href="#lab/${encodeURIComponent(l.lab)}"><h3>${esc(l.lab)}</h3><p class="note">#${l.arenaLabRank} · flagship ${esc(l.flag.model)} (Arena #${l.flag.arena_rank})</p></a>`).join('')}</div>` : empty('No snapshot yet.'));
   }
   const slug = arg.toLowerCase().replace(/[^a-z0-9]+/g, '-');
   const page = await tryGet(`data/labs/${slug}.json`);
@@ -157,15 +178,18 @@ function bump(days, snaps) {  // Arena rank; only snapshots that carry it (older
   days.forEach((d, i) => { if (i % Math.ceil(days.length / 8) === 0 || i === days.length - 1) s += `<text x="${x(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5d6470">${d.slice(5)}</text>`; });
   return s + '</svg>';
 }
-function pareto(snap) {
-  const pts = snap.models.filter(m => typeof m.cost === 'object' && m.cost.out > 0);
-  if (pts.length < 3) return '<p class="note">Fewer than 3 models with a published price: no chart.</p>';
-  const W = 860, H = 380, L = 50, T = 20, B = 40, Rr = 20, xs = pts.map(m => Math.log10(m.cost.out));
-  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, x = v => L + (Math.log10(v) - x0) / ((x1 - x0) || 1) * (W - L - Rr), y = v => H - B - v * (H - T - B);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Output price versus composite score" style="width:100%;height:auto"><line x1="${L}" y1="${H - B}" x2="${W - Rr}" y2="${H - B}" stroke="#ccc"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#ccc"/>`;
-  s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#5d6470">Output price, USD per 1M tokens (log scale)</text><text x="14" y="${H / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle" font-size="12" fill="#5d6470">Composite score</text>`;
-  pts.forEach(m => { s += `<circle cx="${x(m.cost.out)}" cy="${y(m.composite_score)}" r="5" fill="#0f766e" fill-opacity=".7"><title>${esc(m.model)}: $${m.cost.out}/1M out, score ${m.composite_score}</title></circle>`; });
-  return s + '</svg>';
+function pareto(snap) {  // price vs Arena rating (human preference), same rank basis as the Models tab
+  const pts = snap.models.filter(m => typeof m.cost === 'object' && m.cost.out > 0 && m.inputs.arena_elo);
+  if (pts.length < 3) return '<p class="note">Fewer than 3 Arena-rated models with a published price: no chart.</p>';
+  const W = 860, H = 380, L = 56, T = 20, B = 40, Rr = 20, xs = pts.map(m => Math.log10(m.cost.out)), rs = pts.map(m => m.inputs.arena_elo.value);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), r0 = Math.min(...rs), r1 = Math.max(...rs);
+  const x = v => L + (Math.log10(v) - x0) / ((x1 - x0) || 1) * (W - L - Rr), y = v => H - B - (v - r0) / ((r1 - r0) || 1) * (H - T - B);
+  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Output price versus Arena rating" style="width:100%;height:auto"><line x1="${L}" y1="${H - B}" x2="${W - Rr}" y2="${H - B}" stroke="#ccc"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#ccc"/>`;
+  s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#5d6470">Output price, USD per 1M tokens (log scale): $${num(10 ** x0, 2)} to $${num(10 ** x1, 2)}</text><text x="14" y="${H / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle" font-size="12" fill="#5d6470">Arena rating</text>`;
+  [r0, r1].forEach(v => { s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6470">${Math.round(v)}</text>`; });
+  pts.forEach(m => { s += `<circle cx="${x(m.cost.out)}" cy="${y(m.inputs.arena_elo.value)}" r="5" fill="#0f766e" fill-opacity=".7"><title>${esc(m.model)}: $${m.cost.out}/1M out, Arena ${Math.round(m.inputs.arena_elo.value)} (#${m.arena_rank})</title></circle>`; });
+  const a = pts[0].inputs.arena_elo, c = pts[0].cost;
+  return s + `</svg><p class="note">${pts.length} models with both a price and an Arena rating. Sources: ${link('LMArena', a.source)} (${esc(a.date)}), ${link('OpenRouter prices', c.source)} (${esc(c.date || '')}).</p>`;
 }
 R.charts = async () => {
   const idx = await tryGet('data/rankings/index.json'); const days = (idx?.snapshots || []).slice(-30);
@@ -173,7 +197,8 @@ R.charts = async () => {
   if (!days.length) return h + empty('Charts appear after the first snapshot; the bump chart needs at least two.');
   const snaps = (await Promise.all(days.map(d => tryGet(`data/rankings/${d}.json`)))).filter(Boolean);
   const ar = snaps.filter(sn => sn.arena_rank_basis), arDays = ar.map(sn => sn.date);
-  h += `<section class="card"><h2>Rank bump chart</h2><p class="note">Top 12 models by Arena rank in the newest snapshot, across the ${ar.length} snapshot${ar.length === 1 ? '' : 's'} ranked that way (from ${esc(arDays[0] || '—')}; earlier snapshots used the composite and listed effort settings separately, so they are not mixed in).</p>${ar.length ? bump(arDays, ar) : ''}</section>`;
+  if (ar.length >= 2) h += `<section class="card"><h2>Rank bump chart</h2><p class="note">Top 12 models by Arena rank in the newest snapshot, across the ${ar.length} snapshots ranked that way (from ${esc(arDays[0])}; earlier snapshots used the composite and listed effort settings separately, so they are not mixed in).</p>${bump(arDays, ar)}</section>`;
+  else h += `<p class="note">Rank bump chart hidden until two snapshots are ranked by Arena rating (${ar.length} so far${ar.length ? `, from ${esc(arDays[0])}` : ''}).</p>`;
   h += `<section class="card"><h2>Price vs capability</h2>${pareto(snaps[snaps.length - 1])}</section>`;
   const bpb = await tryGet('data/bpb/estimates.json');
   // Shown only once estimates exist; until then a one-line status instead of an empty section.

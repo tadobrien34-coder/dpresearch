@@ -39,6 +39,13 @@ Screenshots: `docs/ui/2026-12-13/` (before-*, after-overview, after-models-info,
 3. Snapshots before 12-13 are untouched (no history rewrite). Movement restarts from 12-13 because of the basis change.
 
 ## Known regressions / not done
-- Labs tab and the price-vs-capability chart still use the composite. Two rank orders now coexist on the site.
+- ~~Labs tab and the price-vs-capability chart still use the composite.~~ Fixed in the follow-up commit: Labs table and Lab pages grid ordered by each lab's best Arena-rated model (AA-only labs collapsed), price chart plots Arena rating with a source line, bump chart hidden until 2 Arena-ranked snapshots exist. The composite now appears only as a Models column and in `rank`/`flagship_model` fields of the JSON.
 - Info buttons are 22px, below the site's 44px touch-target rule.
 - `__pycache__/*.pyc` files are tracked in git: add a `.gitignore` and untrack them.
+
+## Follow-up (Tad: "Fix Labs and chart")
+| Measure | Same-date control | After first push | After follow-up |
+|---|---|---|---|
+| Overview: requests / bytes | 8 / 436,377 | 8 / 361,403 | 8 / 364,899 (+3.5 KB app.js, still below) |
+| Charts: requests / bytes | 11 / 1,995,755 | 11 / 1,920,781 | 11 / 1,924,277 |
+Playwright check (`shots2.py`): Labs info buttons 6/6, top lab Google (Gemini 4 Carbon, Arena #1), price chart 118 Arena-rated priced models, 0 page errors.
