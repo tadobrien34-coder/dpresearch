@@ -63,3 +63,9 @@ button.info:focus-visible { outline: 2px solid #0f766e; outline-offset: 1px; }
 th .tip { display: none; position: absolute; top: 100%; left: 0; z-index: 5; width: 16rem; padding: .5em .6em; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.12); font-weight: 400; font-size: .85rem; line-height: 1.35; text-align: left; white-space: normal; color: #222; text-transform: none; letter-spacing: normal; cursor: auto; }
 button.info[aria-expanded="true"] + .tip { display: block; }
 details.card > summary { cursor: pointer; font-weight: 600; }
+/* chart dots: hover/focus tooltip, click = model page */
+.chartbox { position: relative; }
+.ctip { position: absolute; z-index: 6; pointer-events: none; max-width: 18rem; padding: 6px 8px; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.15); font-size: .85rem; line-height: 1.35; white-space: pre-line; color: #222; }
+a.dot { cursor: pointer; }
+a.dot:hover .v, a.dot:focus-visible .v { stroke: #111; stroke-width: 2; fill-opacity: 1; }
+a.dot:focus { outline: none; }

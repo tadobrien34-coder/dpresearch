@@ -37,3 +37,21 @@ def test_slider_and_compare(site_url, browser):
     assert "Fixture One" in txt and "Fixture Two" in txt
     page.goto(site_url + "pages/over-time/writing/?src=../../etc/passwd.json")
     page.wait_for_selector(".empty")
+
+
+def test_chart_dot_tooltip_and_model_page(site_url, browser):
+    page = browser.new_page(); errs = []
+    page.on("pageerror", lambda e: errs.append(str(e)))
+    page.goto(f"{site_url}#charts")
+    dots = page.locator("svg[aria-label='Output price versus Arena rating'] a.dot")
+    if dots.count() == 0:
+        return  # no priced, Arena-rated models in this snapshot: nothing to hover
+    d = dots.first; name = d.get_attribute("data-tip").split("\n")[0].split(" · ")[0]
+    d.hover()
+    tip = page.locator(".chartbox .ctip").last
+    assert tip.is_visible() and name in tip.inner_text()
+    d.click()
+    page.wait_for_function("document.querySelector('#main h1')?.textContent && !document.querySelector('#main').textContent.startsWith('Loading')")
+    assert page.inner_text("#main h1") == name and "#model/" in page.url
+    assert page.locator("#mp tbody tr").count() >= 5 and page.locator("#mp thead button.info").count() == 3
+    assert errs == []

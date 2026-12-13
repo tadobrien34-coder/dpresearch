@@ -28,7 +28,7 @@ const TABS = [
 ];
 
 function head(id, updated) {
-  const t = TABS.find(x => x[0] === id);
+  const t = TABS.find(x => x[0] === id); if (!t) return '';
   return `<h1>${esc(t[1])}</h1><p class="q">${esc(t[2])}</p><p class="upd">Last updated: ${updated ? esc(updated) : 'not yet (waiting for the first run)'}</p>`;
 }
 
@@ -58,9 +58,30 @@ function arenaLabs(snap) {
 function ciCell(a) {
   return a && a.rating_lower != null && a.rating_upper != null ? `<a href="${esc(a.source)}" title="${esc(a.date)}" rel="noopener" target="_blank">${num(a.rating_lower)}–${num(a.rating_upper)}</a>` : '<span class="note">not in snapshot</span>';
 }
+const modelHref = m => `#model/${encodeURIComponent(m.model)}`;
+// Chart dots: an SVG link per model (click = model page) with a visible tooltip on hover or keyboard focus.
+function dotTip(m, extra) {
+  const a = m.inputs.arena_elo, aa = m.inputs.aa_intelligence_index;
+  return [m.model + (m.lab ? ` · ${m.lab}` : ''), extra, a ? `Arena #${m.arena_rank ?? '—'} · rating ${Math.round(a.value)}` : null, aa ? `AA index ${aa.value}` : null,
+    typeof m.cost === 'object' ? `$${num(m.cost.in, 2)} in / $${num(m.cost.out, 2)} out per 1M tokens` : null, 'Click for details'].filter(Boolean).join('\n');
+}
+const dot = (m, cx, cy, r, fill, extra = '', label = '') => { const t = dotTip(m, extra);
+  return `<a class="dot" href="${modelHref(m)}" data-tip="${esc(t)}" aria-label="${esc(t.replace(/\n/g, '. '))}"><circle cx="${cx}" cy="${cy}" r="${r + 2}" fill="transparent"/><circle class="v" cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" fill-opacity=".8"/>${label}</a>`; };
+function placeTip(e) {
+  const a = e.target.closest?.('a.dot'); if (!a) return;
+  const box = a.closest('.chartbox'), tip = box?.querySelector('.ctip'); if (!tip) return;
+  tip.textContent = a.dataset.tip; tip.hidden = false;
+  const r = a.querySelector('.v').getBoundingClientRect(), b = box.getBoundingClientRect();
+  let x = r.right - b.left + 8; if (x + tip.offsetWidth > b.width) x = r.left - b.left - tip.offsetWidth - 8;
+  tip.style.left = Math.max(0, x) + 'px'; tip.style.top = Math.max(0, r.top - b.top + r.height / 2 - tip.offsetHeight / 2) + 'px';
+}
+function hideTip(e) { const a = e.target.closest?.('a.dot'); if (a && !a.contains(e.relatedTarget)) { const t = a.closest('.chartbox')?.querySelector('.ctip'); if (t) t.hidden = true; } }
+document.addEventListener('pointerover', placeTip); document.addEventListener('focusin', placeTip);
+document.addEventListener('pointerout', hideTip); document.addEventListener('focusout', hideTip);
+const chartbox = svg => `<div class="chartbox">${svg}<div class="ctip" role="tooltip" hidden></div></div>`;
 function modelCell(m) {
   const v = Object.values(m.inputs).filter(x => x?.variant).map(x => x.variant);
-  return esc(m.model) + (m.variants > 1 ? ` <span class="note" title="Best setting used: ${esc([...new Set(v)].join('; ') || m.model)}">${m.variants} settings</span>` : '');
+  return `<a href="${modelHref(m)}">${esc(m.model)}</a>` + (m.variants > 1 ? ` <span class="note" title="Best setting used: ${esc([...new Set(v)].join('; ') || m.model)}">${m.variants} settings</span>` : '');
 }
 function costCell(c) { return c && typeof c === 'object' ? `<a href="${esc(c.source)}" rel="noopener" target="_blank">$${num(c.in, 2)} / $${num(c.out, 2)}</a>` : esc(c || 'not published'); }
 
@@ -170,13 +191,15 @@ function bump(days, snaps) {  // Arena rank; only snapshots that carry it (older
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rank bump chart for the top 12 models across snapshots" style="width:100%;height:auto">`;
   for (let r = 1; r <= maxR; r += 4) s += `<text x="${L - 8}" y="${y(r) + 4}" text-anchor="end" font-size="11" fill="#5d6470">#${r}</text>`;
   names.forEach((n, k) => {
-    const pts = snaps.map((sn, i) => { const m = sn.models.find(z => z.model === n); return m?.arena_rank != null && m.arena_rank <= maxR ? [x(i), y(m.arena_rank)] : null; });
+    const ms = snaps.map(sn => sn.models.find(z => z.model === n));
+    const pts = ms.map((m, i) => m?.arena_rank != null && m.arena_rank <= maxR ? [x(i), y(m.arena_rank)] : null);
     let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p.join(','); });
     s += `<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="2.5"/>`;
-    const last = pts[pts.length - 1]; if (last) s += `<circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${col(k)}"/><text x="${last[0] + 8}" y="${last[1] + 4}" font-size="12" fill="${col(k)}">${esc(n)}</text>`;
+    pts.forEach((p, i) => { if (!p) return; const last = i === pts.length - 1;
+      s += dot(ms[i], p[0], p[1], last ? 4 : 3, col(k), `${days[i]}: Arena #${ms[i].arena_rank}`, last ? `<text x="${p[0] + 8}" y="${p[1] + 4}" font-size="12" fill="${col(k)}">${esc(n)}</text>` : ''); });
   });
   days.forEach((d, i) => { if (i % Math.ceil(days.length / 8) === 0 || i === days.length - 1) s += `<text x="${x(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5d6470">${d.slice(5)}</text>`; });
-  return s + '</svg>';
+  return chartbox(s + '</svg>');
 }
 function pareto(snap) {  // price vs Arena rating (human preference), same rank basis as the Models tab
   const pts = snap.models.filter(m => typeof m.cost === 'object' && m.cost.out > 0 && m.inputs.arena_elo);
@@ -187,10 +210,36 @@ function pareto(snap) {  // price vs Arena rating (human preference), same rank 
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Output price versus Arena rating" style="width:100%;height:auto"><line x1="${L}" y1="${H - B}" x2="${W - Rr}" y2="${H - B}" stroke="#ccc"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#ccc"/>`;
   s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#5d6470">Output price, USD per 1M tokens (log scale): $${num(10 ** x0, 2)} to $${num(10 ** x1, 2)}</text><text x="14" y="${H / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle" font-size="12" fill="#5d6470">Arena rating</text>`;
   [r0, r1].forEach(v => { s += `<text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6470">${Math.round(v)}</text>`; });
-  pts.forEach(m => { s += `<circle cx="${x(m.cost.out)}" cy="${y(m.inputs.arena_elo.value)}" r="5" fill="#0f766e" fill-opacity=".7"><title>${esc(m.model)}: $${m.cost.out}/1M out, Arena ${Math.round(m.inputs.arena_elo.value)} (#${m.arena_rank})</title></circle>`; });
+  // lowest rating drawn first, so where dots overlap the better-rated model stays on top and hoverable
+  [...pts].sort((p, q) => p.inputs.arena_elo.value - q.inputs.arena_elo.value).forEach(m => { s += dot(m, x(m.cost.out), y(m.inputs.arena_elo.value), 5, '#0f766e'); });
   const a = pts[0].inputs.arena_elo, c = pts[0].cost;
-  return s + `</svg><p class="note">${pts.length} models with both a price and an Arena rating. Sources: ${link('LMArena', a.source)} (${esc(a.date)}), ${link('OpenRouter prices', c.source)} (${esc(c.date || '')}).</p>`;
+  return chartbox(s + '</svg>') + `<p class="note">Hover or tab to a dot to see the model; click it for its page. ${pts.length} models with both a price and an Arena rating. Sources: ${link('LMArena', a.source)} (${esc(a.date)}), ${link('OpenRouter prices', c.source)} (${esc(c.date || '')}).</p>`;
 }
+// Model info page (#model/<name>): not a tab; reached from chart dots and model names.
+R.model = async (arg) => {
+  const { snap } = await latestSnapshot();
+  const m = snap?.models.find(x => x.model === arg);
+  let h = `<p><a href="#models">← All models</a></p><h1>${esc(arg || 'Model')}</h1><p class="upd">Last updated: ${esc(snap?.built || 'not yet')}</p>`;
+  if (!m) return h + empty('This model is not in the newest snapshot.');
+  const a = m.inputs.arena_elo, aa = m.inputs.aa_intelligence_index, n = snap.models.filter(x => x.arena_rank != null).length;
+  const v = [...new Set(Object.values(m.inputs).filter(x => x?.variant).map(x => x.variant))];
+  const rows = [
+    ['Lab', m.lab ? `<a href="#lab/${encodeURIComponent(m.lab)}">${esc(m.lab)}</a>` : '—', 'The developer, as the leaderboards name it.'],
+    ['Arena rank', m.arena_rank != null ? `#${m.arena_rank} of ${n}` : 'not rated on LMArena', 'Position by LMArena rating; models with overlapping 95% intervals share a rank once intervals are published.'],
+    ['Arena rating', inputCell(a), 'Rating from blind head-to-head human votes. Higher = preferred more often.'],
+    ['95% interval', a ? ciCell(a) : '—', 'Range the true rating likely lies in. Overlapping ranges mean no clear difference.'],
+    a?.vote_count != null && ['Votes', num(a.vote_count), 'Head-to-head votes behind the rating.'],
+    ['AA index', inputCell(aa, 1), 'Artificial Analysis Intelligence Index (0–100), an independent benchmark score.'],
+    ['Composite', num(m.composite_score, 3), `Weighted percentile score from the Method tab (v${esc(snap.method_version)}), shown for comparison.`],
+    ['Price', costCell(m.cost), 'API list price per million input / output tokens.'],
+    ['Settings merged', m.variants > 1 ? `${m.variants} effort settings; best used: ${esc(v.join('; ') || m.model)}` : 'one listing', 'Leaderboards list each effort setting separately; this page folds them and uses the best score.'],
+    m.release_date && ['Released', esc(m.release_date), 'Release date from sourced desk notes.'],
+    m.recent && ['Recent', link(m.recent.text, m.recent.link), 'Latest sourced news item.'],
+  ].filter(Boolean);
+  h += `<div class="tablewrap"><table id="mp"><thead><tr>${th('Measure', 'What is measured.')}${th('Value', 'The number, linked to its source; hover a link for its date.')}${th('What it means', 'A plain-words explanation of the measure.')}</tr></thead><tbody>${rows.map(r => `<tr><td>${r[0]}</td><td class="n">${r[1]}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div>`;
+  return h;
+};
+R.model.page = 'models';
 R.charts = async () => {
   const idx = await tryGet('data/rankings/index.json'); const days = (idx?.snapshots || []).slice(-30);
   let h = head('charts', days[days.length - 1]);
@@ -292,15 +341,15 @@ R.method = async () => {
 
 async function route() {
   const [id, ...rest] = (location.hash.slice(1) || 'overview').split('/');
-  const tab = TABS.find(t => t[0] === id) ? id : 'overview';
+  const tab = TABS.find(t => t[0] === id) || R[id]?.page ? id : 'overview';
   const arg = decodeURIComponent(rest.join('/'));
   document.querySelectorAll('nav.tabs a').forEach(a => {
-    if (a.dataset.id === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
+    if (a.dataset.id === (R[tab].page || tab)) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current');
   });
   const main = $('#main'); main.innerHTML = '<p class="note">Loading…</p>';
   try { main.innerHTML = await R[tab](arg); R[tab].after?.(); }
   catch (e) { main.innerHTML = head(tab) + `<div class="banner">Could not load data: ${esc(e.message)}</div>`; }
-  document.title = `${TABS.find(t => t[0] === tab)[1]} · dpresearch`;
+  document.title = `${TABS.find(t => t[0] === tab)?.[1] || arg} · dpresearch`;
   main.focus({ preventScroll: true });
 }
 

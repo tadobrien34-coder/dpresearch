@@ -49,3 +49,12 @@ Screenshots: `docs/ui/2026-12-13/` (before-*, after-overview, after-models-info,
 | Overview: requests / bytes | 8 / 436,377 | 8 / 361,403 | 8 / 364,899 (+3.5 KB app.js, still below) |
 | Charts: requests / bytes | 11 / 1,995,755 | 11 / 1,920,781 | 11 / 1,924,277 |
 Playwright check (`shots2.py`): Labs info buttons 6/6, top lab Google (Gemini 4 Carbon, Arena #1), price chart 118 Arena-rated priced models, 0 page errors.
+
+## Follow-up 2 (Tad: hover a dot to see what it is, click for an info page)
+- Every dot in the price chart and bump chart is an SVG link with a visible tooltip on hover or keyboard focus: model, lab, Arena rank and rating, AA index, price. Clicking it, or pressing Enter, opens the new model page `#model/<name>`.
+- The model page is not a tab; the Models tab is highlighted in the nav. It shows rank, rating, interval, votes, AA index, composite, price and merged settings, each value linked to its source, plus a "what it means" column. It has 3 column info buttons.
+- Model names in the Models and Labs tables now link to the same page.
+- Bug found by the test and fixed: a neighbour's enlarged invisible hit area covered the #1 dot (Gemini 4 Carbon). Hit areas are now +2px, and higher-rated dots are drawn on top.
+- New test `test_chart_dot_tooltip_and_model_page`: hover shows the name, click opens the page, the page has ≥5 rows and 3 info buttons, 0 page errors. Bump chart dots use the same code, but the chart stays hidden until a second Arena snapshot exists, so they are not exercised by real data yet.
+- Bytes: Overview 8 / 370,440, Charts 11 / 1,929,818. Both are still below the same-date control (436,377 / 1,995,755).
+- Known limits: on touch screens a tap opens the page directly, with no tooltip first. Keyboard users tab through all 118 price-chart dots.
