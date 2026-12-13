@@ -28,3 +28,4 @@ MONTHLY at least 3 (one a new "special" chart). Before/after screenshots go in `
 | Date | Item | Screens |
 |---|---|---|
 | 2026-12-09 | Initial site: 13 tabs, over-time slider + compare, detection tracker, detector | – |
+| 2026-12-13 | Models/Overview ranked by Arena rating with 95% CI (AA separate), effort variants folded, column info buttons, BPB hidden until data (rework branch, see docs/rework-evidence.md) | docs/ui/2026-12-13/ |

@@ -29,6 +29,7 @@ Research reports · Predictions · Method. Each opens with its research question
 ## Commands
 ```
 pip install -r requirements.txt && python -m playwright install chromium
+python scripts/build_aliases.py --date YYYY-MM-DD [--write]   # fold effort variants (review before --write)
 python scripts/build_rankings.py --date YYYY-MM-DD
 python scripts/estimate_bpb.py --mode DAILY|WEEKLY|MONTHLY
 python scripts/build_index.py              # papers -> data/papers_index.json
