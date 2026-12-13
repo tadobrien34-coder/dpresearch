@@ -57,6 +57,27 @@ def percentile_ranks(vals: dict, transform: str | None) -> dict:
     return out
 
 
+def arena_basis(cells: dict) -> str | None:
+    have = [c for c in cells.values() if c]
+    if not have:
+        return None
+    return "ci" if all(c.get("rating_lower") is not None and c.get("rating_upper") is not None for c in have) else "rating"
+
+
+def arena_ranks(cells: dict) -> dict:
+    """Arena rank as LMArena reports it when the 95% CI is published: 1 + number of models whose lower bound is above this
+    model's upper bound (statistical ties share a rank). Without CIs: 1 + number of models with a higher rating."""
+    have = {k: c for k, c in cells.items() if c}
+    basis = arena_basis(have)
+    out = {}
+    for k, c in have.items():
+        if basis == "ci":
+            out[k] = 1 + sum(1 for o in have.values() if o["rating_lower"] > c["rating_upper"])
+        else:
+            out[k] = 1 + sum(1 for o in have.values() if o["value"] > c["value"])
+    return out
+
+
 def movement(rank, prev):
     if prev is None:
         return "NEW"
@@ -98,9 +119,21 @@ def build(root: pathlib.Path, day: str) -> dict:
         for r in snap["rows"]:
             if r.get(inp) is None:
                 continue
-            m = models.setdefault(canon(r["model"]), {"model": canon(r["model"]), "lab": canon_lab(r.get("lab")), "inputs": {}})
+            m = models.setdefault(canon(r["model"]), {"model": canon(r["model"]), "lab": canon_lab(r.get("lab")), "inputs": {},
+                                                      "variants": set()})
             m["lab"] = m["lab"] or canon_lab(r.get("lab"))
-            m["inputs"][inp] = {"value": r[inp], "source": snap["url"], "date": snap["fetched"][:10]}
+            m["variants"].add(r["model"])
+            old = m["inputs"].get(inp)
+            # Effort variants folded by data/model_aliases.json: keep the best-scoring variant and say which one it was.
+            sign = 1 if cfg.get("direction", "higher_better") == "higher_better" else -1
+            if old is not None and sign * r[inp] <= sign * old["value"]:
+                continue
+            cell = {"value": r[inp], "source": snap["url"], "date": snap["fetched"][:10]}
+            if r["model"] != m["model"]:
+                cell["variant"] = r["model"]
+            if inp == "arena_elo":
+                cell.update({k: r.get(k) for k in ("rating_lower", "rating_upper", "vote_count")})
+            m["inputs"][inp] = cell
 
     prices = newest(root, "api_prices", "openrouter", day)
     price_by = {}
@@ -129,6 +162,8 @@ def build(root: pathlib.Path, day: str) -> dict:
         prev_path = root / "data/rankings" / f"{max(earlier)}.json"
     prev = load(prev_path, {"models": [], "labs": []}) if prev_path else {"models": [], "labs": []}
     prev_m = {m["model"]: m["rank"] for m in prev["models"]}
+    prev_a = {m["model"]: m["arena_rank"] for m in prev["models"] if m.get("arena_rank") is not None}
+    arena = arena_ranks({m["model"]: m["inputs"].get("arena_elo") for m in scored})
     prev_l = {x["lab"]: x["rank"] for x in prev["labs"]}
 
     out_models = []
@@ -142,6 +177,10 @@ def build(root: pathlib.Path, day: str) -> dict:
             "rank": i, "prev_rank": prev_m.get(m["model"]), "movement": movement(i, prev_m.get(m["model"])),
             "model": m["model"], "lab": ex.get("lab") or m.get("lab"), "modality": ex.get("modality"),
             "release_date": ex.get("release_date"), "composite_score": m["composite_score"], "low_coverage": m["low_coverage"],
+            "arena_rank": arena.get(m["model"]),
+            "arena_movement": (None if m["model"] not in arena else movement(arena[m["model"]], prev_a.get(m["model"]))
+                               if prev_a else None),
+            "variants": len(m["variants"]),
             "inputs": {inp: m["inputs"].get(inp) for inp in spec["inputs"]},
             "log_perplexity": ex.get("log_perplexity"), "cost": cost,
             "training_compute": ex.get("training_compute") or "not disclosed", "recent": ex.get("recent")})
@@ -161,9 +200,12 @@ def build(root: pathlib.Path, day: str) -> dict:
     snap = {"date": day, "built": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
             "method_version": json.loads((root / "ai_method.json").read_text())["version"],
             "inputs_used": inputs_meta, "n_scored": len(out_models), "previous": prev_path.stem if prev_path else None,
-            "display_top": spec["display_top"], "models": out_models, "labs": out_labs}
+            "display_top": spec["display_top"],
+            "arena_rank_basis": arena_basis({m["model"]: m["inputs"].get("arena_elo") for m in scored}),
+            "aliases_applied": sum(1 for m in out_models if m["variants"] > 1), "models": out_models, "labs": out_labs}
     (root / "data/rankings").mkdir(parents=True, exist_ok=True)
-    (root / "data/rankings" / f"{day}.json").write_text(json.dumps(snap, indent=1, ensure_ascii=False))
+    # Compact JSON: every tab loads this file, so bytes matter more than line diffs (each day is a new file anyway).
+    (root / "data/rankings" / f"{day}.json").write_text(json.dumps(snap, ensure_ascii=False, separators=(",", ":")))
     idx["snapshots"] = sorted(set(idx["snapshots"]) | {day})
     (root / "data/rankings/index.json").write_text(json.dumps(idx, indent=1))
     return snap

@@ -39,6 +39,11 @@ def test_lmarena_parquet_keeps_overall_at_newest_date():
     buf = io.BytesIO(); df.to_parquet(buf)
     rows = lb.parse_lmarena_parquet(buf.getvalue())
     assert [r["model"] for r in rows] == ["B", "C"] and rows[0]["arena_elo"] == 1400.0
+    assert rows[0]["rating_lower"] is None  # optional columns absent: recorded as null, never invented
+    df["rating_lower"], df["rating_upper"], df["vote_count"] = [1490.0, 1390.0, 1290.0, 1190.0], [1510.0, 1410.0, 1310.0, 1210.0], [9, 8, 7, 6]
+    buf = io.BytesIO(); df.to_parquet(buf)
+    r = lb.parse_lmarena_parquet(buf.getvalue())[0]
+    assert (r["rating_lower"], r["rating_upper"], r["vote_count"]) == (1390.0, 1410.0, 8)
 
 
 def test_paged_fetch_follows_has_more(monkeypatch):

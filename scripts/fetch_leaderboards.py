@@ -51,8 +51,13 @@ def parse_lmarena_parquet(content: bytes) -> list[dict]:
     if df.empty:
         raise RuntimeError("no rows with category 'overall'")
     df = df[df["leaderboard_publish_date"] == df["leaderboard_publish_date"].max()]
+    def opt(r, col, cast):  # optional columns (rating_lower/upper, vote_count): kept when the dataset publishes them
+        v = getattr(r, col, None)
+        return None if v is None or pd.isna(v) else cast(v)
+
     return [{"model": str(r.model_name), "lab": (getattr(r, "organization", None) or None), "arena_elo": float(r.rating),
-             "publish_date": str(r.leaderboard_publish_date)} for r in df.itertuples()]
+             "rating_lower": opt(r, "rating_lower", float), "rating_upper": opt(r, "rating_upper", float),
+             "vote_count": opt(r, "vote_count", int), "publish_date": str(r.leaderboard_publish_date)} for r in df.itertuples()]
 
 
 def get_bytes(url: str, tries: int = 3, timeout: int = 120) -> bytes:

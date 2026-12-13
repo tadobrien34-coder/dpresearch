@@ -65,3 +65,34 @@ def test_lab_names_are_merged_case_insensitively(tmp_path):
         p.write_text(json.dumps({"source": src, "url": "https://x", "fetched": "2026-12-09T00:00:00Z", "rows": rows}))
     out = br.build(root=tmp_path, day="2026-12-09") if "day" in br.build.__code__.co_varnames else br.build(tmp_path)
     assert [x["lab"] for x in out["labs"]] == ["Anthropic"]
+
+
+def test_effort_aliases_keep_versions_apart():
+    import build_aliases as ba
+    assert ba.base_name("Claude Opus 5.5 (High, Default Fallback)") == "Claude Opus 5.5"
+    assert ba.base_name("GPT-6 Luna (xHigh)") == "GPT-6 Luna"
+    assert ba.base_name("Claude Opus 4 (Thinking 16K, 20250514)") == "Claude Opus 4 (20250514)"
+    assert ba.base_name("GPT-6.3 Astra (Persistent)") == "GPT-6.3 Astra (Persistent)"  # unknown qualifier: kept
+    assert ba.base_name("Model (20250514)") == "Model (20250514)"
+
+
+def test_variants_fold_to_best_and_arena_rank_uses_ci(tmp_path):
+    setup(tmp_path)
+    (tmp_path / "data/model_aliases.json").write_text(json.dumps({"A (Low)": "A", "A (Max)": "A", "A (High)": "A"}))
+    raw(tmp_path, "2026-12-09", "lmarena", [
+        {"model": "A (Low)", "lab": "L", "arena_elo": 1400.0, "rating_lower": 1390.0, "rating_upper": 1410.0},
+        {"model": "A (High)", "lab": "L", "arena_elo": 1450.0, "rating_lower": 1440.0, "rating_upper": 1460.0, "vote_count": 900},
+        {"model": "B", "lab": "M", "arena_elo": 1445.0, "rating_lower": 1430.0, "rating_upper": 1458.0},
+        {"model": "C", "lab": "M", "arena_elo": 1300.0, "rating_lower": 1290.0, "rating_upper": 1310.0}])
+    raw(tmp_path, "2026-12-09", "artificial_analysis", [{"model": "A (Max)", "lab": "L", "aa_intelligence_index": 60},
+                                                        {"model": "A (Low)", "lab": "L", "aa_intelligence_index": 40}])
+    s = br.build(tmp_path, "2026-12-09")
+    by = {m["model"]: m for m in s["models"]}
+    assert set(by) == {"A", "B", "C"} and by["A"]["variants"] == 3
+    a = by["A"]["inputs"]
+    assert a["arena_elo"]["value"] == 1450.0 and a["arena_elo"]["variant"] == "A (High)" and a["arena_elo"]["vote_count"] == 900
+    assert a["aa_intelligence_index"]["value"] == 60 and a["aa_intelligence_index"]["variant"] == "A (Max)"
+    assert s["arena_rank_basis"] == "ci"
+    assert by["A"]["arena_rank"] == 1 and by["B"]["arena_rank"] == 1 and by["C"]["arena_rank"] == 3  # overlap = tie
+    assert by["A"]["arena_movement"] is None  # no previous Arena ranks: no fake movement
+    jsonschema.validate(s, json.loads((ROOT / "data/schemas/rankings.schema.json").read_text()))
