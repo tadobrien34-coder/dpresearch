@@ -27,7 +27,7 @@ Both pages were blocked by this session's network policy (`ENOTFOUND lmarena.ai`
 | Charts: requests / bytes | 10 / 1,598,876 | 11 / 1,995,755 | 11 / 1,920,781 |
 | Snapshot file | 397,629 B (12-12) | — | 315,784 B (12-13, compact JSON) |
 | Models scored / with both inputs | 588 / 26 | — | 461 / 43 |
-| validate_data / pytest / check_links | OK 25 files / 28 passed / 0 broken | — | see FINISH |
+| validate_data / pytest / check_links | OK 25 files / 28 passed / 0 broken (30 internal) | — | OK 26 files / 30 passed / 0 broken (30 internal; external unchecked), fresh worktree of ea1e449..299dea2 |
 
 The Charts request count rises only because a 5th daily snapshot exists; the same-date control has the same count. Lighthouse: not established (not installed).
 Commands: `python scripts/build_aliases.py --date 2026-12-13 --write`, `python scripts/build_rankings.py --date 2026-12-13`, measurement script `measure.py` (Playwright, sums `responseBodySize` of every finished request after networkidle).
