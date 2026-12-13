@@ -1,60 +1,88 @@
 {
- "updated": "2026-12-10",
- "techniques": [
-  {
-   "id": "synthid-c2pa-google-images",
-   "name": "SynthID watermark + C2PA Content Credentials (Google image models)",
-   "category": "watermark",
-   "how_it_works": "Google embeds an imperceptible SynthID watermark in generated or edited images and attaches signed C2PA Content Credentials; the Gemini app, Search, Gemini in Chrome and the SynthID Detector can check an image's origin.",
-   "published_accuracy": {
-    "text": "not published (Google's Nano Banana 3 post states no detection accuracy or robustness figure)",
-    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
-   },
-   "weaknesses": [
+  "updated": "2026-12-13",
+  "techniques": [
     {
-     "text": "Gemini's verification covers only content generated or edited by Google AI; other tools' images are not checked, and at launch (Nov 2025) video and audio were not included.",
-     "source": "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
-    }
-   ],
-   "adoption": {
-    "text": "Applied to every image made or edited with Nano Banana 3, rolling out globally from 2026-12-08 across the Gemini app, Search, Flow, AI Studio and the Gemini API.",
-    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
-   },
-   "sources": [
-    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-    "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
-   ],
-   "last_change": {
-    "date": "2026-12-08",
-    "text": "Nano Banana 3 launched with SynthID and C2PA on all outputs."
-   }
-  },
-  {
-   "id": "synthesia-video-detector",
-   "name": "Synthesia AI video detector (provenance check, own platform only)",
-   "category": "content_credentials",
-   "how_it_works": "A free upload tool, no account needed, that looks for C2PA Content Credentials and an invisible Synthesia watermark in MP4, MOV or WebM files; it does not classify video by appearance.",
-   "published_accuracy": {
-    "text": "not published (the page gives no accuracy or reliability figure)",
-    "source": "https://www.synthesia.io/features/ai-video-detector"
-   },
-   "weaknesses": [
+      "id": "synthid-c2pa-google-images",
+      "name": "SynthID watermark + C2PA Content Credentials (Google image models)",
+      "category": "watermark",
+      "how_it_works": "Google embeds an imperceptible SynthID watermark in generated or edited images and attaches signed C2PA Content Credentials; the Gemini app, Search, Gemini in Chrome and the SynthID Detector can check an image's origin.",
+      "published_accuracy": {
+        "text": "not published (Google's Nano Banana 3 post states no detection accuracy or robustness figure)",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      "weaknesses": [
+        {
+          "text": "Gemini's verification covers only content generated or edited by Google AI; other tools' images are not checked, and at launch (Nov 2025) video and audio were not included.",
+          "source": "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
+        }
+      ],
+      "adoption": {
+        "text": "Applied to every image made or edited with Nano Banana 3, rolling out globally from 2026-12-08 across the Gemini app, Search, Flow, AI Studio and the Gemini API.",
+        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+      },
+      "sources": [
+        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+        "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
+      ],
+      "last_change": {
+        "date": "2026-12-08",
+        "text": "Nano Banana 3 launched with SynthID and C2PA on all outputs."
+      }
+    },
     {
-     "text": "Only finds Synthesia identifiers; the page says it is not intended to detect other tools' videos. A negative result does not prove a video is human-made, because editing or re-uploading can strip credentials and the watermark is not guaranteed to survive.",
-     "source": "https://www.synthesia.io/features/ai-video-detector"
+      "id": "synthesia-video-detector",
+      "name": "Synthesia AI video detector (provenance check, own platform only)",
+      "category": "content_credentials",
+      "how_it_works": "A free upload tool, no account needed, that looks for C2PA Content Credentials and an invisible Synthesia watermark in MP4, MOV or WebM files; it does not classify video by appearance.",
+      "published_accuracy": {
+        "text": "not published (the page gives no accuracy or reliability figure)",
+        "source": "https://www.synthesia.io/features/ai-video-detector"
+      },
+      "weaknesses": [
+        {
+          "text": "Only finds Synthesia identifiers; the page says it is not intended to detect other tools' videos. A negative result does not prove a video is human-made, because editing or re-uploading can strip credentials and the watermark is not guaranteed to survive.",
+          "source": "https://www.synthesia.io/features/ai-video-detector"
+        }
+      ],
+      "adoption": {
+        "text": "Watermarking of Synthesia videos began 2026-12-01 per the page; earlier videos may carry C2PA credentials but no watermark. Reported launched 2026-12-09 (secondary source, Unite AI via aienews.org digest; primary page read).",
+        "source": "https://www.synthesia.io/features/ai-video-detector"
+      },
+      "sources": [
+        "https://www.synthesia.io/features/ai-video-detector"
+      ],
+      "last_change": {
+        "date": "2026-12-09",
+        "text": "Free detector and Video Verification API reported launched."
+      }
+    },
+    {
+      "id": "synthid-detector-c2pa-verify-ai",
+      "name": "SynthID Detector adds C2PA checks; Google Cloud Verify AI API (images)",
+      "category": "content_credentials",
+      "how_it_works": "The SynthID Detector portal now checks an uploaded image, video or audio file for C2PA Content Credentials as well as SynthID watermarks from Google and partner models. Google Cloud's Verify AI API for images combines Content Credentials checks with broader AI image detection in one API.",
+      "published_accuracy": {
+        "text": "not published (the announcement gives no accuracy or robustness figure)",
+        "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+      },
+      "weaknesses": [
+        {
+          "text": "The post states no limitations. A provenance check can only report watermarks or credentials that are present; absence is not evidence of human origin. This is a general property of provenance methods, not a figure from Google.",
+          "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+        }
+      ],
+      "adoption": {
+        "text": "SynthID watermark partners named: OpenAI, NVIDIA, Kakao, Apple and, new, HeyGen. Verify AI API for images moved to general availability on 2026-12-10. No usage numbers published.",
+        "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+      },
+      "sources": [
+        "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+        "https://jetstream.blog/2026/12/11/synthid-detector-adds-c2pa-content-credentials/"
+      ],
+      "last_change": {
+        "date": "2026-12-10",
+        "text": "Google announced C2PA checks in SynthID Detector, HeyGen as a new SynthID partner, and general availability of the Verify AI API for images."
+      }
     }
-   ],
-   "adoption": {
-    "text": "Watermarking of Synthesia videos began 2026-12-01 per the page; earlier videos may carry C2PA credentials but no watermark. Reported launched 2026-12-09 (secondary source, Unite AI via aienews.org digest; primary page read).",
-    "source": "https://www.synthesia.io/features/ai-video-detector"
-   },
-   "sources": [
-    "https://www.synthesia.io/features/ai-video-detector"
-   ],
-   "last_change": {
-    "date": "2026-12-09",
-    "text": "Free detector and Video Verification API reported launched."
-   }
-  }
- ]
+  ]
 }
