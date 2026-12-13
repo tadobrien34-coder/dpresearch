@@ -56,3 +56,10 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);color:var(--d
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 main:focus{outline:none}
 .tablewrap td{white-space:nowrap}.tablewrap td:last-child{white-space:normal;min-width:200px}
+
+/* column info buttons */
+button.info { display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box; margin-left: 4px; width: 22px; height: 22px; min-height: 0; flex: none; padding: 0; letter-spacing: 0; text-transform: none; border: 1px solid currentColor; border-radius: 50%; background: none; color: #555; font: italic 600 12px/1 Georgia, serif; cursor: help; vertical-align: 1px; }
+button.info:focus-visible { outline: 2px solid #0f766e; outline-offset: 1px; }
+th .tip { display: none; position: absolute; top: 100%; left: 0; z-index: 5; width: 16rem; padding: .5em .6em; background: #fff; border: 1px solid #ccc; border-radius: 4px; box-shadow: 0 2px 8px rgba(0,0,0,.12); font-weight: 400; font-size: .85rem; line-height: 1.35; text-align: left; white-space: normal; color: #222; text-transform: none; letter-spacing: normal; cursor: auto; }
+button.info[aria-expanded="true"] + .tip { display: block; }
+details.card > summary { cursor: pointer; font-weight: 600; }

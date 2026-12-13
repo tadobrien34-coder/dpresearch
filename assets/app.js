@@ -13,7 +13,7 @@ const empty = t => `<div class="empty">${t}</div>`;
 
 const TABS = [
   ['overview', 'Overview', 'Which AI models and labs lead right now, what moved since the last snapshot, and why?'],
-  ['models', 'Models', 'How do scorable AI models rank on a sourced composite of public leaderboards, and how did that change?'],
+  ['models', 'Models', 'Which AI models do people prefer in blind head-to-head votes (LMArena), and how do they score on an independent benchmark index?'],
   ['labs', 'Labs', 'Which labs lead, judged by their best model, and what is each one known for?'],
   ['lab', 'Lab pages', 'What does each leading lab ship, claim and change over time?'],
   ['charts', 'Charts', 'What do our snapshots show when laid side by side over time?'],
@@ -40,6 +40,22 @@ async function latestSnapshot() {
 }
 
 function inputCell(x, d = 0) { return x ? `<a href="${esc(x.source)}" title="${esc(x.date)}" rel="noopener" target="_blank">${num(x.value, d)}</a>` : '—'; }
+// Column header with an info button (plain-words explanation). Click toggles; Esc or a click elsewhere closes.
+const th = (label, tip) => `<th scope="col">${label}<button type="button" class="info" aria-label="About ${esc(label)}" aria-expanded="false">i</button><span class="tip" role="tooltip">${tip}</span></th>`;
+document.addEventListener('click', e => {
+  const b = e.target.closest('button.info');
+  document.querySelectorAll('button.info[aria-expanded="true"]').forEach(x => { if (x !== b) x.setAttribute('aria-expanded', 'false'); });
+  if (b) { e.stopPropagation(); b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') === 'true' ? 'false' : 'true'); }
+}, true);
+addEventListener('keydown', e => { if (e.key === 'Escape') document.querySelectorAll('button.info[aria-expanded="true"]').forEach(x => x.setAttribute('aria-expanded', 'false')); });
+const arenaSorted = snap => snap.models.filter(m => m.arena_rank != null).sort((a, b) => a.arena_rank - b.arena_rank || b.inputs.arena_elo.value - a.inputs.arena_elo.value);
+function ciCell(a) {
+  return a && a.rating_lower != null && a.rating_upper != null ? `<a href="${esc(a.source)}" title="${esc(a.date)}" rel="noopener" target="_blank">${num(a.rating_lower)}–${num(a.rating_upper)}</a>` : '<span class="note">not in snapshot</span>';
+}
+function modelCell(m) {
+  const v = Object.values(m.inputs).filter(x => x?.variant).map(x => x.variant);
+  return esc(m.model) + (m.variants > 1 ? ` <span class="note" title="Best setting used: ${esc([...new Set(v)].join('; ') || m.model)}">${m.variants} settings</span>` : '');
+}
 function costCell(c) { return c && typeof c === 'object' ? `<a href="${esc(c.source)}" rel="noopener" target="_blank">$${num(c.in, 2)} / $${num(c.out, 2)}</a>` : esc(c || 'not published'); }
 
 function sortable(table) {
@@ -55,9 +71,11 @@ R.overview = async () => {
   const { snap } = await latestSnapshot(); const papers = await tryGet('data/papers_index.json'); const news = await tryGet('data/news.json');
   let h = head('overview', snap?.built);
   if (!snap) return h + empty('No ranking snapshot yet. The first DAILY run (3:47 AM Central) builds <code>data/rankings/&lt;date&gt;.json</code> from the Actions\' raw leaderboard data.');
-  const movers = [...snap.models].filter(m => m.prev_rank != null && m.prev_rank !== m.rank).sort((a, b) => Math.abs(b.prev_rank - b.rank) - Math.abs(a.prev_rank - a.rank)).slice(0, 8);
-  h += `<div class="grid"><section class="card"><h3>Top 10 models</h3><ol>${snap.models.slice(0, 10).map(m => `<li>${esc(m.model)} <span class="note">${esc(m.lab || '')}</span> ${mv(m.movement)}</li>`).join('')}</ol></section>
-  <section class="card"><h3>Biggest movers</h3>${movers.length ? `<ul>${movers.map(m => `<li>${esc(m.model)} ${mv(m.movement)} <span class="note">#${m.prev_rank} → #${m.rank}</span></li>`).join('')}</ul>` : '<p class="note">No movement against the previous snapshot.</p>'}</section>
+  const ranked = arenaSorted(snap); const step = m => parseInt((m.arena_movement || '').slice(1)) || 0;
+  const movers = ranked.filter(m => /^[▲▼]/.test(m.arena_movement || '')).sort((a, b) => step(b) - step(a)).slice(0, 8);
+  const a0 = ranked[0]?.inputs.arena_elo;
+  h += `<div class="grid"><section class="card"><h3>Top 10 models by human preference</h3><ol>${ranked.slice(0, 10).map(m => `<li value="${m.arena_rank}">${esc(m.model)} <span class="note">${esc(m.lab || '')}</span> ${inputCell(m.inputs.arena_elo)}</li>`).join('')}</ol><p class="note">LMArena rating from blind votes, ${a0 ? `${link('source', a0.source)} (${esc(a0.date)})` : ''}. <a href="#models">Full table with intervals and the AA index →</a></p></section>
+  <section class="card"><h3>Biggest movers</h3>${movers.length ? `<ul>${movers.map(m => `<li>${esc(m.model)} ${mv(m.arena_movement)}</li>`).join('')}</ul>` : `<p class="note">${ranked.some(m => m.arena_movement) ? 'No Arena rank changes against the previous snapshot.' : 'Movement resumes with the next snapshot: this one is the first ranked by Arena rating with effort settings folded into one row.'}</p>`}</section>
   <section class="card"><h3>Latest paper</h3>${papers?.papers?.length ? `<p><a href="#reports/${esc(papers.papers[0].path)}">${esc(papers.papers[0].title)}</a></p>` : '<p class="note">None yet.</p>'}</section></div>`;
   if (news?.items?.length) h += `<section class="card"><h3>Top news</h3><ol>${news.items.slice(0, 10).map(n => `<li>${esc(n.summary)} ${link('source', n.source)}</li>`).join('')}</ol></section>`;
   return h;
@@ -67,17 +85,32 @@ R.models = async () => {
   const { snap } = await latestSnapshot();
   let h = head('models', snap?.built);
   if (!snap) return h + empty('No snapshot yet.');
-  const top = snap.models.slice(0, snap.display_top || 100);
-  h += `<div class="controls"><input type="search" id="mf" placeholder="Filter models or labs" aria-label="Filter models"><span class="note">${snap.n_scored} models scored; showing top ${top.length}. Movement vs ${esc(snap.previous || 'no previous snapshot')}. Click a header to sort.</span></div>
-  <div class="tablewrap"><table id="mt"><thead><tr><th>#</th><th>Move</th><th>Model</th><th>Lab</th><th>Modality</th><th>Released</th><th>Score</th><th>Arena Elo</th><th>AA index</th><th>OpenRouter share</th><th>Log ppl</th><th>$ in/out per 1M</th><th>Training FLOP</th><th>Recent</th></tr></thead><tbody>
-  ${top.map(m => `<tr><td class="n">${m.rank}</td><td>${mv(m.movement)}</td><td>${esc(m.model)}${m.low_coverage ? ' <span class="pill unc" title="Scored on one input">1 input</span>' : ''}</td><td>${esc(m.lab || '—')}</td><td>${esc(m.modality || '—')}</td><td>${esc(m.release_date || '—')}</td>
-  <td class="n">${num(m.composite_score, 3)}</td><td class="n">${inputCell(m.inputs.arena_elo)}</td><td class="n">${inputCell(m.inputs.aa_intelligence_index, 1)}</td><td class="n">${inputCell(m.inputs.openrouter_token_share, 4)}</td>
-  <td class="n">${m.log_perplexity && typeof m.log_perplexity === 'object' ? inputCell(m.log_perplexity, 3) : esc(m.log_perplexity ?? '—')}</td><td class="n">${costCell(m.cost)}</td>
-  <td class="n">${typeof m.training_compute === 'object' ? `<a href="${esc(m.training_compute.source)}">${Number(m.training_compute.flop).toExponential(1)}</a>` : esc(m.training_compute)}</td>
-  <td>${m.recent ? link(m.recent.text, m.recent.link) : '—'}</td></tr>`).join('')}</tbody></table></div>`;
+  const ranked = arenaSorted(snap).slice(0, snap.display_top || 100);
+  const unranked = snap.models.filter(m => m.arena_rank == null);
+  const any = f => ranked.some(m => { const v = f(m); return v != null && v !== '' && v !== 'not published' && v !== 'not disclosed'; });
+  const basis = snap.arena_rank_basis === 'ci' ? 'models whose 95% intervals overlap share a rank' : 'ranked by rating; intervals appear after the next data fetch';
+  const cols = [
+    ['#', 'Rank on LMArena’s text leaderboard. ' + (snap.arena_rank_basis === 'ci' ? 'Rank = 1 + the number of models whose 95% interval sits entirely above this one, so statistical ties share a rank.' : 'This snapshot has no published intervals, so rank = 1 + the number of models with a higher rating.'), m => `<td class="n">${m.arena_rank}</td>`],
+    any(m => m.arena_movement) && ['Move', 'Change in Arena rank since the previous snapshot.', m => `<td>${m.arena_movement ? mv(m.arena_movement) : '—'}</td>`],
+    ['Model', 'One row per model. Effort settings (Low, High, Max…) are folded in using data/model_aliases.json; the best-scoring setting counts, named on hover.', m => `<td>${modelCell(m)}</td>`],
+    ['Lab', 'The developer, as the leaderboards name it.', m => `<td>${esc(m.lab || '—')}</td>`],
+    ['Arena rating', 'LMArena rating from blind head-to-head human votes: higher means people preferred the model’s answers more often. Links to the dataset.', m => `<td class="n">${inputCell(m.inputs.arena_elo)}</td>`],
+    ['95% interval', 'LMArena’s published 95% interval for the rating. Two models whose intervals overlap are not clearly different.', m => `<td class="n">${ciCell(m.inputs.arena_elo)}</td>`],
+    any(m => m.inputs.arena_elo?.vote_count) && ['Votes', 'Number of head-to-head votes behind the rating. More votes, narrower interval.', m => `<td class="n">${num(m.inputs.arena_elo?.vote_count)}</td>`],
+    ['AA index', 'Artificial Analysis Intelligence Index (0–100), a separate benchmark score. Shown beside the Arena rank, never mixed into it. Blank: AA has no score for this model.', m => `<td class="n">${inputCell(m.inputs.aa_intelligence_index, 1)}</td>`],
+    ['Composite', 'The weighted percentile score defined in the Method tab (method v' + esc(snap.method_version) + '). Kept for comparison while the official rank basis is reviewed.', m => `<td class="n">${num(m.composite_score, 3)}</td>`],
+    any(m => m.cost) && ['$ in / out per 1M', 'API list price in US dollars per million input / output tokens, from OpenRouter.', m => `<td class="n">${costCell(m.cost)}</td>`],
+    any(m => m.release_date) && ['Released', 'Release date from the desk’s sourced extras.', m => `<td>${esc(m.release_date || '—')}</td>`],
+    any(m => m.recent) && ['Recent', 'Latest sourced news item about the model.', m => `<td>${m.recent ? link(m.recent.text, m.recent.link) : '—'}</td>`],
+  ].filter(Boolean);
+  h += `<p class="note">Order: LMArena rating (${basis}). The AA index is a separate column so two different kinds of evidence are not blended. ${snap.aliases_applied ?? 0} rows fold several effort settings. Sources: ${Object.entries(snap.inputs_used || {}).map(([k, v]) => `${link(k.replace(/_/g, ' '), v.source)} (${esc(v.date)})`).join(', ')}.</p>
+  <div class="controls"><input type="search" id="mf" placeholder="Filter models or labs" aria-label="Filter models"><span class="note">${ranked.length} of ${snap.models.length - unranked.length} Arena-rated models shown. Click a header to sort.</span></div>
+  <div class="tablewrap"><table id="mt"><thead><tr>${cols.map(c => th(c[0], c[1])).join('')}</tr></thead><tbody>
+  ${ranked.map(m => `<tr>${cols.map(c => c[2](m)).join('')}</tr>`).join('')}</tbody></table></div>`;
+  if (unranked.length) h += `<details class="card"><summary>${unranked.length} models with an AA index but no Arena rating</summary><div class="tablewrap"><table id="mu"><thead><tr>${th('Model', 'Effort settings folded into one row, as above.')}${th('Lab', 'The developer, as the leaderboard names it.')}${th('AA index', 'Artificial Analysis Intelligence Index (0–100). Not ranked here: these models have no LMArena rating.')}</tr></thead><tbody>${unranked.sort((a, b) => (b.inputs.aa_intelligence_index?.value ?? 0) - (a.inputs.aa_intelligence_index?.value ?? 0)).map(m => `<tr><td>${modelCell(m)}</td><td>${esc(m.lab || '—')}</td><td class="n">${inputCell(m.inputs.aa_intelligence_index, 1)}</td></tr>`).join('')}</tbody></table></div></details>`;
   return h;
 };
-R.models.after = () => { const t = $('#mt'); if (!t) return; sortable(t); $('#mf').addEventListener('input', e => { const q = e.target.value.toLowerCase(); [...t.tBodies[0].rows].forEach(r => r.hidden = q && !r.innerText.toLowerCase().includes(q)); }); };
+R.models.after = () => { const t = $('#mt'); if (!t) return; sortable(t); if ($('#mu')) sortable($('#mu')); $('#mf').addEventListener('input', e => { const q = e.target.value.toLowerCase(); [...t.tBodies[0].rows].forEach(r => r.hidden = q && !r.innerText.toLowerCase().includes(q)); }); };
 
 R.labs = async () => {
   const { snap } = await latestSnapshot();
@@ -108,15 +141,15 @@ R.lab = async (arg) => {
   return h;
 };
 
-function bump(days, snaps) {
-  const latest = snaps[snaps.length - 1]; const names = latest.models.slice(0, 12).map(m => m.model);
+function bump(days, snaps) {  // Arena rank; only snapshots that carry it (older ones used the composite + unfolded names)
+  const latest = snaps[snaps.length - 1]; const names = arenaSorted(latest).slice(0, 12).map(m => m.model);
   const W = 860, H = 380, L = 40, Rr = 200, T = 20, B = 30, maxR = 25;
   const x = i => L + (days.length === 1 ? 0 : i * (W - L - Rr) / (days.length - 1)), y = r => T + (r - 1) * (H - T - B) / (maxR - 1);
   const col = i => `hsl(${(i * 47) % 360} 55% 40%)`;
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rank bump chart for the top 12 models across snapshots" style="width:100%;height:auto">`;
   for (let r = 1; r <= maxR; r += 4) s += `<text x="${L - 8}" y="${y(r) + 4}" text-anchor="end" font-size="11" fill="#5d6470">#${r}</text>`;
   names.forEach((n, k) => {
-    const pts = snaps.map((sn, i) => { const m = sn.models.find(z => z.model === n); return m && m.rank <= maxR ? [x(i), y(m.rank)] : null; });
+    const pts = snaps.map((sn, i) => { const m = sn.models.find(z => z.model === n); return m?.arena_rank != null && m.arena_rank <= maxR ? [x(i), y(m.arena_rank)] : null; });
     let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p.join(','); });
     s += `<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="2.5"/>`;
     const last = pts[pts.length - 1]; if (last) s += `<circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${col(k)}"/><text x="${last[0] + 8}" y="${last[1] + 4}" font-size="12" fill="${col(k)}">${esc(n)}</text>`;
@@ -139,10 +172,13 @@ R.charts = async () => {
   let h = head('charts', days[days.length - 1]);
   if (!days.length) return h + empty('Charts appear after the first snapshot; the bump chart needs at least two.');
   const snaps = (await Promise.all(days.map(d => tryGet(`data/rankings/${d}.json`)))).filter(Boolean);
-  h += `<section class="card"><h2>Rank bump chart</h2><p class="note">Top 12 models in the newest snapshot, rank in each of the last ${snaps.length} snapshots.</p>${bump(days, snaps)}</section>`;
+  const ar = snaps.filter(sn => sn.arena_rank_basis), arDays = ar.map(sn => sn.date);
+  h += `<section class="card"><h2>Rank bump chart</h2><p class="note">Top 12 models by Arena rank in the newest snapshot, across the ${ar.length} snapshot${ar.length === 1 ? '' : 's'} ranked that way (from ${esc(arDays[0] || '—')}; earlier snapshots used the composite and listed effort settings separately, so they are not mixed in).</p>${ar.length ? bump(arDays, ar) : ''}</section>`;
   h += `<section class="card"><h2>Price vs capability</h2>${pareto(snaps[snaps.length - 1])}</section>`;
   const bpb = await tryGet('data/bpb/estimates.json');
-  h += `<section class="card"><h2>Bits per byte</h2>${bpb ? (bpb.insufficient_data ? `<p>Insufficient data: ${bpb.n_verified} verified points on ${esc(bpb.corpus)} (needs ${bpb.min_verified_points}).</p>` : bpbTable(bpb)) : '<p class="note">No estimate file yet.</p>'}</section>`;
+  // Shown only once estimates exist; until then a one-line status instead of an empty section.
+  if (bpb && !bpb.insufficient_data && bpb.rows?.length) h += `<section class="card"><h2>Bits per byte</h2>${bpbTable(bpb)}</section>`;
+  else h += `<p class="note">Bits-per-byte chart hidden until data exists: ${bpb ? `${bpb.n_verified} of ${bpb.min_verified_points} verified points on ${esc(bpb.corpus)}` : 'no estimate file yet'}. <a href="#method">How it will be built →</a></p>`;
   return h;
 };
 function bpbTable(b) {
