@@ -1,7 +1,7 @@
 {
  "source": "detector_eval_run",
- "url": "https://github.com/tadobrien34-coder/dpresearch/actions/runs/49378930009",
- "fetched": "2026-12-14T19:59:18Z",
+ "url": "https://github.com/tadobrien34-coder/dpresearch/actions/runs/49379355557",
+ "fetched": "2026-12-14T20:01:20Z",
  "models": {
   "image": "onnx-community/ai-image-detection-ONNX",
   "text_classifier": "onnx-community/roberta-base-openai-detector-ONNX",
@@ -13,6 +13,9 @@
  ],
  "limit": null,
  "note": "Raw scores from the in-browser detector. Promote to data/detector_eval.json only in a MONTHLY run, with a change_log line.",
+ "console": [
+  "error: Loading the script 'blob:http://127.0.0.1:51889/72fcb468-7c19-42e6-90ad-ed528c91bccf' violates the following Content Security Policy directive: \"script-src 'self' https://cdn.jsdelivr.net 'wasm-unsafe-eval'\". Note that 'script-src-elem' was not explicitly set, so 'script-src' is used as a fallback. The action has been blocked."
+ ],
  "summary": {
   "text": {
    "status": "failed",
