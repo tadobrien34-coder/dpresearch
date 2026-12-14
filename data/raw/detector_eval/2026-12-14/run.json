@@ -1,0 +1,463 @@
+{
+ "source": "detector_eval_run",
+ "url": "https://github.com/tadobrien34-coder/dpresearch/actions/runs/49378930009",
+ "fetched": "2026-12-14T19:59:18Z",
+ "models": {
+  "image": "onnx-community/ai-image-detection-ONNX",
+  "text_classifier": "onnx-community/roberta-base-openai-detector-ONNX",
+  "text_lm": "Xenova/distilgpt2"
+ },
+ "manifest": "data/detector_testset/manifest.json",
+ "human_fetch": [
+  "arxiv_abstracts_2015_2018: 24 items"
+ ],
+ "limit": null,
+ "note": "Raw scores from the in-browser detector. Promote to data/detector_eval.json only in a MONTHLY run, with a change_log line.",
+ "summary": {
+  "text": {
+   "status": "failed",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  "image": {
+   "status": "no_test_set",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null
+  },
+  "video": {
+   "status": "no_test_set",
+   "metrics": null,
+   "calibration": null,
+   "test_set": null
+  }
+ },
+ "rows": [
+  {
+   "id": "ai-text-01",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-02",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-03",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-04",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-05",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-06",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-07",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-08",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-09",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-10",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-11",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-12",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-13",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-14",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-15",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "ai-text-16",
+   "modality": "text",
+   "label": "ai",
+   "generator": "Claude Opus 5.5 (Anthropic)",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.05854v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.05854v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.05964v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.05964v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.05970v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.05970v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06060v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06060v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06095v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06095v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06114v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06114v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06115v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06115v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06129v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06129v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06170v3",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06170v3",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06180v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06180v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06195v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06195v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06202v4",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06202v4",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06209v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06209v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06225v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06225v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06237v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06237v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06241v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06241v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06243v6",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06243v6",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06262v3",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06262v3",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06272v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06272v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06284v1",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06284v1",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06297v3",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06297v3",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06450v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06450v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06478v2",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06478v2",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  },
+  {
+   "id": "human-1501.06521v3",
+   "modality": "text",
+   "label": "human",
+   "source": "arxiv_abstracts_2015_2018",
+   "link": "http://arxiv.org/abs/1501.06521v3",
+   "score": null,
+   "perplexity": null,
+   "burstiness": null,
+   "error": "model unavailable: no available backend found. ERR: [wasm] TypeError: Failed to fetch dynamically i"
+  }
+ ]
+}
