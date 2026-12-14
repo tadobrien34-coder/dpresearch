@@ -1,6 +1,110 @@
 {
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "statements": [
+  {
+   "date": "2026-12-13",
+   "speaker": "Dario Amodei",
+   "role": "CEO, Anthropic",
+   "setting": "CBS 60 Minutes interview with Ross Douthat, recorded 9 Dec, aired 13 Dec (relay: Dealroom; CBS page could not be opened)",
+   "kind": "paraphrase",
+   "text": "Said leaders from traditional tech do not understand that AI failures are not single fixable bugs; asked whether he meant Huang and Zuckerberg, he answered 'people like that'.",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "AI risk is not a bug-fixing problem; criticises other tech leaders' framing"
+   },
+   "link": "https://dealroom.co/news/181044-leaders-like-jensen-huang-and-mark-zuckerberg-don-t-grasp-how-unpredicta/"
+  },
+  {
+   "date": "2026-12-10",
+   "speaker": "Jensen Huang",
+   "role": "CEO, Nvidia",
+   "setting": "Closed House Intelligence Committee session (relay: NPR via KUOW; prepared remarks shared by Nvidia were not linked; no transcript)",
+   "kind": "paraphrase",
+   "text": "Said Nvidia will stop selling chips to regional cloud providers abroad and will instead supply complete systems it keeps owning for their useful life, giving it visibility of where each system is and who uses it; apologised for a personal relationship he called a serious mistake.",
+   "topics": [
+    "compute",
+    "regulation"
+   ],
+   "position": {
+    "compute": "shift from chip sales to retained-ownership systems for foreign regional clouds",
+    "regulation": "accepts tighter end-use control (3 Dec: 'will comply with whatever policy government sets')"
+   },
+   "link": "https://www.kuow.org/npr-news/2026-12-10/jensen-huang-tells-lawmakers-nvidia-will-overhaul-chip-sales-outside-the-u-s"
+  },
+  {
+   "date": "2026-12-10",
+   "speaker": "Dario Amodei",
+   "role": "CEO, Anthropic",
+   "setting": "TIME Person of the Year interview (relay: RealClearPolitics video page with partial transcript; TIME's own page could not be opened)",
+   "kind": "quote",
+   "text": "Backs legislation that would let government block AI deployment, including internal deployment, and wants a governance layer involving several democratic governments: \"we're aware of the powers we're giving the government here\".",
+   "topics": [
+    "regulation",
+    "safety",
+    "timelines"
+   ],
+   "position": {
+    "regulation": "supports government power to block deployment, multi-government oversight",
+    "timelines": "expects these debates to turn serious 'in the next year'"
+   },
+   "link": "https://www.realclearpolitics.com/technology/video/anthropics-dario-amodei-were-aware-of-the-powers-were-giving-the-government-here-2026-12-10",
+   "link_kind": "video"
+  },
+  {
+   "date": "2026-12-07",
+   "speaker": "Mustafa Suleyman",
+   "role": "CEO, Microsoft AI",
+   "setting": "Fortune Brainstorm AI, San Francisco, on stage with Jeremy Kahn (relay: Fortune article; no video link found)",
+   "kind": "paraphrase",
+   "text": "Expects models to exceed human-level performance on most digital knowledge-work tasks likely in 2027 and certainly by 2028; says models cannot suffer and do not merit moral protection; calls safety and containment the priority; says Microsoft deliberately stays two to three months behind the frontier.",
+   "topics": [
+    "timelines",
+    "safety",
+    "other"
+   ],
+   "position": {
+    "timelines": "human-level digital knowledge work 2027, certainly 2028 (looser than his Feb '18 months' claim, per Fortune)",
+    "safety": "containment first; flags self-sustaining agents and open-weight models"
+   },
+   "link": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
+  },
+  {
+   "date": "2026-12-06",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "The a16z Show podcast with Ben Horowitz and Erik Torenberg (episode page with video and audio)",
+   "kind": "paraphrase",
+   "text": "Says humanity is on the eve of the singularity and AI could compress a thousand years of invention into one; names the main risk as society adapting at human speed while machines work at machine speed, and suggests there may need to be limits on how much smarter AI gets relative to people.",
+   "topics": [
+    "timelines",
+    "safety"
+   ],
+   "position": {
+    "timelines": "'eve of the singularity' (stronger than 1 Dec: 'very different by end of 2027')",
+    "safety": "possible cap on AI capability relative to humans; adaptation-speed mismatch is the main risk"
+   },
+   "link": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/",
+   "link_kind": "video"
+  },
+  {
+   "date": "2026-12-04",
+   "speaker": "Jared Kaplan",
+   "role": "Co-founder and Chief Science Officer, Anthropic",
+   "setting": "Anthropic research post 'Measuring model capabilities for pacing the frontier'",
+   "kind": "paraphrase",
+   "text": "Argues pretraining loss alone is a weak yardstick for pacing AI progress; proposes tracking post-training capability (e.g. Epoch Capabilities Index), monitor-evasion evals and AI speed-up of AI research together, and backs a set delay before frontier models are used for capabilities research.",
+   "topics": [
+    "safety",
+    "regulation"
+   ],
+   "position": {
+    "safety": "pace the frontier using several capability measures, not pretraining loss alone"
+   },
+   "link": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier",
+   "link_kind": "primary_text"
+  },
   {
    "date": "2026-12-03",
    "speaker": "Jensen Huang",

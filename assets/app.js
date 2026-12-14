@@ -108,26 +108,71 @@ R.lab = async (arg) => {
   return h;
 };
 
+// Rank bump chart (UI_BACKLOG #1): colour = lab (3 validated slots + grey "other"), direct labels in ink with
+// collision avoidance and leader lines, hover/focus highlights one model, tooltip lists its rank per snapshot,
+// and a table view carries every value (relief for the two light slots under 3:1 contrast).
+const LAB_COL = { OpenAI: '#257de0', Anthropic: '#f47230', Google: '#00b894' }, OTHER_COL = '#8a8f98';
+const labCol = l => LAB_COL[l] || OTHER_COL;
 function bump(days, snaps) {
-  const latest = snaps[snaps.length - 1]; const names = latest.models.slice(0, 12).map(m => m.model);
-  const W = 860, H = 380, L = 40, Rr = 200, T = 20, B = 30, maxR = 25;
-  const x = i => L + (days.length === 1 ? 0 : i * (W - L - Rr) / (days.length - 1)), y = r => T + (r - 1) * (H - T - B) / (maxR - 1);
-  const col = i => `hsl(${(i * 47) % 360} 55% 40%)`;
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Rank bump chart for the top 12 models across snapshots" style="width:100%;height:auto">`;
-  for (let r = 1; r <= maxR; r += 4) s += `<text x="${L - 8}" y="${y(r) + 4}" text-anchor="end" font-size="11" fill="#5d6470">#${r}</text>`;
-  names.forEach((n, k) => {
-    const pts = snaps.map((sn, i) => { const m = sn.models.find(z => z.model === n); return m && m.rank <= maxR ? [x(i), y(m.rank)] : null; });
-    let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p.join(','); });
-    s += `<path d="${d}" fill="none" stroke="${col(k)}" stroke-width="2.5"/>`;
-    const last = pts[pts.length - 1]; if (last) s += `<circle cx="${last[0]}" cy="${last[1]}" r="4" fill="${col(k)}"/><text x="${last[0] + 8}" y="${last[1] + 4}" font-size="12" fill="${col(k)}">${esc(n)}</text>`;
+  const latest = snaps[snaps.length - 1], top = latest.models.slice(0, 12);
+  const avail = Math.round((document.querySelector('#main')?.clientWidth || 900) - 40);
+  const W = Math.max(320, Math.min(1100, avail)), narrow = W < 600, fs = narrow ? 11 : 12;
+  const L = 34, Rr = narrow ? 128 : 250, T = 14, B = 28, gap = fs + 4;
+  const series = top.map((m, k) => ({ k, name: m.model, lab: m.lab, ranks: snaps.map(sn => sn.models.find(z => z.model === m.model)?.rank ?? null) }));
+  const maxR = Math.min(25, Math.max(12, ...series.flatMap(z => z.ranks.filter(r => r != null && r <= 25))));
+  const H = Math.max(260, T + B + (maxR - 1) * (narrow ? 15 : 17));
+  const x = i => L + (snaps.length === 1 ? 0 : i * (W - L - Rr - 8) / (snaps.length - 1)), y = r => T + (r - 1) * (H - T - B) / (maxR - 1);
+  // Label placement: start at each line's end, then push apart top-down and pull back up if the stack overflows.
+  const labs = series.map(z => ({ z, y0: y(z.ranks[z.ranks.length - 1] ?? maxR) })).sort((a, b) => a.y0 - b.y0);
+  labs.forEach((l, i) => { l.y = Math.max(l.y0, i ? labs[i - 1].y + gap : T); });
+  for (let i = labs.length - 1; i >= 0; i--) { const lim = i === labs.length - 1 ? H - B : labs[i + 1].y - gap; if (labs[i].y > lim) labs[i].y = lim; }
+  const maxCh = Math.floor((Rr - 26) / (fs * 0.56)), short = n0 => { const n = n0.replace(', Default Fallback', ''); return n.length > maxCh ? n.slice(0, maxCh - 1) + '…' : n; };
+  const lx = x(snaps.length - 1);
+  let s = `<svg class="bump" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="img" aria-label="Rank bump chart: top 12 models in the ${esc(days[days.length - 1])} snapshot and their rank in each of the last ${snaps.length} snapshots. A table view follows.">`;
+  for (let r = 1; r <= maxR; r++) if (r === 1 || r % 5 === 0) s += `<line x1="${L}" x2="${lx}" y1="${y(r)}" y2="${y(r)}" stroke="#eeebe4"/><text x="${L - 6}" y="${y(r) + 4}" text-anchor="end" font-size="11" fill="#5d6470">#${r}</text>`;
+  days.forEach((d, i) => { const n = days.length - 1, st = Math.ceil(days.length / (narrow ? 4 : 8)); if ((i % st === 0 && (i === n || x(n) - x(i) >= 44)) || i === n) s += `<text x="${x(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5d6470">${esc(d.slice(5))}</text>`; });
+  labs.forEach(({ z, y: ly }) => {
+    const c = labCol(z.lab), pts = z.ranks.map((r, i) => r != null && r <= maxR ? [x(i), y(r)] : null);
+    let d = ''; pts.forEach((p, i) => { if (p) d += (d && pts[i - 1] ? 'L' : 'M') + p.map(v => v.toFixed(1)).join(','); });
+    const last = pts[pts.length - 1];
+    s += `<g class="bump-s" tabindex="0" data-k="${z.k}" aria-label="${esc(z.name)} (${esc(z.lab)}): ranks ${z.ranks.map(r => r ?? 'unranked').join(', ')}">`
+      + `<path class="hit" d="${d}" fill="none" stroke="transparent" stroke-width="14"/>`
+      + `<path class="ln" d="${d}" fill="none" stroke="${c}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>`
+      + pts.map(p => p ? `<circle cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="3.5" fill="${c}" stroke="#fff" stroke-width="2"/>` : '').join('')
+      + (last ? `<path d="M${last[0] + 5},${last[1]}L${lx + 14},${ly}" stroke="#c9c6bd" fill="none"/>` : '')
+      + `<circle cx="${lx + 19}" cy="${ly}" r="4" fill="${c}"/><text x="${lx + 27}" y="${ly + 4}" font-size="${fs}" fill="#16181d">${esc(short(z.name))}</text>`
+      + `<rect x="${lx + 12}" y="${ly - gap / 2}" width="${Rr - 4}" height="${gap}" fill="transparent"/></g>`;
   });
-  days.forEach((d, i) => { if (i % Math.ceil(days.length / 8) === 0 || i === days.length - 1) s += `<text x="${x(i)}" y="${H - 8}" font-size="11" text-anchor="middle" fill="#5d6470">${d.slice(5)}</text>`; });
-  return s + '</svg>';
+  s += '</svg>';
+  const used = [...new Set(series.map(z => LAB_COL[z.lab] ? z.lab : 'Other'))];
+  const legend = `<div class="legend" aria-hidden="true">${used.map(l => `<span><i style="background:${LAB_COL[l] || OTHER_COL}"></i>${esc(l)}</span>`).join('')}</div>`;
+  const table = `<details class="tview"><summary>Table view</summary><div class="tablewrap"><table><thead><tr><th>Model</th><th>Lab</th>${days.map(d => `<th>${esc(d.slice(5))}</th>`).join('')}</tr></thead><tbody>${series.map(z => `<tr><td>${esc(z.name)}</td><td>${esc(z.lab)}</td>${z.ranks.map(r => `<td>${r ?? '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></details>`;
+  window.__bump = { days, series };
+  return `${legend}<p class="bump-tip" aria-live="polite"><span class="note">Hover, tap or tab to a line to see its rank in every snapshot.</span></p><div class="bump-wrap">${s}</div>${table}`;
+}
+function bumpHeadline(snaps) {
+  const m = snaps[snaps.length - 1]?.models?.[0]; if (!m) return '';
+  return `<b>${esc(m.model)} (${esc(m.lab)}) is #1${m.prev_rank && m.prev_rank !== 1 ? `, up from #${m.prev_rank}` : m.prev_rank === 1 ? ', unchanged' : ''}.</b>`;
+}
+function bumpInteract() {
+  const wrap = document.querySelector('.bump-wrap'); if (!wrap || !window.__bump) return;
+  const tip = document.querySelector('.bump-tip'), idle = tip.innerHTML, svg = wrap.querySelector('svg'), { days, series } = window.__bump;
+  const show = g => {
+    svg.classList.add('has-focus'); svg.querySelectorAll('.bump-s').forEach(e => e.classList.toggle('on', e === g));
+    const z = series[+g.dataset.k];
+    tip.innerHTML = `<i style="background:${labCol(z.lab)}"></i><b>${esc(z.name)}</b> <span class="note">${esc(z.lab)}</span><br>${z.ranks.map((r, i) => `${esc(days[i].slice(5))}: <b>${r == null ? '—' : '#' + r}</b>`).join(' · ')}`;
+  };
+  const hide = () => { svg.classList.remove('has-focus'); svg.querySelectorAll('.bump-s.on').forEach(e => e.classList.remove('on')); tip.innerHTML = idle; };
+  svg.querySelectorAll('.bump-s').forEach(g => {
+    g.addEventListener('pointerenter', () => show(g)); g.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') hide(); });
+    g.addEventListener('focus', () => show(g)); g.addEventListener('blur', hide);
+  });
+  svg.addEventListener('keydown', e => { if (e.key === 'Escape') { document.activeElement?.blur(); hide(); } });
 }
 function pareto(snap) {
   const pts = snap.models.filter(m => typeof m.cost === 'object' && m.cost.out > 0);
   if (pts.length < 3) return '<p class="note">Fewer than 3 models with a published price: no chart.</p>';
-  const W = 860, H = 380, L = 50, T = 20, B = 40, Rr = 20, xs = pts.map(m => Math.log10(m.cost.out));
+  const W = Math.max(320, Math.min(1100, Math.round((document.querySelector('#main')?.clientWidth || 900) - 40))), H = W < 600 ? 300 : 380, L = 50, T = 20, B = 40, Rr = 20, xs = pts.map(m => Math.log10(m.cost.out));
   const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, x = v => L + (Math.log10(v) - x0) / ((x1 - x0) || 1) * (W - L - Rr), y = v => H - B - v * (H - T - B);
   let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Output price versus composite score" style="width:100%;height:auto"><line x1="${L}" y1="${H - B}" x2="${W - Rr}" y2="${H - B}" stroke="#ccc"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#ccc"/>`;
   s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#5d6470">Output price, USD per 1M tokens (log scale)</text><text x="14" y="${H / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle" font-size="12" fill="#5d6470">Composite score</text>`;
@@ -139,12 +184,13 @@ R.charts = async () => {
   let h = head('charts', days[days.length - 1]);
   if (!days.length) return h + empty('Charts appear after the first snapshot; the bump chart needs at least two.');
   const snaps = (await Promise.all(days.map(d => tryGet(`data/rankings/${d}.json`)))).filter(Boolean);
-  h += `<section class="card"><h2>Rank bump chart</h2><p class="note">Top 12 models in the newest snapshot, rank in each of the last ${snaps.length} snapshots.</p>${bump(days, snaps)}</section>`;
+  h += `<section class="card"><h2>Rank bump chart</h2><p class="note">${bumpHeadline(snaps)} Top 12 models in the newest snapshot, rank in each of the last ${snaps.length} snapshots; colour shows the lab.</p>${bump(days, snaps)}</section>`;
   h += `<section class="card"><h2>Price vs capability</h2>${pareto(snaps[snaps.length - 1])}</section>`;
   const bpb = await tryGet('data/bpb/estimates.json');
   h += `<section class="card"><h2>Bits per byte</h2>${bpb ? (bpb.insufficient_data ? `<p>Insufficient data: ${bpb.n_verified} verified points on ${esc(bpb.corpus)} (needs ${bpb.min_verified_points}).</p>` : bpbTable(bpb)) : '<p class="note">No estimate file yet.</p>'}</section>`;
   return h;
 };
+R.charts.after = bumpInteract;
 function bpbTable(b) {
   return `<div class="tablewrap"><table><thead><tr><th>Model</th><th>Status</th><th>BPB</th><th>95% CI</th><th>Method / source</th></tr></thead><tbody>${b.rows.map(r => `<tr><td>${esc(r.model)}</td><td><span class="pill ${({ VERIFIED: 'ver', STALE: 'stale', ESTIMATED: 'est' })[r.status] || 'unc'}">${r.status}${r.status === 'VERIFIED' ? ' ✓' : ''}</span></td>
   <td class="n">${r.status === 'STALE' ? `${num(r.old_value, 3)} <span class="note">(${esc(r.old_date)})</span>` : num(r.point, 3)}</td><td class="n">${r.ci95 ? `${r.ci95[0]}–${r.ci95[1]}` : '—'}</td><td>${r.source ? link('source', r.source) : esc(r.method || '')}</td></tr>`).join('')}</tbody></table></div>`;
@@ -228,6 +274,7 @@ R.method = async () => {
   h += `<section class="card"><h2>Change log</h2><ul>${m.change_log.map(c => `<li>${esc(c.date)} · ${esc(c.field)}: ${esc(c.reason)}</li>`).join('')}</ul></section>`;
   return h;
 };
+R.charts.after = bumpInteract;
 
 async function route() {
   const [id, ...rest] = (location.hash.slice(1) || 'overview').split('/');

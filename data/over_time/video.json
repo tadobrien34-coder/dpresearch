@@ -1,6 +1,79 @@
 {
  "modality": "video",
  "question": "How far has AI video generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-10",
- "points": []
+ "updated": "2026-12-14",
+ "points": [
+  {
+   "id": "video-2022-09-29-make-a-video",
+   "date": "2022-09-29",
+   "model": "Make-A-Video",
+   "lab": "Meta AI",
+   "kind": "first_release",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://arxiv.org/abs/2209.14792",
+    "credit": "Sample frames with prompts in the paper; not hosted by us"
+   },
+   "metric": {
+    "name": "Zero-shot FVD on UCF-101 (lower is better)",
+    "value": 367.23,
+    "unit": "(CogVideo English: 701.59)",
+    "source": "https://arxiv.org/abs/2209.14792",
+    "date": "2022-09-29"
+   },
+   "what_changed": {
+    "text": "Built on a text-to-image model: it learned appearance from captioned images and motion from unlabelled video, so it needed no paired text-video data; clips were a few seconds long.",
+    "source": "https://arxiv.org/abs/2209.14792"
+   }
+  },
+  {
+   "id": "video-2024-02-15-sora",
+   "date": "2024-02-15",
+   "model": "Sora",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "credit": "OpenAI technical report samples, incl. the same prompt at 1x, 4x and 32x training compute; not hosted by us"
+   },
+   "metric": {
+    "name": "Quantitative benchmark",
+    "value": "not published",
+    "unit": "(OpenAI gave a qualitative evaluation only)",
+    "source": "https://openai.com/index/video-generation-models-as-world-simulators/",
+    "date": "2024-02-15"
+   },
+   "what_changed": {
+    "text": "A diffusion transformer over \"spacetime patches\" of compressed video, trained at native resolutions with re-captioned data; OpenAI says quality rose markedly with training compute and showed clips up to a minute, while noting physics errors such as glass shattering.",
+    "source": "https://openai.com/index/video-generation-models-as-world-simulators/"
+   }
+  },
+  {
+   "id": "video-2026-12-09-flux-3-1-video",
+   "date": "2026-12-09",
+   "model": "FLUX 3.1 Video",
+   "lab": "Black Forest Labs",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://bfl.ai/blog/flux-3-1-video",
+    "credit": "Black Forest Labs launch page (stills and a studio link); not hosted by us"
+   },
+   "metric": {
+    "name": "Design Arena Elo, Multimodal to Video (vendor-reported)",
+    "value": "1400, rank #1",
+    "unit": "(Multi-Image to Video: 1338, #1)",
+    "source": "https://bfl.ai/blog/flux-3-1-video",
+    "date": "2026-12-09"
+   },
+   "what_changed": {
+    "text": "Combines several reference images, clips and audio in one request and generates video with sound, aimed at keeping faces and products consistent across shots. The page states no watermark or content credential.",
+    "source": "https://bfl.ai/blog/flux-3-1-video"
+   }
+  }
+ ]
 }

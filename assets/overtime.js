@@ -6,7 +6,8 @@ const ROOT = new URL('..', import.meta.url).href;
 const modality = document.body.dataset.modality;
 const qs = new URLSearchParams(location.search);
 // ?src= lets tests load a fixture; only same-origin relative .json paths, no traversal.
-const src = /^[\w/-]+\.json$/.test(qs.get('src') || '') ? qs.get('src') : `data/over_time/${modality}.json`;
+const asked = qs.get('src'), srcOk = asked == null || /^[\w/-]+\.json$/.test(asked);
+const src = asked != null && srcOk ? asked : `data/over_time/${modality}.json`;
 const $ = s => document.querySelector(s);
 const EMBED_HOSTS = ['www.youtube-nocookie.com', 'player.vimeo.com', 'www.youtube.com'];
 
@@ -22,13 +23,14 @@ function sample(p) {
 
 function card(p) {
   const m = p.metric;
-  return `<section class="card" data-point="${esc(p.id)}"><h3>${esc(p.model)} <span class="note">· ${esc(p.lab)} · ${esc(p.date)}</span></h3>
+  return `<section class="card" data-point="${esc(p.id)}"><h2 class="ot-h">${esc(p.model)} <span class="note">· ${esc(p.lab)} · ${esc(p.date)}</span></h2>
   <p class="pill">${esc(p.kind.replace(/_/g, ' '))}</p>${sample(p)}
   <p><b>${esc(m.name)}:</b> <a href="${esc(m.source)}" rel="noopener" target="_blank">${esc(m.value)}${m.unit ? ' ' + esc(m.unit) : ''}</a> <span class="note">(as of ${esc(m.date)})</span></p>
   <p><b>What improved and why:</b> ${esc(p.what_changed.text)} <a href="${esc(p.what_changed.source)}" rel="noopener" target="_blank">source</a></p></section>`;
 }
 
 async function main() {
+  if (!srcOk) { $('#app').innerHTML = '<div class="empty">That data source is not allowed: only same-site .json paths without "..".</div>'; $('#upd').textContent = ''; return; }
   const r = await fetch(ROOT + src, { cache: 'no-cache' });
   const d = r.ok ? await r.json() : null;
   $('#q').textContent = d?.question || '';
@@ -38,12 +40,25 @@ async function main() {
   const opts = pts.map((p, i) => `<option value="${i}">${esc(p.date)} · ${esc(p.model)}</option>`).join('');
   $('#app').innerHTML = `<div class="controls"><button class="ghost" id="mode" aria-pressed="false">Compare two points</button>
     <label id="cmpwrap" hidden>A <select id="a">${opts}</select> B <select id="b">${opts}</select></label></div>
-    <div id="single"><div class="ot-rail"><input type="range" id="sl" min="0" max="${pts.length - 1}" step="1" value="${pts.length - 1}" aria-label="Milestone" list="tk">
-    <datalist id="tk">${pts.map((_, i) => `<option value="${i}">`).join('')}</datalist></div>
-    <div class="ot-ticks"><span>${esc(pts[0].date)}</span><span id="cur" aria-live="polite"></span><span>${esc(pts[pts.length - 1].date)}</span></div><div id="one" class="ot-pane"></div></div>
+    <div id="single"><div class="ot-rail"><input type="range" id="sl" min="0" max="${pts.length - 1}" step="1" value="${pts.length - 1}" aria-label="Milestone (use arrow keys to step)" aria-valuetext="">
+    <div class="ot-marks" aria-hidden="true">${pts.map((p, i) => { const yr = p.date.slice(0, 4), show = !i || pts[i - 1].date.slice(0, 4) !== yr;
+      return `<button type="button" tabindex="-1" class="ot-mark" data-i="${i}" style="left:calc(9px + (100% - 18px) * ${pts.length > 1 ? i / (pts.length - 1) : 0})" title="${esc(p.date)} · ${esc(p.model)}"><span>${show ? yr : ''}</span></button>`; }).join('')}</div></div>
+    <div class="ot-nav"><button class="ghost" id="prev" aria-label="Earlier milestone">←</button><span id="cur" aria-live="polite"></span><button class="ghost" id="next" aria-label="Later milestone">→</button></div><div id="one" class="ot-pane"></div></div>
     <div id="two" class="ot-pane two" hidden></div>`;
-  const sl = $('#sl'), show = () => { const p = pts[+sl.value]; $('#cur').textContent = `${p.date}: ${p.model}`; $('#one').innerHTML = card(p); };
+  const sl = $('#sl'), last = pts.length - 1;
+  const show = () => { const i = +sl.value, p = pts[i]; $('#cur').innerHTML = `<b>${esc(p.model)}</b> · ${esc(p.lab)} · ${esc(p.date)} <span class="note">(${i + 1} of ${pts.length})</span>`;
+    sl.setAttribute('aria-valuetext', `${p.date}: ${p.model}`); $('#one').innerHTML = card(p);
+    $('#prev').disabled = i === 0; $('#next').disabled = i === last;
+    document.querySelectorAll('.ot-mark').forEach(m => m.classList.toggle('on', +m.dataset.i === i)); };
+  const go = i => { sl.value = Math.max(0, Math.min(last, i)); show(); };
   sl.addEventListener('input', show); show();
+  $('#prev').addEventListener('click', () => go(+sl.value - 1)); $('#next').addEventListener('click', () => go(+sl.value + 1));
+  document.querySelectorAll('.ot-mark').forEach(m => m.addEventListener('click', () => go(+m.dataset.i)));
+  // Swipe on the milestone card: left = later, right = earlier (horizontal swipes only, so vertical scrolling still works).
+  let sx = null, sy = null; const one = $('#one');
+  one.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  one.addEventListener('touchend', e => { if (sx == null) return; const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy; sx = null;
+    if (Math.abs(dx) > 60 && Math.abs(dx) > 2 * Math.abs(dy)) go(+sl.value + (dx < 0 ? 1 : -1)); }, { passive: true });
   const a = $('#a'), b = $('#b'); a.value = 0; b.value = pts.length - 1;
   const cmp = () => { $('#two').innerHTML = card(pts[+a.value]) + card(pts[+b.value]); };
   a.addEventListener('change', cmp); b.addEventListener('change', cmp);

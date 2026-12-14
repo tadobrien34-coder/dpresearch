@@ -1,6 +1,175 @@
 {
  "modality": "writing",
  "question": "How much better has AI writing become since the first notable public text generator, and what drove each jump?",
- "updated": "2026-12-10",
- "points": []
+ "updated": "2026-12-14",
+ "points": [
+  {
+   "id": "writing-2019-02-14-gpt-2",
+   "date": "2019-02-14",
+   "model": "GPT-2 (1.5B)",
+   "lab": "OpenAI",
+   "kind": "first_release",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/better-language-models/",
+    "credit": "OpenAI announcement with human-written prompts and model continuations; not hosted by us"
+   },
+   "metric": {
+    "name": "MMLU average accuracy (57 subjects; random = 25.0%)",
+    "value": "32.4%",
+    "unit": "(1.5B, fine-tuned on UnifiedQA)",
+    "source": "https://arxiv.org/abs/2009.03300",
+    "date": "2020-09-07"
+   },
+   "what_changed": {
+    "text": "The first widely noticed text generator: a next-word predictor with more than 10x the parameters and data of the original GPT, trained on 40GB of web pages. It wrote fluent paragraphs, but on a broad knowledge test it scored barely above chance.",
+    "source": "https://openai.com/index/better-language-models/"
+   }
+  },
+  {
+   "id": "writing-2020-05-28-gpt-3",
+   "date": "2020-05-28",
+   "model": "GPT-3 (175B)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://arxiv.org/abs/2005.14165",
+    "credit": "Samples with prompts in the paper (e.g. generated news articles); not hosted by us"
+   },
+   "metric": {
+    "name": "MMLU average accuracy (57 subjects; random = 25.0%)",
+    "value": "43.9%",
+    "unit": "(few-shot)",
+    "source": "https://arxiv.org/abs/2009.03300",
+    "date": "2020-09-07"
+   },
+   "what_changed": {
+    "text": "More than 100x the parameters of GPT-2 (175B vs 1.5B). The paper showed that a large enough model can do new tasks from a few examples in the prompt, with no retraining; the MMLU authors found only the largest GPT-3 clearly beat chance.",
+    "source": "https://arxiv.org/abs/2005.14165"
+   }
+  },
+  {
+   "id": "writing-2022-11-30-chatgpt",
+   "date": "2022-11-30",
+   "model": "ChatGPT (GPT-3.5)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/chatgpt/",
+    "credit": "OpenAI launch post with sample conversations; not hosted by us"
+   },
+   "metric": {
+    "name": "MMLU accuracy",
+    "value": "70.0%",
+    "unit": "(GPT-3.5, 5-shot, as reported in the GPT-4 Technical Report)",
+    "source": "https://arxiv.org/abs/2303.08774",
+    "date": "2023-03-15"
+   },
+   "what_changed": {
+    "text": "Fine-tuned from a GPT-3.5 model with reinforcement learning from human feedback: trainers wrote and ranked answers, which taught the model to follow instructions in a dialogue. The jump people noticed was usability as much as raw knowledge.",
+    "source": "https://openai.com/index/chatgpt/"
+   }
+  },
+  {
+   "id": "writing-2023-03-14-gpt-4",
+   "date": "2023-03-14",
+   "model": "GPT-4",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://arxiv.org/abs/2303.08774",
+    "credit": "Example prompts and outputs in the GPT-4 Technical Report; not hosted by us"
+   },
+   "metric": {
+    "name": "MMLU accuracy",
+    "value": "86.4%",
+    "unit": "(5-shot)",
+    "source": "https://arxiv.org/abs/2303.08774",
+    "date": "2023-03-15"
+   },
+   "what_changed": {
+    "text": "A larger pre-trained model that also accepts images. OpenAI reports MMLU up from 70.0% (GPT-3.5) to 86.4% and says its exam skills appear to come mainly from pre-training rather than from the human-feedback stage.",
+    "source": "https://arxiv.org/abs/2303.08774"
+   }
+  },
+  {
+   "id": "writing-2026-09-22-claude-opus-5-5",
+   "date": "2026-09-22",
+   "model": "Claude Opus 5.5",
+   "lab": "Anthropic",
+   "kind": "quarterly_snapshot",
+   "sample": {
+    "type": "link",
+    "label": "same-prompt comparison",
+    "url": "https://www.anthropic.com/claude-opus-5-5",
+    "credit": "Anthropic launch post: Opus 5 vs Opus 5.5 answers to the same three prompts; not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "value": 59,
+    "unit": "(Max effort; highest-scoring model released in 2026 Q3 in our 13 Dec snapshot)",
+    "source": "https://artificialanalysis.ai/",
+    "date": "2026-12-13"
+   },
+   "what_changed": {
+    "text": "Anthropic reports Terminal-Bench 4.0 up from 52.3% (Opus 5) to 66.4%, more than 30% faster output and a 40% lower running cost; it attributes the cost cut to needing less compute to serve and fewer tokens per task.",
+    "source": "https://www.anthropic.com/claude-opus-5-5"
+   }
+  },
+  {
+   "id": "writing-2026-11-09-claude-fable-5-2",
+   "date": "2026-11-09",
+   "model": "Claude Fable 5.2",
+   "lab": "Anthropic",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+    "credit": "Anthropic launch post (videos and charts; no text sample published); not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "value": 65,
+    "unit": "(Max effort; top score in our 13 Dec snapshot)",
+    "source": "https://artificialanalysis.ai/",
+    "date": "2026-12-13"
+   },
+   "what_changed": {
+    "text": "Anthropic reports FrontierSWE v2 up from 56.3% (Fable 5.1) to 69.9% and Remote Labor Index from 17.9% to 41.3%, at up to 30% faster speed. The post does not say what training change produced the gains.",
+    "source": "https://www.anthropic.com/claude-fable-and-mythos-5-2"
+   }
+  },
+  {
+   "id": "writing-2026-12-11-gpt-6-3-astra",
+   "date": "2026-12-11",
+   "model": "GPT-6.3 Astra",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732",
+    "credit": "OpenAI launch post (coding screenshots and videos; no text sample published); not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "value": 64,
+    "unit": "(Max effort; GPT-6.2 Astra Max 62, Claude Fable 5.2 Max 65 in the same snapshot)",
+    "source": "https://artificialanalysis.ai/",
+    "date": "2026-12-13"
+   },
+   "what_changed": {
+    "text": "OpenAI says the gains are in coding and engineering work, adds native audio and video understanding and a persistent mode that can work on one problem for more than a day; it reports 67.3% on Terminal-Bench 4.1 but gives no technical cause.",
+    "source": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732"
+   }
+  }
+ ]
 }

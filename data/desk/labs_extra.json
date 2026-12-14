@@ -1,3 +1,147 @@
 {
- "labs": {}
+ "updated": "2026-12-14",
+ "labs": {
+  "OpenAI": {
+   "recent": {
+    "text": "GPT-6.3 Astra launched 11 Dec at unchanged prices; system card keeps cyber at Critical. OpenRouter dropped 9 older OpenAI endpoints this week.",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "reported_users": {
+    "value": "1.2B weekly ChatGPT users",
+    "source": "https://openai.com/index/devday-2026-recap/",
+    "date": "2026-09-29"
+   },
+   "specialty": "frontier multimodal and agentic coding models"
+  },
+  "Anthropic": {
+   "recent": {
+    "text": "10 Dec risk update raises misalignment risk to 'low' and AI R&D risk to 'uncertain'; next frontier pretraining delayed to January.",
+    "link": "https://www.anthropic.com/news/risk-report-updates"
+   },
+   "reported_users": {
+    "value": "users not published; more than 11,900 customers with at least $100k trailing revenue (30 Sep 2026)",
+    "source": "https://www.sec.gov/Archives/edgar/data/0002130357/000162828026067168/anthropicpbc-sx1.htm",
+    "date": "2026-10-26"
+   },
+   "specialty": "frontier models, coding agents, safety research"
+  },
+  "Google": {
+   "recent": {
+    "text": "Released Gemini Transcribe 1 and Transcribe Live 1 speech models on 10 Dec; Transcribe 1 reports 2.2% non-streaming WER.",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+   },
+   "reported_users": {
+    "value": "Gemini app 1B+ monthly active users",
+    "source": "https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/",
+    "date": "2026-10-28"
+   },
+   "specialty": "frontier multimodal models, speech, TPUs"
+  },
+  "Alibaba": {
+   "recent": {
+    "text": "Qwen4-35B-A3B open weights released around 4 Dec (3B active parameters, 1M context), per a relay; licence not verified.",
+    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+   },
+   "specialty": "open-weight and API language models (Qwen)"
+  },
+  "Meta": {
+   "recent": {
+    "text": "Q3 call (21 Oct) lists Muse Wonder, Spark 1.2/1.3 and two open-weight models; no new model news found this week.",
+    "link": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf"
+   },
+   "specialty": "Muse model family for Meta AI"
+  },
+  "moonshot": {
+   "recent": {
+    "text": "OpenRouter's Kimi K3 price moved from $0.19/$15.90 to $1.50/$7.50 per 1M tokens between the 9 and 13 Dec snapshots.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "zai": {
+   "recent": {
+    "text": "GLM-5.4 metered API opened 2 Dec, per a relay; AA and LMArena label this lab differently ('Z AI' vs 'zai').",
+    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+   }
+  },
+  "Baidu": {
+   "recent": {
+    "text": "No dated news found this week; flagship ERNIE 5.1 has Arena Elo 1468 (Arena data of 22 Nov).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Xiaomi": {
+   "recent": {
+    "text": "No dated news found this week; MiMo-V2.6-Pro scores Arena 1493 and AA 30 (13 Dec snapshots).",
+    "link": "https://artificialanalysis.ai/"
+   }
+  },
+  "DeepSeek": {
+   "recent": {
+    "text": "Published a three-tier risk policy (3 Dec) under which frontier models may not get open weights without a safety margin (relay).",
+    "link": "https://unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases"
+   },
+   "specialty": "open-weight language models"
+  },
+  "xai": {
+   "recent": {
+    "text": "Latest flagship Grok 4.7 launched 21 Sep; LMArena labels the lab 'xai', AA labels it 'SpaceXAI'.",
+    "link": "https://siliconangle.com/2026/09/21/spacex-launches-grok-4-7-with-long-horizon-processing-safety-upgrades/"
+   }
+  },
+  "Amazon": {
+   "recent": {
+    "text": "Amazon Ergo appeared 1 Dec (AA index 38); trackers list it as open-weight, not confirmed on a primary page.",
+    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+   }
+  },
+  "bytedance": {
+   "recent": {
+    "text": "No dated news found this week; Dola Seed 2.0 Pro has Arena Elo 1449 (Arena data of 22 Nov).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "NVIDIA": {
+   "recent": {
+    "text": "At NeurIPS (7 Dec) released open models incl. Nemotron-Cascade, which won a Best Paper award, and Nemotron-Labs-Sigma.",
+    "link": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+   },
+   "specialty": "GPUs and open models"
+  },
+  "thinky": {
+   "recent": {
+    "text": "Thinking Machines released the Inkling 2 Mini Base model card on 11 Dec (26.4B total, 5.4B active); no benchmarks published.",
+    "link": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/"
+   }
+  },
+  "Tencent": {
+   "recent": {
+    "text": "OpenRouter halved Hy4 prices to $0.417/$1.25 per 1M tokens between 9 and 13 Dec; the Hy3 endpoint was removed.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Mistral": {
+   "recent": {
+    "text": "Began watermarking text and adding signed C2PA metadata to file outputs (2 Dec), with a public verifier; no accuracy figures.",
+    "link": "https://mistral.ai/news/content-authenticity/"
+   }
+  },
+  "meituan": {
+   "recent": {
+    "text": "No dated news found this week; LongCat-Flash-Chat Exp (2602) has Arena Elo 1426 (Arena data of 22 Nov).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Kimi": {
+   "recent": {
+    "text": "Kimi K3.1 Pro scores 47 on the AA index (13 Dec); same company as 'moonshot', which LMArena uses as the lab name.",
+    "link": "https://artificialanalysis.ai/"
+   }
+  },
+  "MiniMax": {
+   "recent": {
+    "text": "MiniMax-M4 research post on 4 Dec: 2.74T total and 66B active parameters, 1M context (relay); weights status unconfirmed.",
+    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+   }
+  }
+ }
 }

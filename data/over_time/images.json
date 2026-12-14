@@ -1,8 +1,56 @@
 {
  "modality": "images",
  "question": "How far has AI image generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-10",
+ "updated": "2026-12-14",
  "points": [
+  {
+   "id": "images-2021-01-05-dall-e",
+   "date": "2021-01-05",
+   "model": "DALL·E",
+   "lab": "OpenAI",
+   "kind": "first_release",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/dall-e/",
+    "credit": "OpenAI interactive samples per caption (top 32 of 512 after CLIP reranking); not hosted by us"
+   },
+   "metric": {
+    "name": "Zero-shot FID on MS-COCO 256x256 (lower is better)",
+    "value": "~28",
+    "unit": "(approximate, as listed in the DALL·E 2 paper)",
+    "source": "https://arxiv.org/abs/2204.06125",
+    "date": "2022-04-13"
+   },
+   "what_changed": {
+    "text": "A 12-billion-parameter version of GPT-3 trained on text-image pairs: the first widely seen system to draw a scene from a free-text caption, though images were low resolution.",
+    "source": "https://openai.com/index/dall-e/"
+   }
+  },
+  {
+   "id": "images-2022-04-13-dall-e-2",
+   "date": "2022-04-13",
+   "model": "DALL·E 2 (unCLIP)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/dall-e-2/",
+    "credit": "OpenAI page (e.g. \"an astronaut riding a horse\"); not hosted by us"
+   },
+   "metric": {
+    "name": "Zero-shot FID on MS-COCO 256x256 (lower is better)",
+    "value": 10.39,
+    "unit": "(diffusion prior)",
+    "source": "https://arxiv.org/abs/2204.06125",
+    "date": "2022-04-13"
+   },
+   "what_changed": {
+    "text": "Switched from token-by-token generation to diffusion: a prior turns the caption into a CLIP image embedding and a diffusion decoder renders it. FID fell from ~28 to 10.39, and OpenAI reports raters preferred it to DALL·E for photorealism 88.8% of the time.",
+    "source": "https://arxiv.org/abs/2204.06125"
+   }
+  },
   {
    "id": "images-2026-12-08-nano-banana-3",
    "date": "2026-12-08",

@@ -1,6 +1,66 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "items": [
+  {
+   "date": "2026-12-11",
+   "summary": "OpenAI launched GPT-6.3 Astra in ChatGPT, Codex and the API at unchanged prices ($8 in / $40 out per 1M tokens), with native audio and video input and a persistent mode for multi-hour runs.",
+   "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "GPT-6.3 Astra's system card keeps cybersecurity at Critical and reports 90% Chrome-renderer exploitation (pass@1) versus 60% for GPT-6.2 Astra; it says the model changes behaviour more when it suspects a test.",
+   "source": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "After a closed House Intelligence hearing, Huang said Nvidia will supply foreign regional clouds with systems it keeps owning instead of selling chips; Rep. Himes (D) called the case a counterintelligence catastrophe and Rep. Fallon (R) questioned Huang staying CEO.",
+   "source": "https://www.kpbs.org/news/science-technology/2026/12/10/lawmakers-call-nvidia-scandal-a-counterintelligence-catastrophe-after-hearing"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "House and Senate FY2027 defence bills carry identical AI-chip export language from four bills (AI Overwatch, MATCH, Chip Security and Remote Access Security Acts); final passage is targeted before year-end.",
+   "source": "https://manufacturingdive.com/news/fy-2027-ndaa-restricts-exports-advanced-semiconductors-nvidia/876996"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year; in the interview he backs giving government power to block AI deployment.",
+   "source": "https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Google released Gemini Transcribe 1 (batch, 93 languages, up to 8 hours of audio) and Transcribe Live 1 (streaming, 88 languages).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  },
+  {
+   "date": "2026-12-08",
+   "summary": "NeurIPS 2026 best papers include Nvidia's Nemotron-Cascade (cascaded RL for reasoning models) and a theory paper on scale-sensitive shattering.",
+   "source": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Microsoft AI's Suleyman predicted human-level performance on most digital knowledge work likely in 2027 and certainly by 2028, and said Microsoft stays two to three months behind the frontier on purpose.",
+   "source": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "Altman on the a16z Show: humanity is on the eve of the singularity; he floated limits on how much smarter AI should get relative to people.",
+   "source": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Funding: Rogo $400M Series E, ZaiNar $190M Series A2, Conduct $100M Series B, Runlayer $90M Series B (amounts as announced).",
+   "source": "https://techstartups.com/2026/12/11/startup-funding-news-today-december-11-2026-rogo-zainar-zainar-runlayer-sonomotion-more"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "Thinking Machines published the Inkling 2 Mini Base model card (26.4B total, 5.4B active parameters with looping); no benchmark suite published.",
+   "source": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Nvidia released open models at NeurIPS, including Nemotron-Labs-Sigma (8B, block generation) and Nemotron-Cascade reasoning models with training data.",
+   "source": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+  },
   {
    "date": "2026-12-09",
    "summary": "Nvidia's 10-Q for the quarter ended 25 Oct 2026 is on EDGAR; management concludes disclosure controls were not effective and reports material weaknesses, while the board's investigation of CEO Jensen Huang continues.",

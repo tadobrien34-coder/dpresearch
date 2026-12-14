@@ -56,3 +56,26 @@ footer{border-top:1px solid var(--line);padding:18px max(4vw,16px);color:var(--d
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 main:focus{outline:none}
 .tablewrap td{white-space:nowrap}.tablewrap td:last-child{white-space:normal;min-width:200px}
+
+/* bump chart (UI_BACKLOG #1) */
+.bump-wrap{position:relative;overflow-x:auto;margin:8px 0}
+svg.bump{display:block;max-width:100%;height:auto}
+svg.bump .bump-s{cursor:pointer;transition:opacity .12s}
+svg.bump .bump-s:focus{outline:none}
+svg.bump.has-focus .bump-s{opacity:.18}
+svg.bump.has-focus .bump-s.on{opacity:1}
+svg.bump .bump-s.on .ln{stroke-width:3.5}
+svg.bump .bump-s.on text{font-weight:700}
+svg.bump .bump-s:focus-visible .ln{stroke-width:3.5}
+.bump-tip{min-height:3em;margin:6px 0 0;font-size:13.5px;line-height:1.5;font-variant-numeric:tabular-nums}.bump-tip i{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+details.tview{margin-top:8px}details.tview summary{cursor:pointer;color:var(--acc);font-weight:600;font-size:14px;min-height:32px}
+.card{overflow-wrap:break-word}
+/* over-time rail (UI_BACKLOG #5) */
+.ot-marks{position:relative;height:30px;margin-top:-6px}
+.ot-mark{position:absolute;top:0;transform:translateX(-50%);min-height:30px;min-width:24px;padding:0 2px;background:none;border:0;color:var(--dim);font:600 11.5px var(--sans);cursor:pointer}
+.ot-mark::before{content:"";display:block;width:2px;height:8px;margin:0 auto 2px;background:#c9c6bd;border-radius:1px}
+.ot-mark.on{color:var(--ink)}.ot-mark.on::before{background:var(--acc);height:10px}
+.ot-nav{display:flex;align-items:center;gap:10px;margin:2px 0 12px}.ot-nav #cur{flex:1;text-align:center;font-size:14.5px}
+.ot-nav button{min-width:44px;padding:0 12px}.ot-nav button:disabled{opacity:.35;cursor:default}
+.ot-h{font-size:1.25rem}
+body[data-modality] #app{min-height:min(1100px,150vh)}

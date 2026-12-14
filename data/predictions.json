@@ -1,4 +1,55 @@
 {
- "updated": null,
- "predictions": []
+ "updated": "2026-12-14",
+ "predictions": [
+  {
+   "id": "ai-2026-12-14-01",
+   "made": "2026-12-14",
+   "statement": "The FY2027 NDAA signed into law by 2027-01-31 contains Chip Security Act location-verification language for advanced AI chip exports.",
+   "probability": 0.7,
+   "resolve_by": "2027-01-31",
+   "criterion": "Enrolled NDAA text on congress.gov includes a Chip Security Act section requiring security/location mechanisms; 'wrong' if not enacted by the date or the section is dropped.",
+   "basis": "Identical language in both chambers' texts (Manufacturing Dive, 2026-12-11); judgement, not a model estimate.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-14-02",
+   "made": "2026-12-14",
+   "statement": "Anthropic announces that pretraining of its next frontier model has started by 2027-01-31.",
+   "probability": 0.5,
+   "resolve_by": "2027-01-31",
+   "criterion": "An anthropic.com post or official statement says the next frontier pretraining run has begun; 'wrong' if no such statement by the date.",
+   "basis": "Risk Report update (2026-12-10) says pretraining is delayed until January with possible further delay; judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-14-03",
+   "made": "2026-12-14",
+   "statement": "The LMArena overall text leaderboard in our raw snapshot shows a leaderboard_publish_date later than 2026-11-22 by 2026-12-31.",
+   "probability": 0.8,
+   "resolve_by": "2026-12-31",
+   "criterion": "data/raw/leaderboards/<date>/lmarena.json publish_date > 2026-11-22 in any snapshot dated on or before 2026-12-31.",
+   "basis": "Arena data unchanged for three weeks; judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-14-04",
+   "made": "2026-12-14",
+   "statement": "A GPT-6.3 Astra row is ranked #1 in our composite on 2026-12-21.",
+   "probability": 0.55,
+   "resolve_by": "2026-12-21",
+   "criterion": "data/rankings/2026-12-21.json models[0].model starts with 'GPT-6.3 Astra'.",
+   "basis": "Holds #1 today on a single input (AA 64); any new alias merge or a new AA release can displace it; judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-14-05",
+   "made": "2026-12-14",
+   "statement": "OpenRouter lists GPT-6.3 Astra at a list price other than $8 input / $40 output per 1M tokens on 2026-12-31.",
+   "probability": 0.1,
+   "resolve_by": "2026-12-31",
+   "criterion": "openai/gpt-6.3-astra row in the newest data/raw/api_prices snapshot on or before 2026-12-31.",
+   "basis": "OpenAI kept GPT-6.2 prices at launch; judgement.",
+   "status": "open"
+  }
+ ]
 }

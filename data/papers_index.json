@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-13T10:01Z",
+ "updated": "2026-12-14T08:24Z",
  "papers": [
+  {
+   "date": "2026-12-14",
+   "tier": "WEEKLY",
+   "title": "AI paper, week of 2026-12-07 (WEEKLY, 2026-12-14)",
+   "path": "papers/2026-12-14-weekly.md",
+   "words": 6422,
+   "incomplete": false
+  },
   {
    "date": "2026-12-13",
    "tier": "DAILY",

@@ -1,88 +1,149 @@
 {
-  "updated": "2026-12-13",
-  "techniques": [
+ "updated": "2026-12-14",
+ "techniques": [
+  {
+   "id": "synthid-c2pa-google-images",
+   "name": "SynthID watermark + C2PA Content Credentials (Google image models)",
+   "category": "watermark",
+   "how_it_works": "Google embeds an imperceptible SynthID watermark in generated or edited images and attaches signed C2PA Content Credentials; the Gemini app, Search, Gemini in Chrome and the SynthID Detector can check an image's origin.",
+   "published_accuracy": {
+    "text": "not published (Google's Nano Banana 3 post states no detection accuracy or robustness figure)",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+   },
+   "weaknesses": [
     {
-      "id": "synthid-c2pa-google-images",
-      "name": "SynthID watermark + C2PA Content Credentials (Google image models)",
-      "category": "watermark",
-      "how_it_works": "Google embeds an imperceptible SynthID watermark in generated or edited images and attaches signed C2PA Content Credentials; the Gemini app, Search, Gemini in Chrome and the SynthID Detector can check an image's origin.",
-      "published_accuracy": {
-        "text": "not published (Google's Nano Banana 3 post states no detection accuracy or robustness figure)",
-        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
-      },
-      "weaknesses": [
-        {
-          "text": "Gemini's verification covers only content generated or edited by Google AI; other tools' images are not checked, and at launch (Nov 2025) video and audio were not included.",
-          "source": "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
-        }
-      ],
-      "adoption": {
-        "text": "Applied to every image made or edited with Nano Banana 3, rolling out globally from 2026-12-08 across the Gemini app, Search, Flow, AI Studio and the Gemini API.",
-        "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
-      },
-      "sources": [
-        "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
-        "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
-      ],
-      "last_change": {
-        "date": "2026-12-08",
-        "text": "Nano Banana 3 launched with SynthID and C2PA on all outputs."
-      }
-    },
-    {
-      "id": "synthesia-video-detector",
-      "name": "Synthesia AI video detector (provenance check, own platform only)",
-      "category": "content_credentials",
-      "how_it_works": "A free upload tool, no account needed, that looks for C2PA Content Credentials and an invisible Synthesia watermark in MP4, MOV or WebM files; it does not classify video by appearance.",
-      "published_accuracy": {
-        "text": "not published (the page gives no accuracy or reliability figure)",
-        "source": "https://www.synthesia.io/features/ai-video-detector"
-      },
-      "weaknesses": [
-        {
-          "text": "Only finds Synthesia identifiers; the page says it is not intended to detect other tools' videos. A negative result does not prove a video is human-made, because editing or re-uploading can strip credentials and the watermark is not guaranteed to survive.",
-          "source": "https://www.synthesia.io/features/ai-video-detector"
-        }
-      ],
-      "adoption": {
-        "text": "Watermarking of Synthesia videos began 2026-12-01 per the page; earlier videos may carry C2PA credentials but no watermark. Reported launched 2026-12-09 (secondary source, Unite AI via aienews.org digest; primary page read).",
-        "source": "https://www.synthesia.io/features/ai-video-detector"
-      },
-      "sources": [
-        "https://www.synthesia.io/features/ai-video-detector"
-      ],
-      "last_change": {
-        "date": "2026-12-09",
-        "text": "Free detector and Video Verification API reported launched."
-      }
-    },
-    {
-      "id": "synthid-detector-c2pa-verify-ai",
-      "name": "SynthID Detector adds C2PA checks; Google Cloud Verify AI API (images)",
-      "category": "content_credentials",
-      "how_it_works": "The SynthID Detector portal now checks an uploaded image, video or audio file for C2PA Content Credentials as well as SynthID watermarks from Google and partner models. Google Cloud's Verify AI API for images combines Content Credentials checks with broader AI image detection in one API.",
-      "published_accuracy": {
-        "text": "not published (the announcement gives no accuracy or robustness figure)",
-        "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
-      },
-      "weaknesses": [
-        {
-          "text": "The post states no limitations. A provenance check can only report watermarks or credentials that are present; absence is not evidence of human origin. This is a general property of provenance methods, not a figure from Google.",
-          "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
-        }
-      ],
-      "adoption": {
-        "text": "SynthID watermark partners named: OpenAI, NVIDIA, Kakao, Apple and, new, HeyGen. Verify AI API for images moved to general availability on 2026-12-10. No usage numbers published.",
-        "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
-      },
-      "sources": [
-        "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
-        "https://jetstream.blog/2026/12/11/synthid-detector-adds-c2pa-content-credentials/"
-      ],
-      "last_change": {
-        "date": "2026-12-10",
-        "text": "Google announced C2PA checks in SynthID Detector, HeyGen as a new SynthID partner, and general availability of the Verify AI API for images."
-      }
+     "text": "Gemini's verification covers only content generated or edited by Google AI; other tools' images are not checked, and at launch (Nov 2025) video and audio were not included.",
+     "source": "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
     }
-  ]
+   ],
+   "adoption": {
+    "text": "Applied to every image made or edited with Nano Banana 3, rolling out globally from 2026-12-08 across the Gemini app, Search, Flow, AI Studio and the Gemini API.",
+    "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/"
+   },
+   "sources": [
+    "https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/",
+    "https://blog.google/technology/ai/ai-image-verification-gemini-app/"
+   ],
+   "last_change": {
+    "date": "2026-12-08",
+    "text": "Nano Banana 3 launched with SynthID and C2PA on all outputs."
+   }
+  },
+  {
+   "id": "synthesia-video-detector",
+   "name": "Synthesia AI video detector (provenance check, own platform only)",
+   "category": "content_credentials",
+   "how_it_works": "A free upload tool, no account needed, that looks for C2PA Content Credentials and an invisible Synthesia watermark in MP4, MOV or WebM files; it does not classify video by appearance.",
+   "published_accuracy": {
+    "text": "not published (the page gives no accuracy or reliability figure)",
+    "source": "https://www.synthesia.io/features/ai-video-detector"
+   },
+   "weaknesses": [
+    {
+     "text": "Only finds Synthesia identifiers; the page says it is not intended to detect other tools' videos. A negative result does not prove a video is human-made, because editing or re-uploading can strip credentials and the watermark is not guaranteed to survive.",
+     "source": "https://www.synthesia.io/features/ai-video-detector"
+    }
+   ],
+   "adoption": {
+    "text": "Watermarking of Synthesia videos began 2026-12-01 per the page; earlier videos may carry C2PA credentials but no watermark. Reported launched 2026-12-09 (secondary source, Unite AI via aienews.org digest; primary page read).",
+    "source": "https://www.synthesia.io/features/ai-video-detector"
+   },
+   "sources": [
+    "https://www.synthesia.io/features/ai-video-detector"
+   ],
+   "last_change": {
+    "date": "2026-12-09",
+    "text": "Free detector and Video Verification API reported launched."
+   }
+  },
+  {
+   "id": "synthid-detector-c2pa-verify-ai",
+   "name": "SynthID Detector adds C2PA checks; Google Cloud Verify AI API (images)",
+   "category": "content_credentials",
+   "how_it_works": "The SynthID Detector portal now checks an uploaded image, video or audio file for C2PA Content Credentials as well as SynthID watermarks from Google and partner models. Google Cloud's Verify AI API for images combines Content Credentials checks with broader AI image detection in one API.",
+   "published_accuracy": {
+    "text": "not published (the announcement gives no accuracy or robustness figure)",
+    "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+   },
+   "weaknesses": [
+    {
+     "text": "The post states no limitations. A provenance check can only report watermarks or credentials that are present; absence is not evidence of human origin. This is a general property of provenance methods, not a figure from Google.",
+     "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+    }
+   ],
+   "adoption": {
+    "text": "SynthID watermark partners named: OpenAI, NVIDIA, Kakao, Apple and, new, HeyGen. Verify AI API for images moved to general availability on 2026-12-10. No usage numbers published.",
+    "source": "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector"
+   },
+   "sources": [
+    "https://blog.google/innovation-and-ai/technology/ai/new-updates-to-synthid-detector",
+    "https://jetstream.blog/2026/12/11/synthid-detector-adds-c2pa-content-credentials/"
+   ],
+   "last_change": {
+    "date": "2026-12-10",
+    "text": "Google announced C2PA checks in SynthID Detector, HeyGen as a new SynthID partner, and general availability of the Verify AI API for images."
+   }
+  },
+  {
+   "id": "openai-textgrain-text-watermark",
+   "name": "OpenAI textGrain text watermark (ChatGPT/Codex in the EU; API opt-in)",
+   "category": "watermark",
+   "how_it_works": "While the model writes, a secret key splits the vocabulary into blocks and nudges which block each next word is drawn from, within a budget tied to the model's own uncertainty. A detector holding the key rebuilds the split and sums a score over the words; a high total means watermarked. Text looks unchanged to readers.",
+   "published_accuracy": {
+    "text": "OpenAI's paper: 92.80% detection at a 1% nominal false-positive rate (default setting, first 300 tokens). OpenAI's EU page: about 80% for 200-token and 95% for 400-token psychology passages; math substantially lower. Not independently measured: the detector is not public.",
+    "source": "https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf"
+   },
+   "weaknesses": [
+    {
+     "text": "Editing erases it: deleting 20% of words left 47.26% detection (SynthID-Text 43.45%, TextSeal 38.78%) on GPT-5.4 answers to 1,000 ELI5 questions; swapping 10% of words for synonyms cut 400-token detection from about 92% to 66%, 25% to 17%. Some EU languages stay below 60%.",
+     "source": "https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf"
+    },
+    {
+     "text": "OpenAI says a missing watermark does not prove a human wrote the text; short or low-entropy answers carry little evidence.",
+     "source": "https://openai.com/index/eu-text-provenance/"
+    }
+   ],
+   "adoption": {
+    "text": "On by default for eligible ChatGPT and Codex output for EU users on all plans since October 2026; off by default in the API, opt-in worldwide for select models (also Azure, Bedrock, Vertex AI). Detector access case by case for approved researchers. No usage numbers published.",
+    "source": "https://openai.com/index/eu-text-provenance/"
+   },
+   "sources": [
+    "https://cdn.openai.com/pdf/5355b4b4-9738-4fb1-9027-5c1cbbc4200c/textgrain-entropy-calibrated-watermarking-for-language-model-text-dec-2026.pdf",
+    "https://openai.com/index/eu-text-provenance/",
+    "https://the-decoder.com/openais-chatgpt-text-watermark-is-too-unreliable-for-everyday-use/"
+   ],
+   "last_change": {
+    "date": "2026-12-09",
+    "text": "OpenAI's December 2026 textGrain paper with robustness tests reported (The Decoder, 12-09); EU page updated 12-08."
+   }
+  },
+  {
+   "id": "youtube-likeness-detection",
+   "name": "YouTube likeness detection (face-match alerts for AI-altered videos)",
+   "category": "image_video_forensics",
+   "how_it_works": "An enrolled person verifies with a government ID and a short face video; YouTube builds a likeness template, scans new uploads for possible AI-generated or altered versions of that face, and alerts the person, who can request privacy removal, file a copyright claim or archive the match.",
+   "published_accuracy": {
+    "text": "not published (no match rate, false-alert rate or removal rate in YouTube's posts or the coverage read)",
+    "source": "https://www.techrepublic.com/article/news-youtube-likeness-detection-mobile-deepfakes/"
+   },
+   "weaknesses": [
+    {
+     "text": "A match is not a finding that a video is fake: genuine footage can be flagged. Only new YouTube uploads are scanned, not older videos or other sites. Removals are judged case by case with parody and satire exceptions. YouTube may keep the face video and template up to three years after last sign-in.",
+     "source": "https://www.techrepublic.com/article/news-youtube-likeness-detection-mobile-deepfakes/"
+    }
+   ],
+   "adoption": {
+    "text": "Partner Program creators from Oct 2025; politicians, officials and journalists from 2026-03-10; from 2026-12-07 any eligible adult account in the Android and iPhone apps, no channel needed. No enrolment numbers published.",
+    "source": "https://blog.youtube/news-and-events/expanding-likeness-detection-civic-leaders-journalists/"
+   },
+   "sources": [
+    "https://www.techrepublic.com/article/news-youtube-likeness-detection-mobile-deepfakes/",
+    "https://blog.youtube/news-and-events/expanding-likeness-detection-civic-leaders-journalists/"
+   ],
+   "last_change": {
+    "date": "2026-12-07",
+    "text": "Enrolment moved into the mobile apps and opened to adults without a channel (announced 12-07, reported by TechRepublic 12-10)."
+   }
+  }
+ ]
 }

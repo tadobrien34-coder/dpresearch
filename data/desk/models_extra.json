@@ -1,3 +1,210 @@
 {
- "models": {}
+ "updated": "2026-12-14",
+ "note": "Every field sourced: recent.link is the source; release_date from the Artificial Analysis raw snapshot of 2026-12-13; prices and Elo cited in text come from data/raw (2026-12-13).",
+ "models": {
+  "GPT-6.3 Astra (Max)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "Launched 11 Dec in ChatGPT, Codex and the API at $8/$40 per 1M tokens, unchanged from GPT-6.2 Astra (OpenAI).",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-12-11"
+  },
+  "GPT-6.3 Astra (Persistent)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "New persistent mode works up to 24 hours per problem; OpenAI reports 78.5% vs 67.3% at max effort on hard math research problems.",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-12-11"
+  },
+  "GPT-6.3 Astra (Xhigh)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "System card (11 Dec): cyber rated Critical; Chrome renderer exploitation 90.0% pass@1 vs 60.0% for GPT-6.2 Astra.",
+    "link": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+   },
+   "release_date": "2026-12-11"
+  },
+  "GPT-6.3 Astra (High)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "API docs: 1,050,000-token context, 128,000 max output, knowledge cutoff 18 May 2026; text, image and audio input.",
+    "link": "https://developers.openai.com/api/docs/models/gpt-6.3-astra"
+   },
+   "release_date": "2026-12-11"
+  },
+  "GPT-6.3 Astra (Medium)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "Same model as GPT-6.3 Astra at medium reasoning effort; launched 11 Dec (OpenAI).",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-12-11"
+  },
+  "GPT-6.2 Astra (Xhigh)": {
+   "lab": "OpenAI",
+   "modality": "multimodal",
+   "recent": {
+    "text": "Superseded on 11 Dec by GPT-6.3 Astra at the same API prices; still listed on OpenRouter at $8/$40 (13 Dec snapshot).",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-11-17"
+  },
+  "Claude Fable 5.2 (Max, Default Fallback)": {
+   "lab": "Anthropic",
+   "modality": "multimodal",
+   "recent": {
+    "text": "OpenAI's 11 Dec launch page puts Fable 5.2 at 64.8 on AA Intelligence Index v5.0.2, above GPT-6.3 Astra's 64.0.",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-11-09"
+  },
+  "Claude Fable 5.2 (High, Default Fallback)": {
+   "lab": "Anthropic",
+   "modality": "multimodal",
+   "recent": {
+    "text": "OpenRouter price $8/$40 per 1M tokens, identical to GPT-6.3 Astra (13 Dec snapshot).",
+    "link": "https://openrouter.ai/api/v1/models"
+   },
+   "release_date": "2026-11-09"
+  },
+  "Claude Fable 5.2 (Xhigh, Default Fallback)": {
+   "lab": "Anthropic",
+   "modality": "multimodal",
+   "recent": {
+    "text": "OpenAI reports Fable 5.2 at 65.8% on Terminal-Bench 4.1 vs 67.3% for GPT-6.3 Astra (vendor-run comparison, 11 Dec).",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   },
+   "release_date": "2026-11-09"
+  },
+  "Claude Opus 5.5 (High)": {
+   "lab": "Anthropic",
+   "modality": "multimodal",
+   "recent": {
+    "text": "OpenAI's 11 Dec comparison lists Opus 5.5 at 65.8% on Terminal-Bench 4.1; now has both Arena and AA inputs after alias review.",
+    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+   }
+  },
+  "Claude Opus 5 (High)": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1502 (Arena data last published 22 Nov); OpenRouter $5/$25 per 1M tokens.",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Claude Opus 4.6 (High)": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1502 (Arena data last published 22 Nov); OpenRouter $5/$25 per 1M tokens.",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Claude Opus 4.6": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1497 (Arena data last published 22 Nov); OpenRouter $5/$25 per 1M tokens.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Claude Fable 5 (High)": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1492 (Arena data of 22 Nov); OpenRouter $10/$50 per 1M tokens (13 Dec).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Claude Opus 4.7 (High)": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1490 (Arena data of 22 Nov); OpenRouter $5/$25 per 1M tokens.",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Claude Opus 4.7": {
+   "lab": "Anthropic",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1483 (Arena data of 22 Nov); OpenRouter $5/$25 per 1M tokens.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Gemini 4 Carbon (High)": {
+   "lab": "Google",
+   "modality": "multimodal",
+   "recent": {
+    "text": "Listed in Google's November roundup (3 Dec) with Neon and Hydrogen; OpenRouter $4/$20 per 1M tokens (13 Dec).",
+    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+   },
+   "release_date": "2026-10-28"
+  },
+  "Gemini 4 Neon (Xhigh)": {
+   "lab": "Google",
+   "modality": "multimodal",
+   "recent": {
+    "text": "Google's launch page (18 Nov) lists $3/$15 pricing; OpenAI's 11 Dec page reports Neon at 61.2% on Terminal-Bench 4.1.",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-neon/"
+   },
+   "release_date": "2026-11-18"
+  },
+  "Gemini 4 Neon (High)": {
+   "lab": "Google",
+   "modality": "multimodal",
+   "recent": {
+    "text": "One of 36 models with both inputs: Arena Elo 1523, AA index 60; OpenRouter $3/$15 per 1M tokens (13 Dec).",
+    "link": "https://artificialanalysis.ai/"
+   },
+   "release_date": "2026-11-18"
+  },
+  "Gemini 3.7 Flash (High)": {
+   "lab": "Google",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1489 (Arena data of 22 Nov); OpenRouter $0.75/$3.75 per 1M tokens.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Gemini 3.5 Flash (High)": {
+   "lab": "Google",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1483 (Arena data of 22 Nov); OpenRouter $1.50/$9 per 1M tokens.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Gemini 3.1 Pro Preview": {
+   "lab": "Google",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; LMArena Elo 1480 (Arena data of 22 Nov); OpenRouter $2/$12 per 1M tokens.",
+    "link": "https://openrouter.ai/api/v1/models"
+   }
+  },
+  "Qwen3.8-Max": {
+   "lab": "Alibaba",
+   "modality": null,
+   "recent": {
+    "text": "No lab news this week; Arena Elo 1485; AA lists a separate 'Qwen3.8 Max (0902)' at 34, not merged (version unclear).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Muse Spark 1.2 (xHigh)": {
+   "lab": "Meta",
+   "modality": null,
+   "recent": {
+    "text": "Meta's Q3 call (21 Oct) lists Muse Spark 1.2 and 1.3; Muse Spark is the Meta AI free-tier default.",
+    "link": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf"
+   }
+  }
+ }
 }

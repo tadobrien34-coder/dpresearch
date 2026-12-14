@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-11",
+ "updated": "2026-12-14",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -38,6 +38,27 @@
    "version": "update to the August 2026 Risk Report",
    "date": "2026-12-10",
    "link": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "GPT-6.3 Astra system card (Preparedness: cyber Critical; bio/chem High; AI self-improvement High, Critical ruled out)",
+   "version": "system card dated 2026-12-11",
+   "date": "2026-12-11",
+   "link": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  },
+  {
+   "lab": "DeepSeek",
+   "name": "Three-tier risk policy (L1-L3) for open-weight releases; frontier-level models need a documented safety margin before weights are released (relay; DeepSeek PDF not opened)",
+   "version": "December 2026",
+   "date": "2026-12-03",
+   "link": "https://unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Measuring model capabilities for pacing the frontier (Kaplan): combine post-training capability, monitor-evasion and AI-R&D speed-up measures",
+   "version": "research post",
+   "date": "2026-12-04",
+   "link": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
   }
  ],
  "legislation": [
@@ -54,6 +75,34 @@
    "status": "Administration recommendation to Congress; no bill reported as introduced or advanced in the source",
    "status_date": "2026-03-20",
    "official_link": "https://www.whitehouse.gov/wp-content/uploads/2026/03/03.20.26-National-Policy-Framework-for-Artificial-Intelligence-Legislative-Recommendations.pdf"
+  },
+  {
+   "name": "Chip Security Act (H.R. 3447), language included in House and Senate FY2027 NDAA texts",
+   "jurisdiction": "United States (Congress)",
+   "status": "Identical language in both chambers' NDAA versions; final NDAA passage targeted before end of 2026 (per Manufacturing Dive, 11 Dec)",
+   "status_date": "2026-12-11",
+   "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/3447/text"
+  },
+  {
+   "name": "AI Overwatch Act (H.R. 6875), in FY2027 NDAA texts",
+   "jurisdiction": "United States (Congress)",
+   "status": "Included in both NDAA versions; not yet enacted",
+   "status_date": "2026-12-11",
+   "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/6875"
+  },
+  {
+   "name": "MATCH Act (H.R. 8170), in FY2027 NDAA texts",
+   "jurisdiction": "United States (Congress)",
+   "status": "Included in both NDAA versions; not yet enacted",
+   "status_date": "2026-12-11",
+   "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/8170"
+  },
+  {
+   "name": "Remote Access Security Act (H.R. 2683), in FY2027 NDAA texts",
+   "jurisdiction": "United States (Congress)",
+   "status": "Included in both NDAA versions; not yet enacted",
+   "status_date": "2026-12-11",
+   "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/2683"
   }
  ]
 }
