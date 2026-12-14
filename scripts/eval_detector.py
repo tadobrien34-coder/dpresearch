@@ -28,6 +28,7 @@ import xml.etree.ElementTree as ET
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 ARXIV = "https://export.arxiv.org/api/query"
+CONSOLE: list[str] = []  # browser console errors/warnings, saved in run.json for diagnosis
 
 
 def auroc(pos: list[float], neg: list[float]) -> float | None:
@@ -133,6 +134,8 @@ def run_items(items, base, tmp, timeout_ms=300_000):
     with sync_playwright() as p:
         b = p.chromium.launch()
         page = b.new_page()
+        page.on("console", lambda m: CONSOLE.append(f"{m.type}: {m.text}"[:400]) if m.type in ("error", "warning") else None)
+        page.on("pageerror", lambda e: CONSOLE.append(f"pageerror: {e}"[:400]))
         page.goto(base + "pages/detector/")
         wait_text(page, "#upd", lambda t: len(t) > 0, 60_000)
         for it in items:
@@ -200,6 +203,7 @@ def main(argv=None) -> int:
            "models": ev["models"], "manifest": "data/detector_testset/manifest.json", "human_fetch": fetch_notes,
            "limit": a.limit or None,
            "note": "Raw scores from the in-browser detector. Promote to data/detector_eval.json only in a MONTHLY run, with a change_log line.",
+           "console": list(dict.fromkeys(CONSOLE))[:40],
            "summary": summarize(rows, today, f"manifest v{man['version']} + fetched human items"),
            "rows": [{k: v for k, v in r.items() if k != "text"} for r in rows]}
     d = pathlib.Path(a.out) / today
