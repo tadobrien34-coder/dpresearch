@@ -1,0 +1,31 @@
+name: detector eval (monthly)
+# Measures the in-browser detector on data/detector_testset/ + fresh human samples, in real Chromium with open internet
+# (the Claude cloud sandbox cannot reach the model CDN). Writes data/raw/detector_eval/<date>/run.json only; the MONTHLY
+# research run promotes the result into data/detector_eval.json with a change_log line.
+on:
+  schedule:
+    - cron: "0 5 1 * *"   # 1st of each month 05:00 UTC = 23:00 Central the night before, ready for the MONTHLY run
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: data-commit, cancel-in-progress: false }
+jobs:
+  eval:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - run: pip install -r requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python scripts/eval_detector.py
+      - run: python scripts/validate_data.py
+      - name: Commit result
+        run: |
+          git config user.name "dpresearch data bot"; git config user.email "actions@users.noreply.github.com"
+          git add data/raw/detector_eval
+          if ! git diff --cached --quiet; then
+            git commit -q -m "data: detector eval $(date -u +%F)"
+            for i in 1 2 3; do git pull -q --rebase && git push -q && break; sleep 5; done
+          fi

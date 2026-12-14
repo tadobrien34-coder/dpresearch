@@ -23,6 +23,7 @@ Research reports · Predictions · Method. Each opens with its research question
 | `data/over_time/{writing,images,video}.json` | AI-over-time milestones | AI Site & Detection desk |
 | `data/detection/techniques.json` | detection technique tracker | AI Site & Detection desk |
 | `data/detector_eval.json` | detector accuracy + calibration (MONTHLY rebuild) | AI Site & Detection desk |
+| `data/detector_testset/manifest.json` + `data/raw/detector_eval/<date>/run.json` | detector test set; raw monthly accuracy run by the `detector eval (monthly)` Action (`scripts/eval_detector.py`), promoted into `detector_eval.json` only by the MONTHLY run | AI Site & Detection desk / Action |
 | `papers/<date>.md`, `papers/<date>-weekly.md`, `papers/<date>-monthly.md` | the AI paper (mirrored to `news/papers/ai/`) | AI desk |
 | `data/schemas/` | JSON Schemas for every file above | — |
 

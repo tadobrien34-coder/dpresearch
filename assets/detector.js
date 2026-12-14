@@ -70,7 +70,9 @@ function render(kind, ev) {
   const m = EVAL.modalities[kind].metrics;
   const lines = explain({ kind, scan: ev.scan, cal, classifier: ev.classifier, stats: ev.stats, frames: ev.frames });
   const pct = x => (x * 100).toFixed(0) + '%';
-  $('#out').innerHTML = `<section class="card det-out" aria-live="polite">
+  const raw = ev.classifier?.score, st = ev.stats || {};
+  // data-* attributes carry the raw numbers for scripts/eval_detector.py (the monthly accuracy run); nothing is sent anywhere.
+  $('#out').innerHTML = `<section class="card det-out" aria-live="polite" data-score="${raw == null ? '' : raw}" data-ppl="${st.perplexity ?? ''}" data-burst="${st.burstiness ?? ''}" data-error="${esc(ev.classifier?.error || '')}">
     <div class="verdict">${verdict(cal)}</div>
     <p>P(AI) ${cal.p == null ? 'not available' : (cal.calibrated ? pct(cal.p) : `${pct(cal.p)} <span class="pill unc">uncalibrated</span>`)} · 95% interval ${pct(cal.ci[0])}–${pct(cal.ci[1])}${cal.uncertain ? ` · <span class="pill unc">uncertain: ${esc(cal.reason || 'inside the uncertain band')}</span>` : ''}</p>
     <div class="meter" role="img" aria-label="Probability scale with the 95% interval"><div class="ci" style="left:${cal.ci[0] * 100}%;width:${(cal.ci[1] - cal.ci[0]) * 100}%"></div>${cal.p != null ? `<div class="pt" style="left:calc(${cal.p * 100}% - 1px)"></div>` : ''}</div>
