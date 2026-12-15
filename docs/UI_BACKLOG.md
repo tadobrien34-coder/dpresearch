@@ -22,7 +22,7 @@ MONTHLY at least 3 (one a new "special" chart). Before/after screenshots go in `
 7. C2PA signature verification in the browser (`@contentauth/c2pa-web`, WASM) instead of presence-only detection.
 8. Table: sticky first column on mobile; CSV download for each table.
 9. Lighthouse: self-host fonts if added; check contrast of movement colours on white. (2026-12-14: home 92/98/96 perf/a11y/best-practices; remaining: home CLS 0.18 and heading order, root index.html favicon 404.)
-10. Detector "Why" list: say when the perplexity/burstiness step could not run (today it is silently omitted; seen in the 2026-12-14 spot-check when model weights were blocked).
+10. (shipped 2026-12-15) Detector "Why" list: say when the perplexity/burstiness step could not run (today it is silently omitted; seen in the 2026-12-14 spot-check when model weights were blocked).
 11. Bump chart: on phones the 12 end labels truncate effort variants ("GPT-6.3 Astra (…"); consider a lab/variant toggle or small multiples by lab.
 
 ## Shipped
@@ -33,3 +33,4 @@ MONTHLY at least 3 (one a new "special" chart). Before/after screenshots go in `
 | 2026-12-14 | #5 Over-time rail: year labels on the rail (click to jump), Earlier/Later buttons, arrow keys with `aria-valuetext`, swipe on the card; invalid `?src=` now shows an error instead of silently loading the default file | `before-over-time-writing-{375,1440}.png`, `after-over-time-writing-{375,1440}.png`, `after-over-time-writing-rail-{375,1440}.png` |
 | 2026-12-14 | Fixes from the audit: Method tab overflowed 52px at 375px (long tokens; `.card{overflow-wrap:break-word}`); Price-vs-capability SVG now sized to the container | `before-method-*` not taken; audit log in the WEEKLY report |
 | 2026-12-14 | Lighthouse 13.8.0 (npx) on AI over time/writing: performance 77 → 97, accessibility 98 → 100, best practices 96 → 100, CLS 0.714 → 0.109 (reserved height for the app area, card titles h3 → h2 for heading order, empty favicon on pages/ to stop the 404 console error) | Lighthouse JSON not committed; scores in the WEEKLY report |
+| 2026-12-15 | #10 Detector "Why" list now states when the perplexity/burstiness step could not run (text mode); root `index.html` empty favicon (home 404 from the 12-14 Lighthouse note) | none (no weights loadable in sandbox; logic covered by pytest) |

@@ -104,7 +104,7 @@ export function verdict(c) {
 }
 
 // Plain-language explanation, built only from evidence that was actually found.
-export function explain({ kind, scan, cal, classifier, stats, frames }) {
+export function explain({ kind, scan, cal, classifier, stats, frames, statsFailed }) {
   const out = [];
   if (scan) {
     if (scan.c2pa.present) out.push(`A content credential (C2PA manifest) is present in the ${scan.c2pa.where}${scan.c2pa.generator ? `, naming the generator "${scan.c2pa.generator}"` : ''}. Its signature is not verified in this version, so treat it as a claim.`);
@@ -118,6 +118,7 @@ export function explain({ kind, scan, cal, classifier, stats, frames }) {
   if (classifier?.error) out.push(`The ${kind} classifier could not run (${classifier.error}).`);
   else if (classifier) out.push(`The open-weight ${kind} classifier (${classifier.model}) gave a raw score of ${classifier.score.toFixed(2)}${frames ? ` averaged over ${frames} sampled frames (range ${classifier.min.toFixed(2)}–${classifier.max.toFixed(2)})` : ''}.`);
   if (stats) out.push(`Text statistics from a small language model: perplexity ${stats.perplexity.toFixed(1)} over ${stats.tokens} tokens${stats.burstiness != null ? `, burstiness ${stats.burstiness.toFixed(2)} across ${stats.sentences} sentences` : ''}. Low perplexity and low burstiness are typical of model text, but also of formulaic or edited human writing.`);
+  else if (statsFailed) out.push('The perplexity and burstiness step could not run (the small language model did not load, or the text had too few sentences), so no text statistics are shown.');
   if (cal) out.push(cal.calibrated ? `Calibrated on our test set: ${(cal.p * 100).toFixed(0)}% of test items scored in this range were AI-made (95% interval ${(cal.ci[0] * 100).toFixed(0)}–${(cal.ci[1] * 100).toFixed(0)}%, n = ${cal.n}).` : `Not calibrated: ${cal.reason}.`);
   return out;
 }

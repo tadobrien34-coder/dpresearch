@@ -68,7 +68,7 @@ async function lmStats(text) {
 function render(kind, ev) {
   const cal = calibrate(ev.classifier?.score ?? null, EVAL.modalities[kind], EVAL.uncertain_rule);
   const m = EVAL.modalities[kind].metrics;
-  const lines = explain({ kind, scan: ev.scan, cal, classifier: ev.classifier, stats: ev.stats, frames: ev.frames });
+  const lines = explain({ kind, scan: ev.scan, cal, classifier: ev.classifier, stats: ev.stats, frames: ev.frames, statsFailed: kind === 'text' && !ev.stats });
   const pct = x => (x * 100).toFixed(0) + '%';
   const raw = ev.classifier?.score, st = ev.stats || {};
   // data-* attributes carry the raw numbers for scripts/eval_detector.py (the monthly accuracy run); nothing is sent anywhere.

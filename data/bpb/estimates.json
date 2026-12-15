@@ -1,6 +1,6 @@
 {
- "updated": "2026-12-14",
- "mode": "WEEKLY",
+ "updated": "2026-12-15",
+ "mode": "DAILY",
  "corpus": "pile_test",
  "n_verified": 0,
  "min_verified_points": 8,

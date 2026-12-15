@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -103,6 +103,13 @@
    "status": "Included in both NDAA versions; not yet enacted",
    "status_date": "2026-12-11",
    "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/2683"
+  },
+  {
+   "name": "Joint Senate Banking and Commerce hearing with Commerce Secretary Lutnick on AI-chip export controls and Nvidia diversion to China",
+   "jurisdiction": "United States (Senate)",
+   "status": "Scheduled for 17 Dec 2026; Banking voted by voice on 3 Dec to authorize a subpoena only if Lutnick does not appear (relay: Let's Data Science); Moreno said he agreed to appear",
+   "status_date": "2026-12-03",
+   "official_link": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Letter-for-Sec.-Lutnick-hearing.pdf"
   }
  ]
 }

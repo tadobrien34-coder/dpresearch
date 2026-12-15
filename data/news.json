@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-15",
  "items": [
+  {
+   "date": "2026-12-12",
+   "summary": "Aleph Alpha released Bienenelfe-Mini, an English-German open-weight mixture-of-experts reasoning model (11.9B total, 0.65B active parameters) under Apache 2.0; it says the model is for research, not production. Benchmark scores are self-reported (relay).",
+   "source": "https://toolnavs.com/article/4228-bienenelfe-mini-goes-open-source-065b-active-parameters-on-one-gpu-but-not-for-p"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Fish Audio released Realtime1-Mini, an open-weight full-duplex voice-agent system pairing a 35B-A3B audio reasoning model with streaming turn detection (tracker entry; model page not found).",
+   "source": "https://www.nocode.mba/ai-release-tracker/2026/12"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "Nasdaq said Anthropic (ticker ANT) joins the Nasdaq-100 before the open on 21 Dec; a Reuters relay says CoreWeave is among five names removed.",
+   "source": "https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "US stocks fell on 14 Dec (S&P 500 -1.15%) as chips and AI names sold off ahead of Oracle's earnings after the close and amid scrutiny of Nvidia chip diversion; Micron reports 17 Dec and Commerce Secretary Lutnick testifies the same day (relay).",
+   "source": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+  },
   {
    "date": "2026-12-11",
    "summary": "OpenAI launched GPT-6.3 Astra in ChatGPT, Codex and the API at unchanged prices ($8 in / $40 out per 1M tokens), with native audio and video input and a persistent mode for multi-hour runs.",
