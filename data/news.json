@@ -1,6 +1,16 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "items": [
+  {
+   "date": "2026-12-14",
+   "summary": "DeepSeek released V4.1-Flash-1214 as open weights (MIT) with computer use and parallel tool calls; it reports Terminal-Bench 4.1 61.1 and OSWorld V2.1 83.3 (vendor figures, relay). Artificial Analysis lists it at index 41.0.",
+   "source": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Oracle reported fiscal Q2 revenue of $22.1B (+38%), cloud revenue +80% and remaining performance obligations of $638B, reaffirming FY27 capex of $90-95B (company release).",
+   "source": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"
+  },
   {
    "date": "2026-12-12",
    "summary": "Aleph Alpha released Bienenelfe-Mini, an English-German open-weight mixture-of-experts reasoning model (11.9B total, 0.65B active parameters) under Apache 2.0; it says the model is for research, not production. Benchmark scores are self-reported (relay).",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -107,8 +107,8 @@
   {
    "name": "Joint Senate Banking and Commerce hearing with Commerce Secretary Lutnick on AI-chip export controls and Nvidia diversion to China",
    "jurisdiction": "United States (Senate)",
-   "status": "Scheduled for 17 Dec 2026; Banking voted by voice on 3 Dec to authorize a subpoena only if Lutnick does not appear (relay: Let's Data Science); Moreno said he agreed to appear",
-   "status_date": "2026-12-03",
+   "status": "17 Dec 2026 session with Commerce Secretary Lutnick; The Next Web (2 Dec) describes it as a sworn, transcribed, closed-door Banking Committee interview rather than a public hearing (CNBC relay); Senate Banking voted 3 Dec to authorize a subpoena only if he did not appear. Sources differ on format.",
+   "status_date": "2026-12-16",
    "official_link": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Letter-for-Sec.-Lutnick-hearing.pdf"
   }
  ]
