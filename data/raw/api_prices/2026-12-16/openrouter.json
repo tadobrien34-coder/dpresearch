@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2026-12-16T03:43:00Z",
+ "fetched": "2026-12-16T18:55:24Z",
  "rows": [
   {
    "model_id": "google/lyria-4",
@@ -16,8 +16,8 @@
    "model_id": "juice/juice-1",
    "model": "MagicPath: Juice 1",
    "lab": "juice",
-   "price_in_usd_per_1m": 4.0,
-   "price_out_usd_per_1m": 22.0,
+   "price_in_usd_per_1m": 3.2,
+   "price_out_usd_per_1m": 17.6,
    "context_length": 32000,
    "created": 1797368414
   },
@@ -43,8 +43,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash-1214",
    "model": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.3,
-   "price_out_usd_per_1m": 1.2,
+   "price_in_usd_per_1m": 0.15,
+   "price_out_usd_per_1m": 0.6,
    "context_length": 1048576,
    "created": 1797250980
   },
@@ -85,11 +85,11 @@
    "created": 1796749366
   },
   {
-   "model_id": "meta/muse-ember-1.1:free",
-   "model": "Meta: Muse Ember 1.1 (free)",
+   "model_id": "meta/muse-ember-1.1",
+   "model": "Meta: Muse Ember 1.1",
    "lab": "meta",
-   "price_in_usd_per_1m": 0.0,
-   "price_out_usd_per_1m": 0.0,
+   "price_in_usd_per_1m": 0.07,
+   "price_out_usd_per_1m": 0.35,
    "context_length": 1048576,
    "created": 1796741635
   },
@@ -691,8 +691,8 @@
    "model_id": "minimax/minimax-m3.1-flash",
    "model": "MiniMax: MiniMax M3.1 Flash",
    "lab": "minimax",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.6,
+   "price_in_usd_per_1m": 0.075,
+   "price_out_usd_per_1m": 0.3,
    "context_length": 1048576,
    "created": 1792379569
   },
@@ -1177,8 +1177,8 @@
    "model_id": "~deepseek/deepseek-pro-latest",
    "model": "DeepSeek: DeepSeek Pro Latest",
    "lab": "~deepseek",
-   "price_in_usd_per_1m": 1.32,
-   "price_out_usd_per_1m": 3.96,
+   "price_in_usd_per_1m": 0.66,
+   "price_out_usd_per_1m": 1.98,
    "context_length": 1048576,
    "created": 1789399174
   },
@@ -1186,8 +1186,8 @@
    "model_id": "~deepseek/deepseek-flash-latest",
    "model": "DeepSeek: DeepSeek Flash Latest",
    "lab": "~deepseek",
-   "price_in_usd_per_1m": 0.3,
-   "price_out_usd_per_1m": 1.2,
+   "price_in_usd_per_1m": 0.15,
+   "price_out_usd_per_1m": 0.6,
    "context_length": 1048576,
    "created": 1789399150
   },
@@ -1618,8 +1618,8 @@
    "model_id": "deepseek/deepseek-v4-pro-0813",
    "model": "DeepSeek: DeepSeek V4 Pro 0813",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 1.32,
-   "price_out_usd_per_1m": 3.96,
+   "price_in_usd_per_1m": 0.66,
+   "price_out_usd_per_1m": 1.98,
    "context_length": 1048576,
    "created": 1786549364
   },
@@ -2437,8 +2437,8 @@
    "model_id": "deepseek/deepseek-v4-pro",
    "model": "DeepSeek: DeepSeek V4 Pro 0423",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.5308,
-   "price_out_usd_per_1m": 1.5604,
+   "price_in_usd_per_1m": 0.77585,
+   "price_out_usd_per_1m": 1.5793,
    "context_length": 1048576,
    "created": 1777000679
   },
@@ -2518,8 +2518,8 @@
    "model_id": "google/gemma-4-26b-a4b-it",
    "model": "Google: Gemma 4 26B A4B ",
    "lab": "google",
-   "price_in_usd_per_1m": 0.0765,
-   "price_out_usd_per_1m": 0.2295,
+   "price_in_usd_per_1m": 0.09,
+   "price_out_usd_per_1m": 0.27,
    "context_length": 262144,
    "created": 1775227989
   },
@@ -2725,8 +2725,8 @@
    "model_id": "qwen/qwen3.5-9b",
    "model": "Qwen: Qwen3.5-9B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.085,
-   "price_out_usd_per_1m": 0.125,
+   "price_in_usd_per_1m": 0.067,
+   "price_out_usd_per_1m": 0.098,
    "context_length": 262144,
    "created": 1773152396
   },
@@ -2797,8 +2797,8 @@
    "model_id": "qwen/qwen3.5-35b-a3b",
    "model": "Qwen: Qwen3.5-35B-A3B",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 1.0,
+   "price_in_usd_per_1m": 0.065,
+   "price_out_usd_per_1m": 0.75,
    "context_length": 262144,
    "created": 1772053822
   },
@@ -3382,8 +3382,8 @@
    "model_id": "qwen/qwen3-vl-235b-a22b-instruct",
    "model": "Qwen: Qwen3 VL 235B A22B Instruct",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.2,
-   "price_out_usd_per_1m": 0.88,
+   "price_in_usd_per_1m": 0.21,
+   "price_out_usd_per_1m": 1.9,
    "context_length": 262144,
    "created": 1758668687
   },
@@ -3409,7 +3409,7 @@
    "model_id": "qwen/qwen3-next-80b-a3b-instruct",
    "model": "Qwen: Qwen3 Next 80B A3B Instruct",
    "lab": "qwen",
-   "price_in_usd_per_1m": 0.09,
+   "price_in_usd_per_1m": 0.1,
    "price_out_usd_per_1m": 1.1,
    "context_length": 262144,
    "created": 1757612213
