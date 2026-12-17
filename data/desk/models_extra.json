@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "note": "Every field sourced: recent.link is the source; release_date from the Artificial Analysis raw snapshot of 2026-12-13; prices and Elo cited in text come from data/raw (2026-12-13).",
  "models": {
   "GPT-6.3 Astra (Max)": {
@@ -214,6 +214,15 @@
     "link": "https://venturebeat.com/technology/deepseek-v4-1-flash-1214-arrives-as-open-weights-under-mit-license-with-autonomous-desktop-control"
    },
    "release_date": "2026-12-14"
+  },
+  "Gemini 4 Neon (xHigh)": {
+   "lab": "Google",
+   "modality": "multimodal",
+   "release_date": "2026-11-18",
+   "recent": {
+    "text": "Released 18 Nov; AA scored the xhigh setting 61 at $3/$15 per 1M tokens. Entered the Arena file 16 Dec (Elo 1521.3); rank rests on Arena alone.",
+    "link": "https://artificialanalysis.ai/articles/gemini-4-neon-intelligence-gain"
+   }
   }
  }
 }

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -15,6 +15,11 @@
    "date": "2026-12-04",
    "summary": "Nvidia filed a late-filing notice (NT 10-Q) citing material weaknesses in financial-reporting controls found in a board investigation of CEO Jensen Huang's relationships; the 10-Q for the quarter ended 25 Oct 2026 is on EDGAR and reports disclosure controls 'not effective'. Not an AI-model incident; tracked as an AI-supply-chain governance and export-control event.",
    "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Anthropic reports banning at least 12 Claude accounts used by a Moscow-based firm to run a deceptive war-recruitment pipeline (OpenAI and Meta report the same network). Counts are Anthropic's reading of its records via a relay; the primary page was not opened.",
+   "source": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
   }
  ],
  "frameworks": [
@@ -107,8 +112,8 @@
   {
    "name": "Joint Senate Banking and Commerce hearing with Commerce Secretary Lutnick on AI-chip export controls and Nvidia diversion to China",
    "jurisdiction": "United States (Senate)",
-   "status": "17 Dec 2026 session with Commerce Secretary Lutnick; The Next Web (2 Dec) describes it as a sworn, transcribed, closed-door Banking Committee interview rather than a public hearing (CNBC relay); Senate Banking voted 3 Dec to authorize a subpoena only if he did not appear. Sources differ on format.",
-   "status_date": "2026-12-16",
+   "status": "Scheduled for 17 Dec 2026. CBS News (3 Dec) reports Senate Banking voted to authorize a subpoena if Commerce Secretary Lutnick did not appear voluntarily, and that Lutnick agreed to a public hearing on the 17th; earlier relays described a closed-door interview, so format differed between sources. Outcome not yet known at the time of this entry.",
+   "status_date": "2026-12-03",
    "official_link": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Letter-for-Sec.-Lutnick-hearing.pdf"
   }
  ]

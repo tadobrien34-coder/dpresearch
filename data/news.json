@@ -1,6 +1,21 @@
 {
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "items": [
+  {
+   "date": "2026-12-15",
+   "summary": "Anthropic, OpenAI and Meta each reported disrupting a Moscow-based network that used AI tools and social accounts to recruit people for Russia's war while promising non-combat jobs. Anthropic's own count (relayed): at least 12 accounts banned, about 190 people in the pipeline in September, at least 15 recorded as arriving in Russia.",
+   "source": "https://explainx.ai/blog/anthropic-openai-meta-russia-recruitment-claude-skala-oneclickvisa-december-2026"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Strider Technologies, in a report shared with CBS News, counted 304 Chinese military-linked procurements seeking Nvidia hardware between June 2023 and September 2026, 64 of them for products under US export restrictions. Nvidia's spokesperson said it opposes use of its products by any adverse military.",
+   "source": "https://cbsnews.com/news/nvidia-ai-chips-china-military"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Anthropic's December Economic Index estimates AI added 0.3 to 1 percentage point a year to US labour-productivity growth since 2025 (its own cautious range) and finds no visible effect yet on unemployment or pay; figures are relayed, the report page was not opened.",
+   "source": "https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/"
+  },
   {
    "date": "2026-12-14",
    "summary": "DeepSeek released V4.1-Flash-1214 as open weights (MIT) with computer use and parallel tool calls; it reports Terminal-Bench 4.1 61.1 and OSWorld V2.1 83.3 (vendor figures, relay). Artificial Analysis lists it at index 41.0.",
