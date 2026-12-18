@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "items": [
   {
    "date": "2026-12-15",
@@ -180,6 +180,21 @@
    "date": "2026-12-09",
    "summary": "Funding round-up (relay): Overland AI $360M package at a $1.5B valuation, Brain Co. $150M Series B at $1B, Mecka $126M Series C at $1.4B, Formal $35M Series A led by a16z; amounts as announced, not verified.",
    "source": "https://techstartups.com/2026/12/09/startup-funding-news-today-december-9-2026-overland-ai-brain-co-ceres-inco-ai-mecka-mottu-more/"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Micron reported fiscal Q1 2027 revenue of $63.61B, non-GAAP EPS $39.93, and guided fiscal Q2 to $68.0B plus or minus $1.5B (company release). Micron's own figures, not audited here.",
+   "source": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Google DeepMind released Lyria 4, a music model that plans a timestamped outline, makes tracks of 45 seconds to 5 minutes at 48 kHz, edits sections or stems, and marks output with a SynthID audio watermark (Google).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Four state attorneys general (RI, NM, KY, NH) sued Anthropic, OpenAI, Meta, Google and others to halt training of high-risk AI models until shown reasonably safe (MacRumors relay; complaint not opened). Plaintiffs' allegations, untested.",
+   "source": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
   }
  ]
 }

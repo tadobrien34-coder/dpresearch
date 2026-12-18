@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -18,7 +18,7 @@
   },
   {
    "date": "2026-12-15",
-   "summary": "Anthropic reports banning at least 12 Claude accounts used by a Moscow-based firm to run a deceptive war-recruitment pipeline (OpenAI and Meta report the same network). Counts are Anthropic's reading of its records via a relay; the primary page was not opened.",
+   "summary": "Anthropic reports (primary page, published 15 Dec) at least 12 accounts banned in a Russia-linked recruitment operation run by Skala Technologies (52 staff): about 190 people entered the pipeline in September 2026, at least 61 processed for visas, at least 15 recorded arriving in Russia. Anthropic's own counts, not audited. OpenAI and Meta report the same network.",
    "source": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
   }
  ],
@@ -112,9 +112,16 @@
   {
    "name": "Joint Senate Banking and Commerce hearing with Commerce Secretary Lutnick on AI-chip export controls and Nvidia diversion to China",
    "jurisdiction": "United States (Senate)",
-   "status": "Scheduled for 17 Dec 2026. CBS News (3 Dec) reports Senate Banking voted to authorize a subpoena if Commerce Secretary Lutnick did not appear voluntarily, and that Lutnick agreed to a public hearing on the 17th; earlier relays described a closed-door interview, so format differed between sources. Outcome not yet known at the time of this entry.",
-   "status_date": "2026-12-03",
+   "status": "Hearing held 17 Dec per CNBC and UPI headlines (pages not opened, so testimony content not verified here); CBS (3 Dec) said a subpoena was authorized if he did not appear. Not law.",
+   "status_date": "2026-12-17",
    "official_link": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Letter-for-Sec.-Lutnick-hearing.pdf"
+  },
+  {
+   "name": "State attorneys general suit v. Anthropic, OpenAI, Meta, Google and others (frontier-model training pause)",
+   "jurisdiction": "United States (Rhode Island, New Mexico, Kentucky, New Hampshire)",
+   "status": "Filed 16 Dec per MacRumors (relay; court and complaint not located; no defendant response reported). Seeks to halt high-risk training and release until shown reasonably safe. Allegations are the plaintiffs' claims, untested.",
+   "status_date": "2026-12-16",
+   "official_link": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
   }
  ]
 }
