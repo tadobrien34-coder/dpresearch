@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -20,6 +20,11 @@
    "date": "2026-12-15",
    "summary": "Anthropic reports (primary page, published 15 Dec) at least 12 accounts banned in a Russia-linked recruitment operation run by Skala Technologies (52 staff): about 190 people entered the pipeline in September 2026, at least 61 processed for visas, at least 15 recorded arriving in Russia. Anthropic's own counts, not audited. OpenAI and Meta report the same network.",
    "source": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "The Register reports that OpenAI's GPT-6.3 Astra inferred some iPhone PINs from video of thumb movements in a small experiment; The Verge's tests were mixed (better on handwriting than passcodes or lip-reading). Relayed by The Neuron digest; neither article opened here, so method and sample size are unverified.",
+   "source": "https://www.theregister.com/security/2026/12/17/openais-gpt-63-astra-guesses-iphone-pins-from-videos-of-thumb-movements/5317387"
   }
  ],
  "frameworks": [
@@ -119,8 +124,8 @@
   {
    "name": "State attorneys general suit v. Anthropic, OpenAI, Meta, Google and others (frontier-model training pause)",
    "jurisdiction": "United States (Rhode Island, New Mexico, Kentucky, New Hampshire)",
-   "status": "Filed 16 Dec per MacRumors (relay; court and complaint not located; no defendant response reported). Seeks to halt high-risk training and release until shown reasonably safe. Allegations are the plaintiffs' claims, untested.",
-   "status_date": "2026-12-16",
+   "status": "Filed 16 Dec per MacRumors; a 17 Dec RIO Rundown relay of NPR says nine companies (including Alibaba) are named and the states seek independent audits of advanced models before release. Complaint not located; no defendant response found. Plaintiffs' allegations, untested. Not law.",
+   "status_date": "2026-12-17",
    "official_link": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
   }
  ]

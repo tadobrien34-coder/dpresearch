@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "items": [
   {
    "date": "2026-12-15",
@@ -195,6 +195,21 @@
    "date": "2026-12-16",
    "summary": "Four state attorneys general (RI, NM, KY, NH) sued Anthropic, OpenAI, Meta, Google and others to halt training of high-risk AI models until shown reasonably safe (MacRumors relay; complaint not opened). Plaintiffs' allegations, untested.",
    "source": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Google released Gemini Helium (replaces Gemini 4 Hydrogen): $1.50 in / $7.50 out per million tokens, 1M context; Google says it matches Hydrogen's top intelligence score with over 40% fewer output tokens and scores 55 on Artificial Analysis Index v5.1 (Hydrogen 50). Vendor-reported figures.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Meta open-sourced Muse Glimmer 1.5 (30B dense, Apache 2.0); Artificial Analysis scores it 31 on its Intelligence Index v5.1, highest open-weights model under 40B, but it declines 51% of questions (AA-Omniscience accuracy 21%).",
+   "source": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Anthropic published 270 Claude-generated biology conjectures with up to $100M in grants ($120,000 cash + $100,000 credits each); four have preliminary lab evidence, none is peer-reviewed, and Anthropic concedes some will prove false (SiliconANGLE relay; Anthropic page not opened).",
+   "source": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
   }
  ]
 }
