@@ -1,0 +1,583 @@
+{
+ "source": "artificial_analysis",
+ "url": "https://artificialanalysis.ai/api/v2/language/models/free",
+ "fetched": "2026-12-19T14:07:16Z",
+ "rows": [
+  {
+   "model": "MiniMax-M4 (Max)",
+   "lab": "MiniMax",
+   "aa_intelligence_index": 43.0,
+   "release_date": "2026-12-03"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (Medium, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 28.0,
+   "release_date": "2026-09-28"
+  },
+  {
+   "model": "Gemini 4 Neon (Low)",
+   "lab": "Google",
+   "aa_intelligence_index": 39.0,
+   "release_date": "2026-11-18"
+  },
+  {
+   "model": "Claude Fable 5.2 (Medium, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 54.0,
+   "release_date": "2026-11-09"
+  },
+  {
+   "model": "ERNIE 5.5 Flash Preview",
+   "lab": "Baidu",
+   "aa_intelligence_index": 29.0,
+   "release_date": "2026-11-23"
+  },
+  {
+   "model": "GPT-6.3 Astra (Low)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 39.0,
+   "release_date": "2026-12-11"
+  },
+  {
+   "model": "GPT-6.1 Terra (Non-reasoning)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 28.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "Gemini 4 Carbon (Medium)",
+   "lab": "Google",
+   "aa_intelligence_index": 53.0,
+   "release_date": "2026-10-28"
+  },
+  {
+   "model": "Step 5",
+   "lab": "StepFun",
+   "aa_intelligence_index": 36.0,
+   "release_date": "2026-11-30"
+  },
+  {
+   "model": "GLM-5.3-Flash (Max)",
+   "lab": "Z.ai",
+   "aa_intelligence_index": 26.0,
+   "release_date": "2026-08-26"
+  },
+  {
+   "model": "GPT-6 Luna (Xhigh)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 21.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "GPT-6.3 Astra (Max)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 61.0,
+   "release_date": "2026-12-11"
+  },
+  {
+   "model": "North Mini Code",
+   "lab": "Cohere",
+   "aa_intelligence_index": 3.0,
+   "release_date": "2026-06-09"
+  },
+  {
+   "model": "Claude Haiku 5.5 (High)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 26.0,
+   "release_date": "2026-10-07"
+  },
+  {
+   "model": "Grok 4.7 (Low)",
+   "lab": "SpaceXAI",
+   "aa_intelligence_index": 28.0,
+   "release_date": "2026-09-21"
+  },
+  {
+   "model": "MiMo-V2.6-Pro",
+   "lab": "Xiaomi",
+   "aa_intelligence_index": 27.0,
+   "release_date": "2026-09-21"
+  },
+  {
+   "model": "GPT-6.3 Astra (Xhigh)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 59.0,
+   "release_date": "2026-12-11"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (High, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 38.0,
+   "release_date": "2026-09-28"
+  },
+  {
+   "model": "Grok 4.7 (High)",
+   "lab": "SpaceXAI",
+   "aa_intelligence_index": 33.0,
+   "release_date": "2026-09-21"
+  },
+  {
+   "model": "GPT-6.2 Sol (Xhigh)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 52.0,
+   "release_date": "2026-11-17"
+  },
+  {
+   "model": "GLM-5.4 (Low)",
+   "lab": "Z.ai",
+   "aa_intelligence_index": 27.0,
+   "release_date": "2026-12-02"
+  },
+  {
+   "model": "Gemini 4 Neon (Medium)",
+   "lab": "Google",
+   "aa_intelligence_index": 51.0,
+   "release_date": "2026-11-18"
+  },
+  {
+   "model": "Gemini Helium (High)",
+   "lab": "Google",
+   "aa_intelligence_index": 50.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "Command A+",
+   "lab": "Cohere",
+   "aa_intelligence_index": 6.0,
+   "release_date": "2026-05-20"
+  },
+  {
+   "model": "Claude Opus 5.5 (Max, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 55.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "GPT-6 Luna (Medium)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 16.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "Muse Wonder (High)",
+   "lab": "Meta",
+   "aa_intelligence_index": 36.0,
+   "release_date": "2026-10-12"
+  },
+  {
+   "model": "Claude Haiku 5.5 (Xhigh)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 31.0,
+   "release_date": "2026-10-07"
+  },
+  {
+   "model": "Claude Haiku 5.5 (Low)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 17.0,
+   "release_date": "2026-10-07"
+  },
+  {
+   "model": "Claude Opus 5.5 (Low, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 32.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "Mistral 5 Flash (Max)",
+   "lab": "Mistral",
+   "aa_intelligence_index": 37.0,
+   "release_date": "2026-12-17"
+  },
+  {
+   "model": "Gemini Helium (Low)",
+   "lab": "Google",
+   "aa_intelligence_index": 25.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "Mistral 5 Nano (Max)",
+   "lab": "Mistral",
+   "aa_intelligence_index": 33.0,
+   "release_date": "2026-12-17"
+  },
+  {
+   "model": "Muse Glimmer (High)",
+   "lab": "Meta",
+   "aa_intelligence_index": 6.0,
+   "release_date": "2026-08-10"
+  },
+  {
+   "model": "Claude Fable 5.2 (Max, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 62.0,
+   "release_date": "2026-11-09"
+  },
+  {
+   "model": "Grok 4.7 (Xhigh)",
+   "lab": "SpaceXAI",
+   "aa_intelligence_index": 34.0,
+   "release_date": "2026-09-21"
+  },
+  {
+   "model": "GPT-6 Luna (Non-reasoning)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 9.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "Kimi K3.1 Pro",
+   "lab": "Kimi",
+   "aa_intelligence_index": 43.0,
+   "release_date": "2026-10-23"
+  },
+  {
+   "model": "Beam 1.0",
+   "lab": "Reflection",
+   "aa_intelligence_index": 15.0,
+   "release_date": "2026-10-16"
+  },
+  {
+   "model": "GPT-6 Luna (Max)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 24.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "GPT-6.3 Astra (High)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 58.0,
+   "release_date": "2026-12-11"
+  },
+  {
+   "model": "Ling 3.2 Flash",
+   "lab": "InclusionAI",
+   "aa_intelligence_index": 29.0,
+   "release_date": "2026-12-05"
+  },
+  {
+   "model": "Claude Fable 5.2 (Xhigh, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 59.0,
+   "release_date": "2026-11-09"
+  },
+  {
+   "model": "Muse Ember 1.1 (Max)",
+   "lab": "Meta",
+   "aa_intelligence_index": 37.0,
+   "release_date": "2026-12-08"
+  },
+  {
+   "model": "Muse Glimmer 1.5 (Xhigh)",
+   "lab": "Meta",
+   "aa_intelligence_index": 31.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "Gemini 4 Neon (Xhigh)",
+   "lab": "Google",
+   "aa_intelligence_index": 59.0,
+   "release_date": "2026-11-18"
+  },
+  {
+   "model": "Claude Haiku 5.5 (Max)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 34.0,
+   "release_date": "2026-10-07"
+  },
+  {
+   "model": "GPT-6 Luna (High)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 19.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1214 (Max)",
+   "lab": "DeepSeek",
+   "aa_intelligence_index": 38.0,
+   "release_date": "2026-12-14"
+  },
+  {
+   "model": "GPT-6.2 Sol (Medium)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 48.0,
+   "release_date": "2026-11-17"
+  },
+  {
+   "model": "Gemini 4 Hydrogen (Low)",
+   "lab": "Google",
+   "aa_intelligence_index": 22.0,
+   "release_date": "2026-11-12"
+  },
+  {
+   "model": "GPT-6.3 Astra (Medium)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 54.0,
+   "release_date": "2026-12-11"
+  },
+  {
+   "model": "Gemini 4 Carbon (High)",
+   "lab": "Google",
+   "aa_intelligence_index": 55.0,
+   "release_date": "2026-10-28"
+  },
+  {
+   "model": "Gemini Helium (Medium)",
+   "lab": "Google",
+   "aa_intelligence_index": 40.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (Xhigh, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 46.0,
+   "release_date": "2026-09-28"
+  },
+  {
+   "model": "Gemini 4 Neon (High)",
+   "lab": "Google",
+   "aa_intelligence_index": 57.0,
+   "release_date": "2026-11-18"
+  },
+  {
+   "model": "GPT-6.2 Sol (Max)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 54.0,
+   "release_date": "2026-11-17"
+  },
+  {
+   "model": "Tencent Hy4 Flash",
+   "lab": "Tencent",
+   "aa_intelligence_index": 22.0,
+   "release_date": "2026-11-16"
+  },
+  {
+   "model": "GPT-6.2 Sol (Low)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 36.0,
+   "release_date": "2026-11-17"
+  },
+  {
+   "model": "Gemini Helium (Minimal)",
+   "lab": "Google",
+   "aa_intelligence_index": 21.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "Claude Haiku 5.5 (Medium)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 22.0,
+   "release_date": "2026-10-07"
+  },
+  {
+   "model": "GPT-6.1 Terra (Max)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 47.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (Max, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 52.0,
+   "release_date": "2026-09-28"
+  },
+  {
+   "model": "Gemini 4 Carbon (Low)",
+   "lab": "Google",
+   "aa_intelligence_index": 50.0,
+   "release_date": "2026-10-28"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (Low, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 23.0,
+   "release_date": "2026-09-28"
+  },
+  {
+   "model": "GPT-6 Luna (Low)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 9.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "GPT-6.1 Terra (Medium)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 34.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "Solar Mini 4.5",
+   "lab": "Upstage",
+   "aa_intelligence_index": 23.0,
+   "release_date": "2026-12-08"
+  },
+  {
+   "model": "GPT-6.1 Terra (Low)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 25.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "GPT-6.2 Sol (High)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 51.0,
+   "release_date": "2026-11-17"
+  },
+  {
+   "model": "Claude Fable 5.2 (Low, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 51.0,
+   "release_date": "2026-11-09"
+  },
+  {
+   "model": "Amazon Ergo",
+   "lab": "Amazon",
+   "aa_intelligence_index": 35.0,
+   "release_date": "2026-12-01"
+  },
+  {
+   "model": "Tencent Hy4",
+   "lab": "Tencent",
+   "aa_intelligence_index": 32.0,
+   "release_date": "2026-11-03"
+  },
+  {
+   "model": "Qwen4 35B A3B (Non-reasoning)",
+   "lab": "Alibaba",
+   "aa_intelligence_index": 14.0,
+   "release_date": "2026-12-04"
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "lab": "Thinking Machines",
+   "aa_intelligence_index": 19.0,
+   "release_date": "2026-11-20"
+  },
+  {
+   "model": "Gemini 4 Hydrogen (Xhigh)",
+   "lab": "Google",
+   "aa_intelligence_index": 50.0,
+   "release_date": "2026-11-12"
+  },
+  {
+   "model": "Gemini 4 Hydrogen (High)",
+   "lab": "Google",
+   "aa_intelligence_index": 47.0,
+   "release_date": "2026-11-12"
+  },
+  {
+   "model": "Qwen4 35B A3B (Xhigh)",
+   "lab": "Alibaba",
+   "aa_intelligence_index": 24.0,
+   "release_date": "2026-12-04"
+  },
+  {
+   "model": "Claude Opus 5.5 (Xhigh, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 54.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "Nemotron 3.5 Super VL",
+   "lab": "NVIDIA",
+   "aa_intelligence_index": 13.0,
+   "release_date": "2026-10-15"
+  },
+  {
+   "model": "Inkling 2 Small",
+   "lab": "Thinking Machines",
+   "aa_intelligence_index": 28.0,
+   "release_date": "2026-11-05"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1214 (High)",
+   "lab": "DeepSeek",
+   "aa_intelligence_index": 36.0,
+   "release_date": "2026-12-14"
+  },
+  {
+   "model": "GPT-6.1 Terra (Xhigh)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 41.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "Muse Wonder Full (Max)",
+   "lab": "Meta",
+   "aa_intelligence_index": 46.0,
+   "release_date": "2026-10-12"
+  },
+  {
+   "model": "Gemini Helium (Xhigh)",
+   "lab": "Google",
+   "aa_intelligence_index": 55.0,
+   "release_date": "2026-12-18"
+  },
+  {
+   "model": "GPT-6.1 Terra (High)",
+   "lab": "OpenAI",
+   "aa_intelligence_index": 38.0,
+   "release_date": "2026-10-26"
+  },
+  {
+   "model": "Mistral Large 4 (High)",
+   "lab": "Mistral",
+   "aa_intelligence_index": 24.0,
+   "release_date": "2026-10-29"
+  },
+  {
+   "model": "Claude Opus 5.5 (Medium, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 45.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "Gemini 4 Hydrogen (Medium)",
+   "lab": "Google",
+   "aa_intelligence_index": 36.0,
+   "release_date": "2026-11-12"
+  },
+  {
+   "model": "MiniMax-M4 (Low)",
+   "lab": "MiniMax",
+   "aa_intelligence_index": 37.0,
+   "release_date": "2026-12-03"
+  },
+  {
+   "model": "DeepSeek V4.1 Flash 1017 (Max)",
+   "lab": "DeepSeek",
+   "aa_intelligence_index": 31.0,
+   "release_date": "2026-10-17"
+  },
+  {
+   "model": "Claude Opus 5.5 (High, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 48.0,
+   "release_date": "2026-09-22"
+  },
+  {
+   "model": "GLM-5.4 (Max)",
+   "lab": "Z.ai",
+   "aa_intelligence_index": 37.0,
+   "release_date": "2026-12-02"
+  },
+  {
+   "model": "Claude Fable 5.2 (High, Default Fallback)",
+   "lab": "Anthropic",
+   "aa_intelligence_index": 58.0,
+   "release_date": "2026-11-09"
+  },
+  {
+   "model": "Qwen4 Max",
+   "lab": "Alibaba",
+   "aa_intelligence_index": 39.0,
+   "release_date": "2026-11-16"
+  },
+  {
+   "model": "Muse Wonder (Max)",
+   "lab": "Meta",
+   "aa_intelligence_index": 40.0,
+   "release_date": "2026-10-12"
+  }
+ ]
+}
