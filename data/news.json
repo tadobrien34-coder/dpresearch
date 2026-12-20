@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "items": [
   {
    "date": "2026-12-15",
@@ -210,6 +210,21 @@
    "date": "2026-12-17",
    "summary": "Anthropic published 270 Claude-generated biology conjectures with up to $100M in grants ($120,000 cash + $100,000 credits each); four have preliminary lab evidence, none is peer-reviewed, and Anthropic concedes some will prove false (SiliconANGLE relay; Anthropic page not opened).",
    "source": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Thinking Machines Lab previewed Inkling Interaction, a full-duplex voice, video and screen model on its Inkling 2 family (about 410B total, 11.6B active parameters). It reports 86.9 on Artificial Analysis's Speech to Speech Index standalone; free US playground, API for design partners only. Lab's own numbers.",
+   "source": "https://thinkingmachines.ai/news/inkling-interaction/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Sen. Mark Kelly introduced three bills on frontier and defense AI, including federal examiners inside developers with an emergency brake on training (72-hour Commerce sign-off, court approval past 14 days). Introduced only; no committee action listed.",
+   "source": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Four state attorneys general (RI, KY, NM, NH) sued AI developers in federal court in Rhode Island seeking independent monitors and a halt to new high-risk training until shown safe; they also moved for an expedited preliminary injunction. Allegations, untested.",
+   "source": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
   }
  ]
 }

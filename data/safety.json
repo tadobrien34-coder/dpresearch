@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-19",
+ "updated": "2026-12-20",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -124,9 +124,16 @@
   {
    "name": "State attorneys general suit v. Anthropic, OpenAI, Meta, Google and others (frontier-model training pause)",
    "jurisdiction": "United States (Rhode Island, New Mexico, Kentucky, New Hampshire)",
-   "status": "Filed 16 Dec per MacRumors; a 17 Dec RIO Rundown relay of NPR says nine companies (including Alibaba) are named and the states seek independent audits of advanced models before release. Complaint not located; no defendant response found. Plaintiffs' allegations, untested. Not law.",
-   "status_date": "2026-12-17",
-   "official_link": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
+   "status": "Filed 16 Dec in US District Court, Rhode Island, by the attorneys general of RI, KY, NM and NH against entities tied to Alphabet/Google, Anthropic, OpenAI, Meta, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai (per the RI AG release). Claims alleged: abnormally dangerous activity, public nuisance, negligence, COPPA. Seeks independent monitors, a halt to new high-risk training/release until shown safe, strict liability; no money penalties. An expedited preliminary-injunction motion is also filed. Plaintiffs' allegations, untested; no defendant response found. Not law.",
+   "status_date": "2026-12-16",
+   "official_link": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+  },
+  {
+   "name": "Sen. Kelly's AI Risk Assessment and Safety Act, Independent AI Examiner Act and Defense AI Accountability Act",
+   "jurisdiction": "United States (Senate)",
+   "status": "Introduced 16 Dec by Sen. Mark Kelly (D-AZ) per his press release; no cosponsors, committee referral or votes listed on the page. Examiner Act: federal examiners inside frontier developers, 24-hour incident reporting, pause of training for up to 72 hours pending Commerce sign-off (court approval beyond 14 days). Bill text not located. Not law.",
+   "status_date": "2026-12-16",
+   "official_link": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
   }
  ]
 }
