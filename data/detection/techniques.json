@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -143,6 +143,128 @@
    "last_change": {
     "date": "2026-12-07",
     "text": "Enrolment moved into the mobile apps and opened to adults without a channel (announced 12-07, reported by TechRepublic 12-10)."
+   }
+  },
+  {
+   "id": "openai-synthid-c2pa-media",
+   "name": "OpenAI: SynthID watermark + C2PA on ChatGPT images and audio; public verification tool",
+   "category": "watermark",
+   "how_it_works": "OpenAI signs generated media with C2PA metadata (since 2024) and, from 2026, also embeds Google DeepMind's SynthID: an invisible mark in images and an inaudible one in audio, meant to survive screenshots and compression better than metadata. A public tool (launched May 2026) checks whether an uploaded image or audio file came from OpenAI tools.",
+   "published_accuracy": {
+    "text": "not published (the 17 Dec report gives no detection or robustness figure for the watermark or the verification tool)",
+    "source": "https://openai.com/index/global-post-election-report/"
+   },
+   "weaknesses": [
+    {
+     "text": "The verification tool only answers whether OpenAI tools made or changed a file; it says nothing about other generators. The report does not say which EU text outputs are eligible for the text watermark.",
+     "source": "https://openai.com/index/global-post-election-report/"
+    },
+    {
+     "text": "Relay reading of the report notes it does not say how the text mark holds up under editing or whether it applies outside the EU.",
+     "source": "https://inite.ai/en/news/openai-adds-synthid-watermarks-and-eu-text-marking-to"
+    }
+   ],
+   "adoption": {
+    "text": "ChatGPT images and audio (SynthID + C2PA); eligible ChatGPT and Codex text in the EU (invisible watermark). OpenAI cites journalists and researchers using the tool during the 2026 elections.",
+    "source": "https://openai.com/index/global-post-election-report/"
+   },
+   "sources": [
+    "https://openai.com/index/global-post-election-report/",
+    "https://inite.ai/en/news/openai-adds-synthid-watermarks-and-eu-text-marking-to"
+   ],
+   "last_change": {
+    "date": "2026-12-17",
+    "text": "OpenAI's global post-election report confirms SynthID on ChatGPT images and audio alongside C2PA, and the EU text watermark."
+   }
+  },
+  {
+   "id": "meta-content-seal",
+   "name": "Meta Content Seal (invisible watermark on Muse / Meta AI images and video)",
+   "category": "watermark",
+   "how_it_works": "Meta adds an invisible watermark, Content Seal, to every image and video made with Muse or Meta AI, so the files can be labelled as AI-made when shared on Meta's apps. Per a relay, Meta's checking tool looks for both C2PA provenance records and the watermark.",
+   "published_accuracy": {
+    "text": "not published (no detection or robustness figure in the launch coverage; Meta's own pages could not be read this run)",
+    "source": "https://www.trendingtopics.eu/meta-muse-video-2-image-2-en/"
+   },
+   "weaknesses": [
+    {
+     "text": "Coverage does not say whether ads made with Meta's ad tools (Advantage+ creative, Ads Creative Studio) carry the mark, and no visible watermark is mentioned.",
+     "source": "https://ppc.land/thirty-seconds-sound-included-metas-new-video-model-heads-for-ad-tools/"
+    }
+   ],
+   "adoption": {
+    "text": "All Muse and Meta AI images and videos, including the Muse Video 2 and Muse Image 2 models launched 16 Dec 2026.",
+    "source": "https://www.trendingtopics.eu/meta-muse-video-2-image-2-en/"
+   },
+   "sources": [
+    "https://www.trendingtopics.eu/meta-muse-video-2-image-2-en/",
+    "https://ppc.land/thirty-seconds-sound-included-metas-new-video-model-heads-for-ad-tools/",
+    "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/"
+   ],
+   "last_change": {
+    "date": "2026-12-16",
+    "text": "Muse Video 2 / Muse Image 2 launch: Content Seal on all outputs (relays; Meta primary page not readable in the sandbox)."
+   }
+  },
+  {
+   "id": "meta-unlabeled-ai-recommendations",
+   "name": "Meta: unlabeled realistic AI content loses recommendations (Facebook, Instagram)",
+   "category": "platform_labeling",
+   "how_it_works": "Meta labels AI content from industry-standard image indicators, shared signals and self-disclosure. From 2 Dec 2026, realistic AI content that should carry a label but does not, and in some cases the profile posting it, is made ineligible for recommendations; creators are told and can self-disclose or request a review.",
+   "published_accuracy": {
+    "text": "not published; Meta says it cannot label every AI-generated image, video or audio",
+    "source": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/"
+   },
+   "weaknesses": [
+    {
+     "text": "Relies on signals that creators or tools attach; Meta did not define \"realistic\" or how many violations trigger an account-wide penalty (relay).",
+     "source": "https://kompozy.io/news/meta-facebook-unlabeled-ai-recommendation-limits"
+    }
+   ],
+   "adoption": {
+    "text": "Facebook and Instagram; content is not removed and still reaches existing followers (relay reading of Meta's 2 Dec update).",
+    "source": "https://kompozy.io/news/meta-facebook-unlabeled-ai-recommendation-limits"
+   },
+   "sources": [
+    "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+    "https://kompozy.io/news/meta-facebook-unlabeled-ai-recommendation-limits"
+   ],
+   "last_change": {
+    "date": "2026-12-02",
+    "text": "Update to Meta's labeling post (2 Dec, 08:00 PT); first logged here 2026-12-21 (missed by earlier runs)."
+   }
+  },
+  {
+   "id": "cloudflare-bot-management",
+   "name": "Cloudflare Bot Management and Turnstile (bot / AI-agent detection)",
+   "category": "captcha_bot_detection",
+   "how_it_works": "Cloudflare scores each request 1-99 for how likely it is automated, using machine-learning and behavioural-analysis score sources; Turnstile is its CAPTCHA replacement. On 18 Dec 2026 it retired the legacy baseline Anomaly Detection engine; affected Enterprise zones are told to enable auto-updating ML, and traffic once scored 1 by that engine may now score 2-99.",
+   "published_accuracy": {
+    "text": "Cloudflare publishes none. A benchmark by Proof of Human (a competing vendor, 8 Oct 2026; 89-100 sessions per system, 5 agent setups) found Bot Management flagged 9.1% of AI-agent sessions and Turnstile 42.1% (reCAPTCHA v3 69.4%, hCaptcha 44.3%, its own product 99%).",
+    "source": "https://research.poh.org/bot-benchmarking-2026/"
+   },
+   "weaknesses": [
+    {
+     "text": "Agent browsers (Browser Use, Comet, stealth Chromium) evaded most checks in the vendor benchmark above; the benchmark is by a competitor and not independently replicated.",
+     "source": "https://research.poh.org/bot-benchmarking-2026/"
+    },
+    {
+     "text": "Customers who relied on the legacy engine without auto-updating ML must re-tune bot-score thresholds after the 18 Dec retirement.",
+     "source": "https://developers.cloudflare.com/changelog/product/bots/"
+    }
+   ],
+   "adoption": {
+    "text": "Cloudflare's 2026 Year in Review (16 Dec) says bots made 60% of HTML requests on its network in 2026, and Claude averaged 50% of AI-agent requests in Q4.",
+    "source": "https://blog.cloudflare.com/radar-2026-year-in-review/"
+   },
+   "sources": [
+    "https://developers.cloudflare.com/changelog/product/bots/",
+    "https://blog.cloudflare.com/radar-2026-year-in-review/",
+    "https://research.poh.org/bot-benchmarking-2026/"
+   ],
+   "last_change": {
+    "date": "2026-12-18",
+    "text": "Legacy Anomaly Detection engine retired for Enterprise Bot Management; Precursor interstitial outcome charts added."
    }
   }
  ]

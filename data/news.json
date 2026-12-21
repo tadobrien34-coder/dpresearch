@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "items": [
   {
    "date": "2026-12-15",
@@ -225,6 +225,66 @@
    "date": "2026-12-16",
    "summary": "Four state attorneys general (RI, KY, NM, NH) sued AI developers in federal court in Rhode Island seeking independent monitors and a halt to new high-risk training until shown safe; they also moved for an expedited preliminary injunction. Allegations, untested.",
    "source": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+  },
+  {
+   "date": "2026-12-20",
+   "summary": "The Senate passed a chip export-control package (Export Controls Modernization Act) by unanimous consent, folding in the Chip Security Act, AI OVERWATCH Act and MATCH Act; House action was scheduled for 21 Dec. Not law.",
+   "source": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+  },
+  {
+   "date": "2026-12-20",
+   "summary": "Microsoft's Satya Nadella published an essay asking frontier labs to tilt cyber capability toward defenders, with early access for defenders and pricing tied to compute rather than tokens (AP relay).",
+   "source": "https://www.ksat.com/business/2026/12/21/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Anthropic said its next Opus model will refuse help with LLM pretraining research (data, tokenizers, architectures, optimizers, scaling), to slow the spread of compute multipliers; most RL and kernel work is not blocked yet.",
+   "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Artificial Analysis released Intelligence Index v5.1 (FrontierPhysics replaces CritPt; AutomationBench 1.5; agentic GDP.pdf) and says scores fall about 3 points on average; our AA feed fell from 189 to 88 rows the same day.",
+   "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Google released Gemini Helium at $1.50/$7.50 per 1M tokens with a 1M context, replacing Hydrogen; Google reports 55 on AA Index v5.1 at xhigh, which AA's own article confirms.",
+   "source": "https://artificialanalysis.ai/articles/gemini-helium"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "OpenAI measured oversight of Codex in its own research: agent design decisions rose 16x from April to November against 8x traffic, and researchers answered correctly on 51% of top-importance decisions (33% chance baseline).",
+   "source": "https://openai.com/index/human-oversight-of-ai-research/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "OpenAI released GPT-Live-1.2, adding full-duplex video to ChatGPT voice and the API; it is the default voice model for paid plans.",
+   "source": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Meta released Muse Glimmer 1.5, a 30B dense open-weights model under Apache 2.0 that runs on one consumer GPU; Meta reports DeepSWE v1.1 74.1 against 4.4 for version 1.0.",
+   "source": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Anthropic launched Claude Conjectures, a catalogue of AI-generated biology hypotheses with up to $100M in grants; four have preliminary lab support in a non-peer-reviewed preprint and Anthropic expects some to be false.",
+   "source": "https://www.anthropic.com/conjectures"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Mistral put Mistral 5 Nano (95B total, 6.7B active) and Flash (422B, 24.1B active) in public preview with open weights and 1M context; API $0.105/$0.30 and $0.21/$0.60 per 1M tokens.",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Senate Banking held its export-control oversight hearing with Commerce Secretary Lutnick on Nvidia chip diversion; senators of both parties criticised him and he denied being soft on enforcement.",
+   "source": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "GitHub made Moonshot's open-weight Kimi K3.1 Pro generally available in Copilot, hosted on Fireworks AI and billed at Moonshot's per-token rates.",
+   "source": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
   }
  ]
 }

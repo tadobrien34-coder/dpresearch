@@ -1,0 +1,52 @@
+{
+ "date": "2026-12-21",
+ "run": "WEEKLY",
+ "window": "2026-12-14..2026-12-20",
+ "status": "models_unavailable_in_sandbox",
+ "not_an_accuracy_measurement": "No classifier score was produced; nothing here measures accuracy. Accuracy lives only in data/detector_eval.json (v1.0.0, all modalities not_evaluated; MONTHLY-only).",
+ "new_generators_this_week": [
+  {
+   "model": "Muse Video 2",
+   "lab": "Meta",
+   "modality": "video",
+   "date": "2026-12-16",
+   "source": "https://arena.ai/leaderboard/video/text-to-video/models/muse-video-2-ugk5",
+   "sampled": false,
+   "why_not": "no Meta API key in this session; Meta's launch pages were not readable (PROVENANCE_REQUIRED), and the detector's video path needs the image model weights, which cannot load here"
+  },
+  {
+   "model": "Muse Image 2",
+   "lab": "Meta",
+   "modality": "image",
+   "date": "2026-12-16",
+   "source": "https://www.trendingtopics.eu/meta-muse-video-2-image-2-en/",
+   "sampled": false,
+   "why_not": "no account/API in this session; image model weights blocked (see probes)"
+  },
+  {
+   "model": "Gemini Helium",
+   "lab": "Google",
+   "modality": "text",
+   "date": "2026-12-18",
+   "source": "https://siliconangle.com/2026/12/18/google-openai-and-meta-release-new-ai-models",
+   "sampled": false,
+   "why_not": "no Gemini API key in this session; text classifier weights blocked (see probes)"
+  }
+ ],
+ "probes": [
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js",
+   "result": "proxy CONNECT 403 (host not allowed)"
+  },
+  {
+   "url": "https://huggingface.co/onnx-community/roberta-base-openai-detector-ONNX/resolve/main/config.json",
+   "result": "HTTP 200 (config files load)"
+  },
+  {
+   "url": "https://huggingface.co/onnx-community/roberta-base-openai-detector-ONNX/resolve/main/onnx/model_quantized.onnx",
+   "result": "redirects to us.aws.cdn.hf.co, proxy CONNECT 403; weights cannot load"
+  }
+ ],
+ "method": "curl probes from the sandbox on 2026-12-21 ~02:30 CT of the three URLs the detector needs. Same failure as 2026-12-14 (LESSONS: weights blocked), so the page run was not repeated; it would return Uncertain with no score, as on 12-14.",
+ "plan": "Run the spot-check where the weight CDN is reachable: the 'detector eval (monthly)' Action on dpresearch (public repo, Actions working) at the MONTHLY 2027-01-01 run, with Muse Video 2 / Muse Image 2 / Gemini Helium samples added to data/detector_testset only if they can be obtained under their terms; or on the Mac with Tad's approval."
+}

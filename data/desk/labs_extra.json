@@ -3,20 +3,20 @@
  "labs": {
   "OpenAI": {
    "recent": {
-    "text": "GPT-6.3 Astra launched 11 Dec at unchanged prices; system card keeps cyber at Critical. OpenRouter dropped 9 older OpenAI endpoints this week.",
-    "link": "https://openai.com/index/introducing-gpt-6-3-astra/"
+    "text": "GPT-Live-1.2 adds full-duplex video to ChatGPT voice and the API (18 Dec); first PBC impact report says it paused training and held back releases this year.",
+    "link": "https://openai.com/index/introducing-gpt-live-1-2/"
    },
    "reported_users": {
-    "value": "1.2B weekly ChatGPT users",
-    "source": "https://openai.com/index/devday-2026-recap/",
-    "date": "2026-09-29"
+    "value": "more than 1.2B weekly users of OpenAI products (as of October 2026)",
+    "source": "https://openai.com/index/pbc-impact-report-2026/",
+    "date": "2026-12-17"
    },
    "specialty": "frontier multimodal and agentic coding models"
   },
   "Anthropic": {
    "recent": {
-    "text": "15 Dec: banned at least 12 accounts tied to a Moscow-based war-recruitment network (Anthropic's count, relay; OpenAI and Meta flagged it too).",
-    "link": "https://www.anthropic.com/news/disrupting-deceptive-recruitment-russia"
+    "text": "18 Dec: next Opus will block help with LLM pretraining research; 17 Dec: Claude Conjectures biology catalogue with up to $100M in grants.",
+    "link": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
    },
    "reported_users": {
     "value": "users not published; more than 11,900 customers with at least $100k trailing revenue (30 Sep 2026)",
@@ -27,8 +27,8 @@
   },
   "Google": {
    "recent": {
-    "text": "Released Gemini Transcribe 1 and Transcribe Live 1 speech models on 10 Dec; Transcribe 1 reports 2.2% non-streaming WER.",
-    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+    "text": "Gemini Helium (18 Dec) replaces Hydrogen at $1.50/$7.50 per 1M; Lyria 4 music model (15 Dec); Gemini agents credited with new math proofs (18 Dec).",
+    "link": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
    },
    "reported_users": {
     "value": "Gemini app 1B+ monthly active users",
@@ -39,46 +39,46 @@
   },
   "Alibaba": {
    "recent": {
-    "text": "Qwen4-35B-A3B open weights released around 4 Dec (3B active parameters, 1M context), per a relay; licence not verified.",
-    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+    "text": "No dated Qwen release found 14-20 Dec; flagship Qwen3.8-Max is ranked on Arena alone (AA lists Qwen4 Max separately).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    },
    "specialty": "open-weight and API language models (Qwen)"
   },
   "Meta": {
    "recent": {
-    "text": "Q3 call (21 Oct) lists Muse Wonder, Spark 1.2/1.3 and two open-weight models; no new model news found this week.",
-    "link": "https://s21.q4cdn.com/399680738/files/content_files/META-Q3-2026-Earnings-Call-Transcript.pdf"
+    "text": "Muse Glimmer 1.5 (18 Dec): 30B dense open-weights model under Apache 2.0, runs on one consumer GPU; AA v5.1 scores it 31.",
+    "link": "https://research.meta.ai/blog/muse-glimmer-1-5"
    },
    "specialty": "Muse model family for Meta AI"
   },
   "moonshot": {
    "recent": {
-    "text": "OpenRouter's Kimi K3 price moved from $0.19/$15.90 to $1.50/$7.50 per 1M tokens between the 9 and 13 Dec snapshots.",
-    "link": "https://openrouter.ai/api/v1/models"
+    "text": "Kimi K3.1 Pro generally available in GitHub Copilot (15 Dec); OpenRouter Kimi K3 back to $0.192/$15.9 per 1M (20 Dec).",
+    "link": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
    }
   },
   "zai": {
    "recent": {
-    "text": "GLM-5.4 metered API opened 2 Dec, per a relay; AA and LMArena label this lab differently ('Z AI' vs 'zai').",
-    "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
+    "text": "No dated release found 14-20 Dec; OpenRouter cut GLM-5 to $0.6/$1.92 per 1M between our 13 and 20 Dec snapshots (cause not published).",
+    "link": "https://openrouter.ai/api/v1/models"
    }
   },
   "Baidu": {
    "recent": {
-    "text": "No dated news found this week; flagship ERNIE 5.1 has Arena Elo 1468 (Arena data of 22 Nov).",
-    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    "text": "Relayed report (Tom's Hardware via World Today News, 14 Dec): deleted bug reports suggest an ERNIE model trained on ~6,144 export-barred B300s; no Baidu response found.",
+    "link": "https://www.world-today-news.com/baidu-trained-ernie-model-on-6144-banned-nvidia-b300-gpus-deleted-github-posts-show/"
    }
   },
   "Xiaomi": {
    "recent": {
-    "text": "No dated news found this week; MiMo-V2.6-Pro scores Arena 1493 and AA 30 (13 Dec snapshots).",
-    "link": "https://artificialanalysis.ai/"
+    "text": "No dated news found 14-20 Dec; MiMo-V2.6-Pro still has both inputs (Arena and AA) on an exact name match.",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
   "DeepSeek": {
    "recent": {
-    "text": "Published a three-tier risk policy (3 Dec) under which frontier models may not get open weights without a safety margin (relay).",
-    "link": "https://unite.ai/deepseek-requires-safety-margin-for-frontier-open-weight-releases"
+    "text": "Released V4.1-Flash-1214 on 14 Dec as open weights (MIT per the model card); AA v5.1 scores the Max setting 38.",
+    "link": "https://api-docs.deepseek.com/news/news261214/"
    },
    "specialty": "open-weight language models"
   },

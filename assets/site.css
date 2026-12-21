@@ -79,3 +79,10 @@ details.tview{margin-top:8px}details.tview summary{cursor:pointer;color:var(--ac
 .ot-nav button{min-width:44px;padding:0 12px}.ot-nav button:disabled{opacity:.35;cursor:default}
 .ot-h{font-size:1.25rem}
 body[data-modality] #app{min-height:min(1100px,150vh)}
+/* frontier staircase (UI_BACKLOG #1, 2026-12-21) */
+svg.stair{display:block;max-width:100%;height:auto}
+svg.stair .st-step{cursor:default}svg.stair .st-step:focus{outline:none}svg.stair .st-step:focus-visible circle{stroke:#b45309;stroke-width:3}
+.st-title{font-size:clamp(19px,2.2vw,24px)}
+.st-opt[aria-pressed=true]{background:var(--acc);color:#fff}
+main#main{min-height:100vh}/* keep the footer below the fold until a tab renders (CLS: footer shift 0.149 on 12-14/12-21 audits) */
+h2.h3{font-size:19px}

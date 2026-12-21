@@ -1,7 +1,7 @@
 {
  "modality": "video",
  "question": "How far has AI video generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "points": [
   {
    "id": "video-2022-09-29-make-a-video",
@@ -73,6 +73,30 @@
    "what_changed": {
     "text": "Combines several reference images, clips and audio in one request and generates video with sound, aimed at keeping faces and products consistent across shots. The page states no watermark or content credential.",
     "source": "https://bfl.ai/blog/flux-3-1-video"
+   }
+  },
+  {
+   "id": "video-2026-12-16-muse-video-2",
+   "date": "2026-12-16",
+   "model": "Muse Video 2",
+   "lab": "Meta",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://about.fb.com/news/2026/12/introducing-muse-image-2-muse-video-2-new-ai-features/",
+    "credit": "Meta Newsroom launch post with sample clips; not hosted by us (page not readable from our sandbox on 2026-12-21)"
+   },
+   "metric": {
+    "name": "Arena text-to-video score (blind pairwise votes)",
+    "value": "1595 ± 32, rank #1 of 52",
+    "unit": "(1,285 votes; #2 Gemini Omni 1.2 Flash at 1539)",
+    "source": "https://arena.ai/leaderboard/video/text-to-video/models/muse-video-2-ugk5",
+    "date": "2026-12-16"
+   },
+   "what_changed": {
+    "text": "Clips up to 30 seconds from one prompt with audio synced to on-screen events; longer stories are built as several generated scenes stitched together, and clips can be extended or edited by describing a change. Outputs carry Meta's invisible Content Seal watermark. Meta's reasons for the jump are not stated in the coverage we could read (relay).",
+    "source": "https://www.trendingtopics.eu/meta-muse-video-2-image-2-en/"
    }
   }
  ]

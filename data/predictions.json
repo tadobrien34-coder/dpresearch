@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "predictions": [
   {
    "id": "ai-2026-12-14-01",
@@ -29,7 +29,9 @@
    "resolve_by": "2026-12-31",
    "criterion": "data/raw/leaderboards/<date>/lmarena.json publish_date > 2026-11-22 in any snapshot dated on or before 2026-12-31.",
    "basis": "Arena data unchanged for three weeks; judgement.",
-   "status": "open"
+   "status": "right",
+   "resolved": "2026-12-21",
+   "resolution_note": "data/raw/leaderboards/2026-12-16/lmarena.json carries publish_date 2026-12-15 (> 2026-11-22)."
   },
   {
    "id": "ai-2026-12-14-04",
@@ -39,7 +41,9 @@
    "resolve_by": "2026-12-21",
    "criterion": "data/rankings/2026-12-21.json models[0].model starts with 'GPT-6.3 Astra'.",
    "basis": "Holds #1 today on a single input (AA 64); any new alias merge or a new AA release can displace it; judgement.",
-   "status": "open"
+   "status": "wrong",
+   "resolved": "2026-12-21",
+   "resolution_note": "data/rankings/2026-12-21.json models[0] is 'Gemini 4 Argon (High)'."
   },
   {
    "id": "ai-2026-12-14-05",
@@ -49,6 +53,56 @@
    "resolve_by": "2026-12-31",
    "criterion": "openai/gpt-6.3-astra row in the newest data/raw/api_prices snapshot on or before 2026-12-31.",
    "basis": "OpenAI kept GPT-6.2 prices at launch; judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-21-01",
+   "made": "2026-12-21",
+   "statement": "Chip Security Act location-verification language is enacted (signed into law, in any vehicle) by 2027-01-31.",
+   "probability": 0.65,
+   "resolve_by": "2027-01-31",
+   "criterion": "congress.gov shows a public law containing Chip Security Act text; 'wrong' if nothing is signed by the date.",
+   "basis": "Senate passed S. 6088 by unanimous consent on 20 Dec; House vote scheduled 21 Dec under two-thirds rule; NDAA stalled (relay). Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-21-02",
+   "made": "2026-12-21",
+   "statement": "The Artificial Analysis feed in our raw snapshot has at least 150 rows on any day by 2027-01-15.",
+   "probability": 0.3,
+   "resolve_by": "2027-01-15",
+   "criterion": "len(rows) >= 150 in any data/raw/leaderboards/<date>/artificial_analysis.json dated on or before 2027-01-15.",
+   "basis": "Feed fell 189 -> 88 on 18 Dec with the v5.1 index and only recovered to 96 by 20 Dec (8 additions); re-scoring 100 models is slow. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-21-03",
+   "made": "2026-12-21",
+   "statement": "A Grok 4.8 row appears in our Artificial Analysis or LMArena raw snapshot by 2026-12-31.",
+   "probability": 0.45,
+   "resolve_by": "2026-12-31",
+   "criterion": "A row whose model name contains 'Grok 4.8' in any data/raw/leaderboards/<date>/{artificial_analysis,lmarena}.json dated on or before 2026-12-31.",
+   "basis": "Musk wrote around 17 Dec that Grok 4.8 'releases next week' (relay); leaderboard listing usually lags release by days. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-21-04",
+   "made": "2026-12-21",
+   "statement": "The #1 model in our composite on 2026-12-28 is ranked on a single input (low_coverage true).",
+   "probability": 0.8,
+   "resolve_by": "2026-12-28",
+   "criterion": "data/rankings/2026-12-28.json models[0].low_coverage is true.",
+   "basis": "Today's #1, #3 and #4 are single-input rows after AA dropped their scores; the method cannot change before MONTHLY (01-01). Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2026-12-21-05",
+   "made": "2026-12-21",
+   "statement": "OpenRouter's moonshotai/kimi-k3 list price differs from $0.192 in / $15.90 out per 1M tokens on 2026-12-31.",
+   "probability": 0.35,
+   "resolve_by": "2026-12-31",
+   "criterion": "moonshotai/kimi-k3 row in the newest data/raw/api_prices snapshot on or before 2026-12-31.",
+   "basis": "The price moved to $1.50/$7.50 between 9 and 13 Dec and back by 20 Dec; cause not published. Judgement.",
    "status": "open"
   }
  ]

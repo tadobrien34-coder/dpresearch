@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-20",
+ "updated": "2026-12-21",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -69,6 +69,20 @@
    "version": "research post",
    "date": "2026-12-04",
    "link": "https://www.anthropic.com/research/measuring-capabilities-pacing-frontier"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Expanding our safeguards on AI research: next Opus blocks help with LLM pretraining data, tokenizers, architectures, optimizers and scaling; 14-day wait trialled before frontier models do capabilities research",
+   "version": "policy post",
+   "date": "2026-12-18",
+   "link": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "Public Benefit Impact Report 2026: says OpenAI paused training and held back releases when it needed more time for safety and security",
+   "version": "annual report (first)",
+   "date": "2026-12-17",
+   "link": "https://openai.com/index/pbc-impact-report-2026/"
   }
  ],
  "legislation": [
@@ -89,22 +103,22 @@
   {
    "name": "Chip Security Act (H.R. 3447), language included in House and Senate FY2027 NDAA texts",
    "jurisdiction": "United States (Congress)",
-   "status": "Identical language in both chambers' NDAA versions; final NDAA passage targeted before end of 2026 (per Manufacturing Dive, 11 Dec)",
-   "status_date": "2026-12-11",
+   "status": "Identical language in both chambers' NDAA versions; final NDAA passage targeted before end of 2026 (per Manufacturing Dive, 11 Dec). 20 Dec: Senate passed a standalone package carrying this language (see Export Controls Modernization Act entry); NDAA reported stalled (relay). Not law.",
+   "status_date": "2026-12-20",
    "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/3447/text"
   },
   {
    "name": "AI Overwatch Act (H.R. 6875), in FY2027 NDAA texts",
    "jurisdiction": "United States (Congress)",
-   "status": "Included in both NDAA versions; not yet enacted",
-   "status_date": "2026-12-11",
+   "status": "Included in both NDAA versions; not yet enacted. 20 Dec: Senate passed a standalone package carrying this language (see Export Controls Modernization Act entry); NDAA reported stalled (relay). Not law.",
+   "status_date": "2026-12-20",
    "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/6875"
   },
   {
    "name": "MATCH Act (H.R. 8170), in FY2027 NDAA texts",
    "jurisdiction": "United States (Congress)",
-   "status": "Included in both NDAA versions; not yet enacted",
-   "status_date": "2026-12-11",
+   "status": "Included in both NDAA versions; not yet enacted. 20 Dec: Senate passed a standalone package carrying this language (see Export Controls Modernization Act entry); NDAA reported stalled (relay). Not law.",
+   "status_date": "2026-12-20",
    "official_link": "https://www.congress.gov/bill/119th-congress/house-bill/8170"
   },
   {
@@ -117,9 +131,9 @@
   {
    "name": "Joint Senate Banking and Commerce hearing with Commerce Secretary Lutnick on AI-chip export controls and Nvidia diversion to China",
    "jurisdiction": "United States (Senate)",
-   "status": "Hearing held 17 Dec per CNBC and UPI headlines (pages not opened, so testimony content not verified here); CBS (3 Dec) said a subpoena was authorized if he did not appear. Not law.",
+   "status": "Held 17 Dec as a Senate Banking hearing, 'Oversight of U.S. Export Controls', sole witness Secretary Lutnick (committee page has webcast and written testimony). Lutnick defended Commerce's record and said he expects indictments in the Megaspeed case; Democrats (Warren, Kim) called him a liability or asked him to resign, Republican Kennedy also criticised him; the White House said Trump has full confidence. No legislation.",
    "status_date": "2026-12-17",
-   "official_link": "https://www.commerce.senate.gov/wp-content/uploads/2026/12/Letter-for-Sec.-Lutnick-hearing.pdf"
+   "official_link": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
   },
   {
    "name": "State attorneys general suit v. Anthropic, OpenAI, Meta, Google and others (frontier-model training pause)",
@@ -134,6 +148,13 @@
    "status": "Introduced 16 Dec by Sen. Mark Kelly (D-AZ) per his press release; no cosponsors, committee referral or votes listed on the page. Examiner Act: federal examiners inside frontier developers, 24-hour incident reporting, pause of training for up to 72 hours pending Commerce sign-off (court approval beyond 14 days). Bill text not located. Not law.",
    "status_date": "2026-12-16",
    "official_link": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
+  },
+  {
+   "name": "Export Controls Modernization Act (S. 6088, per relays): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
+   "jurisdiction": "United States (Congress)",
+   "status": "Passed the Senate by unanimous consent early on 20 Dec (Sen. Cotton's release; bill number and full contents per Yahoo/Newsweek relay). House consideration of chip-export bills was scheduled for 21 Dec under a two-thirds procedure; outcome not known at writing. Comes after the FY2027 NDAA stalled (relay). Not law.",
+   "status_date": "2026-12-20",
+   "official_link": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
   }
  ]
 }

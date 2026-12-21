@@ -1,6 +1,77 @@
 {
- "updated": "2026-12-14",
+ "updated": "2026-12-21",
  "statements": [
+  {
+   "date": "2026-12-20",
+   "speaker": "Satya Nadella",
+   "role": "CEO, Microsoft",
+   "setting": "Essay posted on X, 'The asymmetry of fire and new physics of cyber' (quote relayed by AP; X page could not be opened here)",
+   "kind": "quote",
+   "text": "Asked frontier labs to give defenders early access and pricing tied to compute rather than tokens: \"We must fundamentally change the balance between offense and defense to give defenders a structural advantage.\"",
+   "topics": [
+    "safety",
+    "openness"
+   ],
+   "position": {
+    "safety": "cyber defence must outpace AI-enabled offence; labs should favour defenders",
+    "openness": "early, cheaper access for defenders, restricted access for attackers"
+   },
+   "link": "https://x.com/satyanadella/article/2134674194805731805",
+   "link_kind": "primary_text"
+  },
+  {
+   "date": "2026-12-17",
+   "speaker": "Dario Amodei",
+   "role": "CEO, Anthropic",
+   "setting": "Cleo Abram, HUGE Conversations (YouTube), recorded 10 Dec, posted 17 Dec (content per Sulat relay; video not watched here)",
+   "kind": "paraphrase",
+   "text": "Said Anthropic already holds each new model back 14 days before it helps build the next (a 'control rod'), that it kept its Mythos cyber model from general release at a cost, and that industry-wide gating could come within three to six months.",
+   "topics": [
+    "safety",
+    "timelines",
+    "openness"
+   ],
+   "position": {
+    "safety": "14-day hold before a model helps build its successor",
+    "timelines": "industry gating possible in 3-6 months",
+    "openness": "withheld Mythos from general release"
+   },
+   "link": "https://www.youtube.com/watch?v=GZ5yON9Bhpk",
+   "link_kind": "video"
+  },
+  {
+   "date": "2026-12-15",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "TMZ DC on Capitol Hill (TMZ video page; TMZ article paraphrases, no transcript; video not watched here)",
+   "kind": "paraphrase",
+   "text": "Said the government should have a say in which AI models are released to the public, particularly the most advanced ones; also acknowledged job changes and the responsibility his company carries.",
+   "topics": [
+    "regulation",
+    "jobs"
+   ],
+   "position": {
+    "regulation": "government should have a say before the most advanced models are released"
+   },
+   "link": "https://www.tmz.com/watch/sam-altman-artificial-intelligence-12-15-2026/",
+   "link_kind": "video"
+  },
+  {
+   "date": "2026-12-15",
+   "speaker": "Jack Clark",
+   "role": "Co-founder and head of policy, Anthropic",
+   "setting": "Anthropic-organised conference in London (relay: Cover Media video on Yahoo and Quartz; no event recording or transcript found)",
+   "kind": "paraphrase",
+   "text": "Said the point at which machine intelligence surpasses human capability has already begun, 'basically' this summer, and that mathematics is now moving faster than humans can follow.",
+   "topics": [
+    "timelines"
+   ],
+   "position": {
+    "timelines": "singularity already under way (began summer 2026)"
+   },
+   "link": "https://www.yahoo.com/news/videos/ai-singularity-already-begun-anthropic-103000366.html",
+   "link_kind": "video"
+  },
   {
    "date": "2026-12-13",
    "speaker": "Dario Amodei",
