@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "items": [
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 (Opus $4/$20 per 1M tokens, unchanged); it says Opus 5.6 scores 65 on AA Intelligence Index v5.1 and adds a classifier that reroutes pretraining-research requests to Opus 5.5 (under 0.1% of sessions, its estimate).",
+   "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI launched Voyager, a partner programme, with the unreleased GPT-Ada as its first model (chip design, kernels, games, robotics); results are OpenAI's own and no price or public release date was given.",
+   "source": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI introduced GPT-6.2 Cyber for vetted security teams (Daybreak Red, also via Amazon Bedrock); it reports 82.7% on its ExploitBench Plus, a vendor-run figure.",
+   "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "The House passed the Export Controls Modernization Act 331-0 after the Senate's unanimous vote; it covers chip tracking, licences for advanced AI chips to countries of concern and chipmaking equipment, and now goes to the President.",
+   "source": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+  },
   {
    "date": "2026-12-15",
    "summary": "Anthropic, OpenAI and Meta each reported disrupting a Moscow-based network that used AI tools and social accounts to recruit people for Russia's war while promising non-combat jobs. Anthropic's own count (relayed): at least 12 accounts banned, about 190 people in the pipeline in September, at least 15 recorded as arriving in Russia.",
