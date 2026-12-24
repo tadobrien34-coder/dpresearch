@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-22",
+ "updated": "2026-12-24",
  "items": [
   {
    "date": "2026-12-21",
@@ -305,6 +305,16 @@
    "date": "2026-12-15",
    "summary": "GitHub made Moonshot's open-weight Kimi K3.1 Pro generally available in Copilot, hosted on Fireworks AI and billed at Moonshot's per-token rates.",
    "source": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI launched Voyager, an invitation-only early-access program; first model GPT-Ada (closed weights, not in ChatGPT or the API). OpenAI claims a RISC-V CPU design that boots Linux and 25 of 68 open Erdos problems solved; VentureBeat reports SemiAnalysis validated the GPU-kernel results and Epoch AI ran the Erdos evaluation. Partners include AMD, Epic, Shopify and the US government; pricing not public.",
+   "source": "https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Z.ai released GLM-5.4 weights (about 754B parameters, custom licence requiring a security review for hosting services above $1B yearly revenue; API $1.40 in / $4.40 out per 1M tokens). Its claim to match 2-3T-parameter models is unverified; the model card lists no benchmarks.",
+   "source": "https://officechai.com/ai/z-ai-open-sources-glm-5-4-its-first-looped-transformer-model-that-it-says-matches-2-3-trillion-parameter-models/"
   }
  ]
 }
