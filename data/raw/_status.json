@@ -1,21 +1,21 @@
 {
  "api_prices/openrouter": {
-  "at": "2026-12-24T15:40:56Z",
-  "detail": "489 models",
+  "at": "2026-12-25T15:42:22Z",
+  "detail": "490 models",
   "ok": true
  },
  "leaderboards/artificial_analysis": {
-  "at": "2026-12-24T15:40:55Z",
+  "at": "2026-12-25T15:42:21Z",
   "detail": "111 rows",
   "ok": true
  },
  "leaderboards/lmarena": {
-  "at": "2026-12-24T15:40:56Z",
-  "detail": "434 rows",
+  "at": "2026-12-25T15:42:22Z",
+  "detail": "436 rows",
   "ok": true
  },
  "leaderboards/openrouter_rankings": {
-  "at": "2026-12-24T15:40:56Z",
+  "at": "2026-12-25T15:42:22Z",
   "detail": "skipped: no URL in ai_method.json (not published / not confirmed)",
   "ok": false
  }

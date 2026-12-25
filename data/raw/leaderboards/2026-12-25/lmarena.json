@@ -1,0 +1,2623 @@
+{
+ "source": "lmarena",
+ "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
+ "fetched": "2026-12-25T15:42:22Z",
+ "rows": [
+  {
+   "model": "GPT-6.3 Astra (Max)",
+   "lab": "openai",
+   "arena_elo": 1547.5122886028757,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 4 Carbon (High)",
+   "lab": "google",
+   "arena_elo": 1539.1482075370739,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 4 Argon (High)",
+   "lab": "google",
+   "arena_elo": 1531.4599345125707,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 4 Neon (xHigh)",
+   "lab": "google",
+   "arena_elo": 1527.9104023351438,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Fable 5.1 (Max)",
+   "lab": "anthropic",
+   "arena_elo": 1511.0889248686365,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 5.5 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1509.9303318667548,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Wonder (Max)",
+   "lab": "meta",
+   "arena_elo": 1506.7041300642525,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 4 Hydrogen (xHigh)",
+   "lab": "google",
+   "arena_elo": 1506.28520334955,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 5 (Max)",
+   "lab": "anthropic",
+   "arena_elo": 1506.098716156722,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini Helium (xHigh)",
+   "lab": "google",
+   "arena_elo": 1503.9163227659235,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 5 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1502.2732294423604,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.6 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1501.544727447411,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.8 Flash (High)",
+   "lab": "google",
+   "arena_elo": 1501.0107780766723,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.6",
+   "lab": "anthropic",
+   "arena_elo": 1496.5305465330277,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2.6-Pro",
+   "lab": "xiaomi",
+   "arena_elo": 1492.3803466174772,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Spark 1.3 (Max)",
+   "lab": "meta",
+   "arena_elo": 1492.0803286753574,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Fable 5 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1491.7391050403703,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.7 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1489.9360384891465,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.7 Flash (High)",
+   "lab": "google",
+   "arena_elo": 1489.9255951172906,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.8-Max",
+   "lab": "alibaba",
+   "arena_elo": 1486.9403545601244,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Spark 1.2 (xHigh)",
+   "lab": "meta",
+   "arena_elo": 1484.4432652712358,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.7",
+   "lab": "anthropic",
+   "arena_elo": 1483.2188137665162,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.5 Flash (High)",
+   "lab": "google",
+   "arena_elo": 1482.7218235078144,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.1 Pro Preview",
+   "lab": "google",
+   "arena_elo": 1480.1917671622014,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Fable 5.2 (Max)",
+   "lab": "anthropic",
+   "arena_elo": 1479.6777306531637,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3 Pro",
+   "lab": "google",
+   "arena_elo": 1479.5706257414531,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.6 Flash (High)",
+   "lab": "google",
+   "arena_elo": 1479.4442472567503,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Spark 1.1",
+   "lab": "meta",
+   "arena_elo": 1479.2863136042492,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.5 Flash (Medium)",
+   "lab": "google",
+   "arena_elo": 1477.8490456900327,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-5.3 (Max)",
+   "lab": "zai",
+   "arena_elo": 1476.5085466210044,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K3 (Max)",
+   "lab": "moonshot",
+   "arena_elo": 1475.0305929519832,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Spark",
+   "lab": "meta",
+   "arena_elo": 1474.5720282351813,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.7-Max-Preview",
+   "lab": "alibaba",
+   "arena_elo": 1474.2644426436066,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.5 (High)",
+   "lab": "openai",
+   "arena_elo": 1471.218661391423,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-Max-Preview",
+   "lab": "alibaba",
+   "arena_elo": 1471.072077390989,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-5.3-Flash",
+   "lab": "zai",
+   "arena_elo": 1470.4171384156023,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 5.5 (xHigh)",
+   "lab": "anthropic",
+   "arena_elo": 1469.8206111614006,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-5.2 (Max)",
+   "lab": "zai",
+   "arena_elo": 1469.6829470367218,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.4 (High)",
+   "lab": "openai",
+   "arena_elo": 1468.9441813380852,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 5.6 (Medium)",
+   "lab": "anthropic",
+   "arena_elo": 1467.8655967440927,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ERNIE 5.1",
+   "lab": "baidu",
+   "arena_elo": 1467.715227801803,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.5",
+   "lab": "openai",
+   "arena_elo": 1466.290789640833,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3 Flash",
+   "lab": "google",
+   "arena_elo": 1466.150957282048,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Ember 1.0 (Max)",
+   "lab": "meta",
+   "arena_elo": 1466.072397647212,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2.5-Pro",
+   "lab": "xiaomi",
+   "arena_elo": 1463.7050956655887,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-5.1",
+   "lab": "zai",
+   "arena_elo": 1462.6865415375912,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.8 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1461.8250935025953,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K3.2 Flash (Max)",
+   "lab": "moonshot",
+   "arena_elo": 1460.2838685617112,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 5.6 (Medium)",
+   "lab": "anthropic",
+   "arena_elo": 1458.405820841722,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 4.6",
+   "lab": "anthropic",
+   "arena_elo": 1457.9640010777237,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.5 Pro",
+   "lab": "google",
+   "arena_elo": 1457.8078457602787,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.6 Sol (xHigh)",
+   "lab": "openai",
+   "arena_elo": 1457.5153061830918,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K3.1 Pro (Max)",
+   "lab": "moonshot",
+   "arena_elo": 1456.8104143531577,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2.6",
+   "lab": "moonshot",
+   "arena_elo": 1456.0002065426781,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.7-Plus",
+   "lab": "alibaba",
+   "arena_elo": 1453.9738288868143,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.8",
+   "lab": "anthropic",
+   "arena_elo": 1453.3460137853408,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.4",
+   "lab": "openai",
+   "arena_elo": 1452.444663059501,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V4-Pro",
+   "lab": "deepseek",
+   "arena_elo": 1451.6992784086792,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.20 Beta (Reasoning, 0309)",
+   "lab": "xai",
+   "arena_elo": 1451.5074728609404,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2.6-Flash",
+   "lab": "xiaomi",
+   "arena_elo": 1451.3282497098628,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.20 Multi-Agent Beta (0309)",
+   "lab": "xai",
+   "arena_elo": 1451.2790575953964,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.5 (20251101)",
+   "lab": "anthropic",
+   "arena_elo": 1450.7810040831691,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.6 Terra (xHigh)",
+   "lab": "openai",
+   "arena_elo": 1449.2215606366462,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (26-02-10)",
+   "lab": "amazon",
+   "arena_elo": 1448.9595147698383,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Dola Seed 2.0 Pro",
+   "lab": "bytedance",
+   "arena_elo": 1448.7663238928112,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+   "lab": "anthropic",
+   "arena_elo": 1448.1173407908013,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.5",
+   "lab": "xai",
+   "arena_elo": 1447.8391535418373,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6.1 Sol (Max)",
+   "lab": "openai",
+   "arena_elo": 1446.2279213152894,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.6-Max-Preview",
+   "lab": "alibaba",
+   "arena_elo": 1446.0225477773306,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-5",
+   "lab": "zai",
+   "arena_elo": 1445.79772086514,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "NVIDIA-Nemotron-3-Ultra-550B-A55B (NVFP4)",
+   "lab": "nvidia",
+   "arena_elo": 1445.3929021646702,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V4-Pro Preview (High)",
+   "lab": "deepseek",
+   "arena_elo": 1445.0242161158171,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V4-Pro (High, 20260813)",
+   "lab": "deepseek",
+   "arena_elo": 1444.9070580896373,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.20 Beta 1",
+   "lab": "xai",
+   "arena_elo": 1444.8448341912606,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2.5 (Thinking)",
+   "lab": "moonshot",
+   "arena_elo": 1444.3931744285408,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ERNIE 5.0 (0110)",
+   "lab": "baidu",
+   "arena_elo": 1444.1534045767494,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6 Astra (Max)",
+   "lab": "openai",
+   "arena_elo": 1443.3570201570046,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 4 31B",
+   "lab": "google",
+   "arena_elo": 1443.1275252173225,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Inkling",
+   "lab": "thinky",
+   "arena_elo": 1443.0406165956967,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "lab": "alibaba",
+   "arena_elo": 1442.7798326502545,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Step 5 Preview",
+   "lab": "stepfun",
+   "arena_elo": 1442.6996821808086,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ERNIE-5.0-Preview (1203)",
+   "lab": "baidu",
+   "arena_elo": 1442.473851651232,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.1 (High)",
+   "lab": "openai",
+   "arena_elo": 1442.4243219416128,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3 Flash (Minimal)",
+   "lab": "google",
+   "arena_elo": 1442.2795744173068,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 5 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1441.986325128161,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hy3",
+   "lab": "tencent",
+   "arena_elo": 1441.289313388097,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M4",
+   "lab": "minimax",
+   "arena_elo": 1440.3229661568175,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.6",
+   "lab": "zai",
+   "arena_elo": 1440.1090405076638,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-Max-Preview",
+   "lab": "alibaba",
+   "arena_elo": 1439.1376689474405,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 4.5 (20250929)",
+   "lab": "anthropic",
+   "arena_elo": 1438.3693712015229,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.2 Chat (20260210)",
+   "lab": "openai",
+   "arena_elo": 1438.2178792683364,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.8-27B",
+   "lab": "alibaba",
+   "arena_elo": 1437.9051089676318,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-397B-A17B",
+   "lab": "alibaba",
+   "arena_elo": 1437.4592014060781,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.1 (Thinking)",
+   "lab": "xai",
+   "arena_elo": 1436.658995318605,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.1",
+   "lab": "xai",
+   "arena_elo": 1436.2942699705754,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.6-Plus",
+   "lab": "alibaba",
+   "arena_elo": 1436.189937631864,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2-Pro",
+   "lab": "xiaomi",
+   "arena_elo": 1436.1276100880475,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.7",
+   "lab": "zai",
+   "arena_elo": 1435.6457419739916,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.5 Flash-Lite",
+   "lab": "google",
+   "arena_elo": 1435.1821780179582,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 4 26B A4B",
+   "lab": "google",
+   "arena_elo": 1434.7058979838187,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+   "lab": "anthropic",
+   "arena_elo": 1434.1793946498053,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V4-Flash",
+   "lab": "deepseek",
+   "arena_elo": 1431.8811885271311,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.6 Luna (xHigh)",
+   "lab": "openai",
+   "arena_elo": 1431.3094804157968,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.5",
+   "lab": "zai",
+   "arena_elo": 1430.1292488035672,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.6 (High)",
+   "lab": "xai",
+   "arena_elo": 1429.748649375901,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ERNIE-5.0-Preview (1022)",
+   "lab": "baidu",
+   "arena_elo": 1429.1118020345832,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Large 3",
+   "lab": "mistral",
+   "arena_elo": 1428.603889104295,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ChatGPT-4o Latest (20250326)",
+   "lab": "openai",
+   "arena_elo": 1428.3654598273158,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2.5",
+   "lab": "xiaomi",
+   "arena_elo": 1428.0374320579706,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-R1 (0528)",
+   "lab": "deepseek",
+   "arena_elo": 1427.6273274775401,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "LongCat-Flash-Chat Exp (2602)",
+   "lab": "meituan",
+   "arena_elo": 1426.1941208884357,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 3 Preview (02-24)",
+   "lab": "xai",
+   "arena_elo": 1425.6115042026213,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.2-Exp (Thinking)",
+   "lab": "deepseek",
+   "arena_elo": 1425.0820904961868,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V4-Flash Preview (High)",
+   "lab": "deepseek",
+   "arena_elo": 1424.7199970979746,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.2",
+   "lab": "deepseek",
+   "arena_elo": 1424.6880761391321,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6.1 Terra (Max)",
+   "lab": "openai",
+   "arena_elo": 1424.5853596997479,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Medium 3.1 (2508)",
+   "lab": "mistral",
+   "arena_elo": 1424.577675949882,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M3",
+   "lab": "minimax",
+   "arena_elo": 1423.7008408767554,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Beam 1.0 501B A23B",
+   "lab": "reflection",
+   "arena_elo": 1422.9657682574311,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2-Omni",
+   "lab": "xiaomi",
+   "arena_elo": 1422.519922657404,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "LongCat-Flash-Chat",
+   "lab": "meituan",
+   "arena_elo": 1422.431816777188,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.1",
+   "lab": "openai",
+   "arena_elo": 1422.2345588239343,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.2-Exp",
+   "lab": "deepseek",
+   "arena_elo": 1422.1322640323417,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Medium 3.5",
+   "lab": "mistral",
+   "arena_elo": 1420.422234490143,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2.5 (Instant)",
+   "lab": "moonshot",
+   "arena_elo": 1420.2129653741915,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.2 (Thinking)",
+   "lab": "deepseek",
+   "arena_elo": 1420.140509427875,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-VL-235B-A22B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1420.1304891017553,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.1",
+   "lab": "deepseek",
+   "arena_elo": 1419.970473254664,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (12-10)",
+   "lab": "amazon",
+   "arena_elo": 1419.4288948087249,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.5 Instant",
+   "lab": "openai",
+   "arena_elo": 1419.4072572231723,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+   "lab": "anthropic",
+   "arena_elo": 1419.23059824678,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.1-Terminus (Thinking)",
+   "lab": "deepseek",
+   "arena_elo": 1419.111789216484,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Instruct (2507)",
+   "lab": "alibaba",
+   "arena_elo": 1419.0000278346863,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4.1 (20250805)",
+   "lab": "anthropic",
+   "arena_elo": 1418.4845442118497,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-122B-A10B",
+   "lab": "alibaba",
+   "arena_elo": 1417.7174397386996,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4.5 Preview (2025-02-27)",
+   "lab": "openai",
+   "arena_elo": 1417.3917362474542,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-Next-80B-A3B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1417.3057083160681,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.1-Terminus",
+   "lab": "deepseek",
+   "arena_elo": 1416.9545475302004,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3.1 (Thinking)",
+   "lab": "deepseek",
+   "arena_elo": 1416.8683964110805,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.5 Flash",
+   "lab": "google",
+   "arena_elo": 1416.7453707180478,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.2 (High)",
+   "lab": "openai",
+   "arena_elo": 1416.4255496976177,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 3.1 Flash-Lite Preview",
+   "lab": "google",
+   "arena_elo": 1415.934469355059,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-235B-A22B-Thinking (2507)",
+   "lab": "alibaba",
+   "arena_elo": 1415.4140889048278,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (11-10)",
+   "lab": "amazon",
+   "arena_elo": 1414.6691924521947,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Large 4",
+   "lab": "mistral",
+   "arena_elo": 1414.5928447290507,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Inkling-Small",
+   "lab": "thinky",
+   "arena_elo": 1414.382551823009,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2 Thinking Turbo",
+   "lab": "moonshot",
+   "arena_elo": 1414.2541379587883,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6.2 Sol (Max)",
+   "lab": "openai",
+   "arena_elo": 1413.120484265029,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-Max (2025-09-23)",
+   "lab": "alibaba",
+   "arena_elo": 1412.9427902368477,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.2",
+   "lab": "openai",
+   "arena_elo": 1412.1176299619399,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.4 mini (High)",
+   "lab": "openai",
+   "arena_elo": 1411.9050966622324,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4 (0709)",
+   "lab": "xai",
+   "arena_elo": 1411.4693814352484,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2-Flash (Non-Thinking)",
+   "lab": "xiaomi",
+   "arena_elo": 1411.0802147403776,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o3 (2025-04-16)",
+   "lab": "openai",
+   "arena_elo": 1409.740237988736,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-27B",
+   "lab": "alibaba",
+   "arena_elo": 1408.9927199118129,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.1 Fast (Reasoning)",
+   "lab": "xai",
+   "arena_elo": 1408.3586049988744,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "NVIDIA-Nemotron-3.5-Super-VL-120B-A12B (NVFP4)",
+   "lab": "nvidia",
+   "arena_elo": 1407.9587056202884,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4 Fast (Non-Reasoning)",
+   "lab": "xai",
+   "arena_elo": 1406.6058148979102,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5 (High)",
+   "lab": "openai",
+   "arena_elo": 1406.5410364363333,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.5 Flash Preview (09-2025)",
+   "lab": "google",
+   "arena_elo": 1406.4664145272839,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Vision 1.5 Thinking",
+   "lab": "tencent",
+   "arena_elo": 1406.4587363540024,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M2.7",
+   "lab": "minimax",
+   "arena_elo": 1404.3914185941817,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6.2 Astra (Max)",
+   "lab": "openai",
+   "arena_elo": 1403.596040146816,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral 5 Flash (max)",
+   "lab": "mistral",
+   "arena_elo": 1403.5650552948389,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5 Chat",
+   "lab": "openai",
+   "arena_elo": 1403.3323504509096,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Step-3.5-Flash",
+   "lab": "stepfun",
+   "arena_elo": 1402.4207775616678,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hy3 preview",
+   "lab": "tencent",
+   "arena_elo": 1401.2220322004027,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan T1 (20250711)",
+   "lab": "tencent",
+   "arena_elo": 1401.0010856677563,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Inkling 2 Small",
+   "lab": "thinky",
+   "arena_elo": 1400.6446484442072,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-VL-235B-A22B-Thinking",
+   "lab": "alibaba",
+   "arena_elo": 1400.2983537204182,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Haiku 5.5 (High)",
+   "lab": "anthropic",
+   "arena_elo": 1400.154875554908,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6 Sol (Max)",
+   "lab": "openai",
+   "arena_elo": 1399.6401673512808,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.7 (xHigh)",
+   "lab": "xai",
+   "arena_elo": 1399.6361859407987,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4 Fast (Reasoning)",
+   "lab": "xai",
+   "arena_elo": 1399.4019190967842,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-Flash",
+   "lab": "alibaba",
+   "arena_elo": 1397.4953029745338,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 4.3",
+   "lab": "xai",
+   "arena_elo": 1396.9138647134714,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Haiku 4.5 (20251001)",
+   "lab": "anthropic",
+   "arena_elo": 1396.5395458466796,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3.5-35B-A3B",
+   "lab": "alibaba",
+   "arena_elo": 1394.7306007582426,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiMo-V2-Flash (Thinking)",
+   "lab": "xiaomi",
+   "arena_elo": 1394.6914786554842,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (26-01-10)",
+   "lab": "amazon",
+   "arena_elo": 1394.1475019999202,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (10-20)",
+   "lab": "amazon",
+   "arena_elo": 1393.813941186412,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-235B-A22B (Non-Thinking)",
+   "lab": "alibaba",
+   "arena_elo": 1393.589125641282,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M2.1 Preview",
+   "lab": "minimax",
+   "arena_elo": 1392.0810496935812,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Muse Glimmer",
+   "lab": "meta",
+   "arena_elo": 1389.6105958518974,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.3 Chat",
+   "lab": "openai",
+   "arena_elo": 1389.221932193349,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-6 Luna (Max)",
+   "lab": "openai",
+   "arena_elo": 1388.237317286918,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Solar Pro 4",
+   "lab": "upstage",
+   "arena_elo": 1387.7133483919567,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.5-Air",
+   "lab": "zai",
+   "arena_elo": 1383.6829442941869,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-30B-A3B-Instruct (2507)",
+   "lab": "alibaba",
+   "arena_elo": 1383.6401340015805,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4.1 (2025-04-14)",
+   "lab": "openai",
+   "arena_elo": 1382.9139253025385,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2 Preview (0905)",
+   "lab": "moonshot",
+   "arena_elo": 1379.8968026020161,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.5 Flash-Lite Preview (Non-Thinking, 09-2025)",
+   "lab": "google",
+   "arena_elo": 1379.1754863310186,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "NVIDIA-Nemotron-3-Super-120B-A12B",
+   "lab": "nvidia",
+   "arena_elo": 1377.353866265477,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan TurboS (20250416)",
+   "lab": "tencent",
+   "arena_elo": 1377.239258859406,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4 (Thinking 16K, 20250514)",
+   "lab": "anthropic",
+   "arena_elo": 1376.9129049677947,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.6V",
+   "lab": "zai",
+   "arena_elo": 1376.284370280226,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3 (0324)",
+   "lab": "deepseek",
+   "arena_elo": 1374.503723451042,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5 mini (High)",
+   "lab": "openai",
+   "arena_elo": 1373.5358160434778,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-R1",
+   "lab": "deepseek",
+   "arena_elo": 1372.6962363291932,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5.4 nano (High)",
+   "lab": "openai",
+   "arena_elo": 1372.0067079376652,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Kimi K2 Preview (0711)",
+   "lab": "moonshot",
+   "arena_elo": 1371.2674116433607,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Medium 3 (2505)",
+   "lab": "mistral",
+   "arena_elo": 1370.190547453096,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 3 Mini (High)",
+   "lab": "xai",
+   "arena_elo": 1369.4434319903942,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.5 Flash-Lite Preview (Thinking, 06-17)",
+   "lab": "google",
+   "arena_elo": 1369.318547890841,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-Next-80B-A3B-Thinking",
+   "lab": "alibaba",
+   "arena_elo": 1368.4341714134705,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen2.5-Max",
+   "lab": "alibaba",
+   "arena_elo": 1366.7333938836678,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-235B-A22B",
+   "lab": "alibaba",
+   "arena_elo": 1366.3012265082616,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Opus 4 (20250514)",
+   "lab": "anthropic",
+   "arena_elo": 1365.853862110547,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o1 (2024-12-17)",
+   "lab": "openai",
+   "arena_elo": 1365.8441334628785,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "gpt-oss-120b",
+   "lab": "openai",
+   "arena_elo": 1365.6451354471517,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 3 Mini Beta",
+   "lab": "xai",
+   "arena_elo": 1364.496949935066,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "amazon-nova-experimental-chat (10-09)",
+   "lab": "amazon",
+   "arena_elo": 1364.2565828808542,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Amazon Nova 2 Lite",
+   "lab": "amazon",
+   "arena_elo": 1361.8219481704903,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Ling-flash-2.0",
+   "lab": "ant-group",
+   "arena_elo": 1361.1646698780405,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 4.2 30B",
+   "lab": "ibm",
+   "arena_elo": 1361.0882162552093,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M2.5",
+   "lab": "minimax",
+   "arena_elo": 1359.1163566189282,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral 5 Nano (max)",
+   "lab": "mistral",
+   "arena_elo": 1358.3095485541423,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 3 27B IT",
+   "lab": "google",
+   "arena_elo": 1357.8314408248248,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-Coder-480B-A35B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1356.4101703837077,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "INTELLECT-3",
+   "lab": "prime-intellect",
+   "arena_elo": 1356.1929887383087,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mercury 2",
+   "lab": "inception-ai",
+   "arena_elo": 1354.749066717073,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.0 Flash (001)",
+   "lab": "google",
+   "arena_elo": 1354.2116385081804,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o4-mini (2025-04-16)",
+   "lab": "openai",
+   "arena_elo": 1353.0978019080542,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o1-preview",
+   "lab": "openai",
+   "arena_elo": 1352.7931040929366,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 4 (Thinking 32K, 20250514)",
+   "lab": "anthropic",
+   "arena_elo": 1351.0495437571008,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.7-Flash",
+   "lab": "zai",
+   "arena_elo": 1350.6882118342778,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Step-3",
+   "lab": "stepfun",
+   "arena_elo": 1350.1197995048997,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "NVIDIA-Nemotron-3-Nano-30B-A3B (BF16)",
+   "lab": "nvidia",
+   "arena_elo": 1348.218449276039,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Inkling 2 Mini",
+   "lab": "thinky",
+   "arena_elo": 1346.1051237142792,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M1",
+   "lab": "minimax",
+   "arena_elo": 1342.5295805433009,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4.1 mini (2025-04-14)",
+   "lab": "openai",
+   "arena_elo": 1340.5085492751198,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-32B",
+   "lab": "alibaba",
+   "arena_elo": 1340.0775569674365,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MiniMax-M2",
+   "lab": "minimax",
+   "arena_elo": 1340.00696670352,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Trinity Large Thinking",
+   "lab": "arcee-ai",
+   "arena_elo": 1339.7910660278228,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude Sonnet 4 (20250514)",
+   "lab": "anthropic",
+   "arena_elo": 1339.1086786268643,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Trinity Large Preview",
+   "lab": "arcee-ai",
+   "arena_elo": 1339.0036826492178,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.3 Nemotron Super 49B v1.5",
+   "lab": "nvidia",
+   "arena_elo": 1338.5272359441171,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Small 3.2 (2506)",
+   "lab": "mistral",
+   "arena_elo": 1338.4354595707068,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o3-mini (High)",
+   "lab": "openai",
+   "arena_elo": 1336.6013037173866,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Step-1o Turbo (202506)",
+   "lab": "stepfun",
+   "arena_elo": 1335.681613269565,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 3 12B IT",
+   "lab": "google",
+   "arena_elo": 1334.2126233889155,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Ring-flash-2.0",
+   "lab": "ant-group",
+   "arena_elo": 1333.6484227150381,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4.5V",
+   "lab": "zai",
+   "arena_elo": 1332.5591049165657,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V3",
+   "lab": "deepseek",
+   "arena_elo": 1332.5232843595695,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Command A (03-2025)",
+   "lab": "cohere",
+   "arena_elo": 1331.1048821229758,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4-Plus (0111)",
+   "lab": "zai",
+   "arena_elo": 1330.857706670511,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 2.0 Flash-Lite Preview (02-05)",
+   "lab": "google",
+   "arena_elo": 1329.5880040523223,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+   "lab": "nvidia",
+   "arena_elo": 1329.4565354526894,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "QwQ-32B",
+   "lab": "alibaba",
+   "arena_elo": 1329.0336678651927,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen-Plus (0125)",
+   "lab": "alibaba",
+   "arena_elo": 1326.442492675224,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Step-2 16K Exp (202412)",
+   "lab": "stepfun",
+   "arena_elo": 1320.9249241920631,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-5 nano (High)",
+   "lab": "openai",
+   "arena_elo": 1320.1282393091085,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan TurboS (20250226)",
+   "lab": "tencent",
+   "arena_elo": 1319.7712115796744,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 4.2 8B",
+   "lab": "ibm",
+   "arena_elo": 1319.6987839276862,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o3-mini",
+   "lab": "openai",
+   "arena_elo": 1319.6361075429297,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 Nemotron Ultra 253B v1",
+   "lab": "nvidia",
+   "arena_elo": 1319.5325649341312,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 1.5 Pro (002)",
+   "lab": "google",
+   "arena_elo": 1319.1571223774658,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "o1-mini",
+   "lab": "openai",
+   "arena_elo": 1317.099058921605,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen3-30B-A3B",
+   "lab": "alibaba",
+   "arena_elo": 1316.892708478131,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3.7 Sonnet (Thinking 32K, 20250219)",
+   "lab": "anthropic",
+   "arena_elo": 1314.4101585326146,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Turbo (0110)",
+   "lab": "tencent",
+   "arena_elo": 1311.4603167520813,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Olmo 3.1 32B Instruct",
+   "lab": "allenai",
+   "arena_elo": 1311.4328725331443,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.3 Nemotron Super 49B v1",
+   "lab": "nvidia",
+   "arena_elo": 1308.4112700700693,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 3n E4B IT",
+   "lab": "google",
+   "arena_elo": 1305.6198172950917,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 2 (2024-08-13)",
+   "lab": "xai",
+   "arena_elo": 1304.596453757836,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Yi Lightning",
+   "lab": "zeroone-ai",
+   "arena_elo": 1301.5530958967945,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4o (2024-05-13)",
+   "lab": "openai",
+   "arena_elo": 1300.456553002569,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Olmo 3 32B Think",
+   "lab": "allenai",
+   "arena_elo": 1299.290490607066,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3.7 Sonnet (20250219)",
+   "lab": "anthropic",
+   "arena_elo": 1299.1721474836752,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen2.5-Plus (1127)",
+   "lab": "alibaba",
+   "arena_elo": 1299.1719044258696,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3.5 Sonnet (20241022)",
+   "lab": "anthropic",
+   "arena_elo": 1297.8171405738842,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V2.5 (1210)",
+   "lab": "deepseek",
+   "arena_elo": 1293.9467627458328,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 4.2 3B",
+   "lab": "ibm",
+   "arena_elo": 1293.8252734942091,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Athene V2 Chat",
+   "lab": "nexusflow",
+   "arena_elo": 1291.4847527356108,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 3 4B IT",
+   "lab": "google",
+   "arena_elo": 1290.7963261279099,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 4.1 8B",
+   "lab": "ibm",
+   "arena_elo": 1290.624416306449,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4-Plus",
+   "lab": "zai",
+   "arena_elo": 1289.6747188590848,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Large (2025-02-10)",
+   "lab": "tencent",
+   "arena_elo": 1287.9884164675839,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "gpt-oss-20b",
+   "lab": "openai",
+   "arena_elo": 1287.696921413607,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 4 Maverick 17B 128E Instruct",
+   "lab": "meta",
+   "arena_elo": 1287.2767643614777,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Molmo 2 8B",
+   "lab": "allenai",
+   "arena_elo": 1286.7922616061874,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 1.5 Flash (002)",
+   "lab": "google",
+   "arena_elo": 1286.6771926511192,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4o mini (2024-07-18)",
+   "lab": "openai",
+   "arena_elo": 1286.3982265901002,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4.1 nano (2025-04-14)",
+   "lab": "openai",
+   "arena_elo": 1284.7917738284698,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 405B Instruct (BF16)",
+   "lab": "meta",
+   "arena_elo": 1283.7106930867706,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 Nemotron 70B Instruct",
+   "lab": "nvidia",
+   "arena_elo": 1282.6747771197222,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4o (2024-08-06)",
+   "lab": "openai",
+   "arena_elo": 1282.5623720147883,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen-Max (0919)",
+   "lab": "alibaba",
+   "arena_elo": 1281.9021523783538,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 405B Instruct (FP8)",
+   "lab": "meta",
+   "arena_elo": 1281.822724227869,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mercury",
+   "lab": "inception-ai",
+   "arena_elo": 1281.6108042282403,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3.5 Sonnet (20240620)",
+   "lab": "anthropic",
+   "arena_elo": 1280.94052761946,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Grok 2 mini (2024-08-13)",
+   "lab": "xai",
+   "arena_elo": 1280.7138299528226,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 4 Scout 17B 16E Instruct",
+   "lab": "meta",
+   "arena_elo": 1279.0691442687607,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini Advanced (0514)",
+   "lab": "google",
+   "arena_elo": 1278.5791497353152,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Small 3.1 24B Instruct (2503)",
+   "lab": "mistral",
+   "arena_elo": 1277.0506231393838,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.3 70B Instruct",
+   "lab": "meta",
+   "arena_elo": 1274.263686378451,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Standard (2025-02-10)",
+   "lab": "tencent",
+   "arena_elo": 1274.0333861617223,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 1.5 Pro (001)",
+   "lab": "google",
+   "arena_elo": 1273.5150474814623,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4 Turbo (2024-04-09)",
+   "lab": "openai",
+   "arena_elo": 1271.7124083389488,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-V2.5",
+   "lab": "deepseek",
+   "arena_elo": 1271.272589055343,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Olmo 3.1 32B Think",
+   "lab": "allenai",
+   "arena_elo": 1271.0773295805623,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen2.5-72B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1269.0404443113882,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Large 2 (2407)",
+   "lab": "mistral",
+   "arena_elo": 1266.1661579385816,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Large (2411)",
+   "lab": "mistral",
+   "arena_elo": 1265.3363778915057,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Athene 70B (0725)",
+   "lab": "nexusflow",
+   "arena_elo": 1265.1617388466464,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4 Turbo Preview (1106)",
+   "lab": "openai",
+   "arena_elo": 1263.458760705897,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Large Vision",
+   "lab": "tencent",
+   "arena_elo": 1263.10513204176,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4 Turbo Preview (0125)",
+   "lab": "openai",
+   "arena_elo": 1262.2250680741408,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3 Opus (20240229)",
+   "lab": "anthropic",
+   "arena_elo": 1262.0256793960607,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 70B Instruct",
+   "lab": "meta",
+   "arena_elo": 1260.928371981914,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Amazon Nova Pro 1.0",
+   "lab": "amazon",
+   "arena_elo": 1258.718862616224,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 Tulu 3 70B",
+   "lab": "allenai",
+   "arena_elo": 1255.7465926851191,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3.5 Haiku (20241022)",
+   "lab": "anthropic",
+   "arena_elo": 1255.4458885883218,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Magistral Medium (2506)",
+   "lab": "mistral",
+   "arena_elo": 1255.0220281539348,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Reka Core (20240904)",
+   "lab": "reka-ai",
+   "arena_elo": 1248.4022629435315,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite-4.0-H-Small",
+   "lab": "ibm",
+   "arena_elo": 1241.2452957734718,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 1.5 Flash (001)",
+   "lab": "google",
+   "arena_elo": 1239.322380461926,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Jamba 1.5 Large",
+   "lab": "ai21-labs",
+   "arena_elo": 1237.0454075123516,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Small 24B Instruct (2501)",
+   "lab": "mistral",
+   "arena_elo": 1233.5826350198922,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 2 27B IT",
+   "lab": "google",
+   "arena_elo": 1231.4026668678748,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen2.5-Coder-32B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1230.064252312854,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Command R+ (08-2024)",
+   "lab": "cohere",
+   "arena_elo": 1228.9199176583368,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Amazon Nova Lite 1.0",
+   "lab": "amazon",
+   "arena_elo": 1228.5149154957815,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 Nemotron 51B Instruct",
+   "lab": "nvidia",
+   "arena_elo": 1228.0115271991706,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 2 9B IT SimPO",
+   "lab": "princeton",
+   "arena_elo": 1227.0854003851853,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GLM-4 (0520)",
+   "lab": "zai",
+   "arena_elo": 1225.9300222459735,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini 1.5 Flash-8B (001)",
+   "lab": "google",
+   "arena_elo": 1225.8784167451422,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Nemotron-4 340B Instruct",
+   "lab": "nvidia",
+   "arena_elo": 1224.8352371819788,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Aya Expanse 32B",
+   "lab": "cohere",
+   "arena_elo": 1224.0312550114886,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3 70B Instruct",
+   "lab": "meta",
+   "arena_elo": 1220.817639968212,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3 Sonnet (20240229)",
+   "lab": "anthropic",
+   "arena_elo": 1218.0591737829054,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OLMo 2 32B Instruct (0325)",
+   "lab": "allenai",
+   "arena_elo": 1217.9499917342287,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Reka Flash (20240904)",
+   "lab": "reka-ai",
+   "arena_elo": 1217.9414367851466,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-4",
+   "lab": "microsoft",
+   "arena_elo": 1216.7126869547094,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Amazon Nova Micro 1.0",
+   "lab": "amazon",
+   "arena_elo": 1208.4509160043665,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 2 9B IT",
+   "lab": "google",
+   "arena_elo": 1207.4171265949933,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4 (0314)",
+   "lab": "openai",
+   "arena_elo": 1206.029260596032,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Command R+",
+   "lab": "cohere",
+   "arena_elo": 1203.8516152284997,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen2-72B-Instruct",
+   "lab": "alibaba",
+   "arena_elo": 1203.2933740240521,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Hunyuan Standard 256K",
+   "lab": "tencent",
+   "arena_elo": 1201.947904231954,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Claude 3 Haiku (20240307)",
+   "lab": "anthropic",
+   "arena_elo": 1194.7012671219882,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 Tulu 3 8B",
+   "lab": "allenai",
+   "arena_elo": 1193.3291119223024,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek-Coder-V2",
+   "lab": "deepseek",
+   "arena_elo": 1191.2114541414883,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Ministral 8B (2410)",
+   "lab": "mistral",
+   "arena_elo": 1190.9381000514795,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Command R (08-2024)",
+   "lab": "cohere",
+   "arena_elo": 1187.380346664299,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Jamba 1.5 Mini",
+   "lab": "ai21-labs",
+   "arena_elo": 1186.6970019412365,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.1 8B Instruct",
+   "lab": "meta",
+   "arena_elo": 1186.5985338924113,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-4 (0613)",
+   "lab": "openai",
+   "arena_elo": 1186.0268468937534,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Aya Expanse 8B",
+   "lab": "cohere",
+   "arena_elo": 1185.1347711211238,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Large (2402)",
+   "lab": "mistral",
+   "arena_elo": 1176.4976380961393,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-110B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1174.591390855623,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Yi 1.5 34B Chat",
+   "lab": "zeroone-ai",
+   "arena_elo": 1172.9792132365953,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Reka Flash 21B (Online, 20240226)",
+   "lab": "reka-ai",
+   "arena_elo": 1170.453108323643,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-72B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1166.1726733012865,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3 8B Instruct",
+   "lab": "meta",
+   "arena_elo": 1165.62399528873,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral Medium",
+   "lab": "mistral",
+   "arena_elo": 1165.1586047787725,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Reka Flash 21B (20240226)",
+   "lab": "reka-ai",
+   "arena_elo": 1165.0087275897279,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Command R",
+   "lab": "cohere",
+   "arena_elo": 1163.1547573279825,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mixtral 8x22B Instruct v0.1",
+   "lab": "mistral",
+   "arena_elo": 1162.0070765443656,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "QwQ-32B-Preview",
+   "lab": "alibaba",
+   "arena_elo": 1161.8133772401627,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "InternLM2.5 20B Chat",
+   "lab": "internlm",
+   "arena_elo": 1158.4663187598564,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 2 2B IT",
+   "lab": "google",
+   "arena_elo": 1155.7990292389552,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 3.1 8B Instruct",
+   "lab": "ibm",
+   "arena_elo": 1149.5482780500065,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini Pro (Dev API)",
+   "lab": "google",
+   "arena_elo": 1148.8683827250416,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Zephyr ORPO 141B A35B v0.1",
+   "lab": "huggingface",
+   "arena_elo": 1143.712608252756,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-3 Medium 4K Instruct",
+   "lab": "microsoft",
+   "arena_elo": 1137.5703192928895,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-32B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1137.2226547598314,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Starling LM 7B Beta",
+   "lab": "nexusflow",
+   "arena_elo": 1132.0631332860778,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mixtral 8x7B Instruct v0.1",
+   "lab": "mistral",
+   "arena_elo": 1131.578284801863,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemini Pro",
+   "lab": "google",
+   "arena_elo": 1130.558256881259,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Yi 34B Chat",
+   "lab": "zeroone-ai",
+   "arena_elo": 1128.4901304546115,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-14B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1127.713521260856,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 3.1 2B Instruct",
+   "lab": "ibm",
+   "arena_elo": 1127.4302001299548,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-3.5 Turbo (0125)",
+   "lab": "openai",
+   "arena_elo": 1124.940443575457,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Tulu 2 DPO 70B",
+   "lab": "allenai-uw",
+   "arena_elo": 1121.054645072378,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "WizardLM 70B",
+   "lab": "microsoft",
+   "arena_elo": 1119.5402782445028,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DBRX Instruct Preview",
+   "lab": "databricks",
+   "arena_elo": 1118.8884508803537,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 2 70B Chat",
+   "lab": "meta",
+   "arena_elo": 1115.2474164800597,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Nous Hermes 2 Mixtral 8x7B DPO",
+   "lab": "nousresearch",
+   "arena_elo": 1112.0584197396934,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-3 Small 8K Instruct",
+   "lab": "microsoft",
+   "arena_elo": 1109.8430829764811,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.2 3B Instruct",
+   "lab": "meta",
+   "arena_elo": 1109.5546316507057,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Starling LM 7B Alpha",
+   "lab": "uc-berkeley",
+   "arena_elo": 1107.6804079179997,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OpenChat 3.5 (0106)",
+   "lab": "openchat",
+   "arena_elo": 1106.6279400265194,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Vicuna 33B",
+   "lab": "lmsys",
+   "arena_elo": 1105.2793644948702,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "DeepSeek LLM 67B Chat",
+   "lab": "deepseek",
+   "arena_elo": 1105.0488652520576,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Snowflake Arctic Instruct",
+   "lab": "snowflake",
+   "arena_elo": 1100.994747892856,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 2 70B SteerLM Chat",
+   "lab": "nvidia",
+   "arena_elo": 1098.1097574524065,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OpenChat 3.5",
+   "lab": "openchat",
+   "arena_elo": 1097.0513972516383,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 3.0 8B Instruct",
+   "lab": "ibm",
+   "arena_elo": 1096.4633580670743,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT-3.5 Turbo (1106)",
+   "lab": "openai",
+   "arena_elo": 1094.1402106497928,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 1.1 7B IT",
+   "lab": "google",
+   "arena_elo": 1093.9920281222278,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OpenHermes 2.5 Mistral 7B",
+   "lab": "nousresearch",
+   "arena_elo": 1092.5183223598526,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral 7B Instruct v0.2",
+   "lab": "mistral",
+   "arena_elo": 1089.584031804545,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 2 13B Chat",
+   "lab": "meta",
+   "arena_elo": 1084.4760944894676,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-7B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1083.478821255809,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "SOLAR 10.7B Instruct v1.0",
+   "lab": "upstage",
+   "arena_elo": 1083.1062427611057,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Dolphin 2.2.1 Mistral 7B",
+   "lab": "cognitive-computations",
+   "arena_elo": 1080.9918208441602,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-3 Mini 4K Instruct (June 2024)",
+   "lab": "microsoft",
+   "arena_elo": 1079.9744348465304,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Granite 3.0 2B Instruct",
+   "lab": "ibm",
+   "arena_elo": 1079.8667309778768,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "WizardLM 13B",
+   "lab": "microsoft",
+   "arena_elo": 1076.5564785552547,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-3 Mini 4K Instruct",
+   "lab": "microsoft",
+   "arena_elo": 1073.3252941741302,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Zephyr 7B Beta",
+   "lab": "huggingface",
+   "arena_elo": 1069.440283786213,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MPT 30B Chat",
+   "lab": "mosaicml",
+   "arena_elo": 1068.6274345904085,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Code Llama 34B Instruct",
+   "lab": "meta",
+   "arena_elo": 1065.502193853047,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Zephyr 7B Alpha",
+   "lab": "huggingface",
+   "arena_elo": 1058.387531851749,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Vicuna 13B",
+   "lab": "lmsys",
+   "arena_elo": 1057.6761462637492,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Code Llama 70B Instruct",
+   "lab": "meta",
+   "arena_elo": 1057.260298385515,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 7B IT",
+   "lab": "google",
+   "arena_elo": 1056.1730678238325,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 3.2 1B Instruct",
+   "lab": "meta",
+   "arena_elo": 1054.6550345933128,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Falcon 180B Chat",
+   "lab": "tii",
+   "arena_elo": 1054.371602353775,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Llama 2 7B Chat",
+   "lab": "meta",
+   "arena_elo": 1053.4166517239573,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Guanaco 33B",
+   "lab": "uw",
+   "arena_elo": 1053.3966546981658,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen-14B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 1051.045419633305,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Phi-3 Mini 128K Instruct",
+   "lab": "microsoft",
+   "arena_elo": 1050.4075471104682,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "SmolLM2 1.7B Instruct",
+   "lab": "huggingface",
+   "arena_elo": 1042.040892248523,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "StripedHyena Nous 7B",
+   "lab": "together-ai",
+   "arena_elo": 1038.4577004201349,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OLMo 7B Instruct",
+   "lab": "allenai",
+   "arena_elo": 1031.8288032903272,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Vicuna 7B",
+   "lab": "lmsys",
+   "arena_elo": 1030.9644073736226,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "PaLM 2",
+   "lab": "google",
+   "arena_elo": 1027.255381929845,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Mistral 7B Instruct",
+   "lab": "mistral",
+   "arena_elo": 1023.525389666768,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 1.1 2B IT",
+   "lab": "google",
+   "arena_elo": 1022.2417855079495,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Gemma 2B IT",
+   "lab": "google",
+   "arena_elo": 1002.1647334234617,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Qwen1.5-4B-Chat",
+   "lab": "alibaba",
+   "arena_elo": 997.2521781409887,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Koala 13B",
+   "lab": "uc-berkeley",
+   "arena_elo": 989.6258769536148,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ChatGLM3 6B",
+   "lab": "tsinghua",
+   "arena_elo": 972.0552477794479,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "GPT4All 13B Snoozy",
+   "lab": "nomic-ai",
+   "arena_elo": 956.1980270264512,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "MPT 7B Chat",
+   "lab": "mosaicml",
+   "arena_elo": 955.2356584447705,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "RWKV-4 Raven 14B",
+   "lab": "rwkv",
+   "arena_elo": 948.4025427045092,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ChatGLM2 6B",
+   "lab": "tsinghua",
+   "arena_elo": 938.644094360171,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Alpaca 13B",
+   "lab": "stanford",
+   "arena_elo": 932.8271394723647,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "ChatGLM 6B",
+   "lab": "tsinghua",
+   "arena_elo": 918.4809763472729,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "OpenAssistant Pythia 12B",
+   "lab": "openassistant",
+   "arena_elo": 916.0828998153559,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "FastChat-T5 3B",
+   "lab": "lmsys",
+   "arena_elo": 894.4154700052125,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "StableLM Tuned Alpha 7B",
+   "lab": "stability-ai",
+   "arena_elo": 866.5896595064869,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "Dolly 2.0 12B",
+   "lab": "databricks",
+   "arena_elo": 851.1439195155663,
+   "publish_date": "2026-12-24"
+  },
+  {
+   "model": "LLaMA 13B",
+   "lab": "meta",
+   "arena_elo": 833.5267272242015,
+   "publish_date": "2026-12-24"
+  }
+ ]
+}
