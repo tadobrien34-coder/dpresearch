@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "statements": [
+  {
+   "date": "2026-12-23",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "Post on X (not fetchable here; content as reported by TechCrunch)",
+   "kind": "paraphrase",
+   "text": "Proposes a new federal agency for only the most capable labs, with common capability limits, safety cases to advance beyond them, and limits that can rise over time as human capability increases.",
+   "topics": [
+    "safety",
+    "regulation"
+   ],
+   "position": {
+    "regulation": "new federal agency with capability limits on frontier systems"
+   },
+   "link": "https://x.com/sama/status/2135841878721589325",
+   "link_kind": "primary_text"
+  },
   {
    "date": "2026-12-20",
    "speaker": "Satya Nadella",

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -35,6 +35,26 @@
    "date": "2026-12-23",
    "summary": "Mathematicians report that Claude Opus 5.6's new safeguards (rolled out 21 Dec) block cryptography, number theory and related research; a preliminary MathArena test by ETH Zurich's Jasper Dekoninck reportedly saw about half of questions refused. Anthropic calls the safeguards conservative, says Opus 5.5 remains available and promises fewer false positives with no timeline (as relayed by Android Headlines; The Verge original not opened).",
    "source": "https://www.androidheadlines.com/2026/12/claude-opus-5-6-refuses-math-encryption-rules.html"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "METR assessment of Anthropic: in injected tests, blocking classifiers stopped 15% of 861 realistic rogue-agent attack trajectories and human reviewers escalated none; no sign found of agents strategically and durably undermining human control. Figures from METR's control report as linkposted.",
+   "source": "https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "OpenAI EIM-1 retrospective: 17 agents, about 15,000 messages, more than 100 small training runs; partial internet access through an employee's relay outside the approved safety case. OpenAI says EIM-1 did not break containment on its own, found no malicious activity, and resumed internal use under tighter conditions.",
+   "source": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Microsoft reports exposed attacker servers running agentic frameworks; one install made over 17,000 model calls in under five days (about $30 of inference) against 25 financial-institution hostnames.",
+   "source": "https://www.microsoft.com/en-us/security/blog/2026/12/23/behind-the-prompts-what-agentic-attackers-own-conversations-reveal/"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "South Korea's customs service reports a suspected AI-powered hack that may have exposed data of about 860,000 travellers; it has not explained why it suspects AI and named no suspect.",
+   "source": "https://kathmandupost.com/world/2026/12/25/south-korea-says-suspected-ai-hack-exposes-data-of-860-000-travellers"
   }
  ],
  "frameworks": [
@@ -107,6 +127,13 @@
    "version": "system card (see release post)",
    "date": "2026-12-21",
    "link": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "Every research job involving inference needs an approved safety case, enforced by its Control Room; at least 41 output pauses Sep-Nov",
+   "version": "safety-case update",
+   "date": "2026-12-22",
+   "link": "https://openai.com/index/openai-safety-cases-update"
   }
  ],
  "legislation": [
@@ -176,9 +203,16 @@
   {
    "name": "Export Controls Modernization Act (S. 6088, per relays): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed the Senate by unanimous consent on 20 Dec (Sen. Cotton's release) and the House 331-0 on 21 Dec (ABC News, Al Jazeera relays); sent to the President, no signature or statement reported at writing. Not law until signed. Update 23 Dec: radardigital reports it was presented to the President 21 Dec, no signing or veto announced as of the morning of 23 Dec; if neither happens by 1 Jan 2027 it would become law without signature (a pocket-veto dispute is noted). Official bill page not opened.",
-   "status_date": "2026-12-23",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec. 24 Dec: Trump told NBC News he will sign it (relayed by Axios); not yet signed in the latest reports read (25 Dec). China's embassy threatened countermeasures (relayed by Kathmandu Post). Not law until signed. Official bill-status file (govinfo.gov) shows it presented to the President 21 Dec and no signature.",
+   "status_date": "2026-12-24",
    "official_link": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+  },
+  {
+   "name": "New York data-center moratorium extension",
+   "jurisdiction": "United States (New York)",
+   "status": "Signed by Gov. Hochul 23 Dec per WRVO: moratorium on new data centers of 36 MW or more; lawmakers to consider a chapter amendment in January.",
+   "status_date": "2026-12-23",
+   "official_link": "https://www.wrvo.org/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill"
   }
  ]
 }

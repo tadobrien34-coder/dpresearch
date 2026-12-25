@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-21",
+ "updated": "2026-12-25",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -265,6 +265,38 @@
    "last_change": {
     "date": "2026-12-18",
     "text": "Legacy Anomaly Detection engine retired for Enterprise Bot Management; Precursor interstitial outcome charts added."
+   }
+  },
+  {
+   "id": "pangram-4-2-text-classifier",
+   "name": "Pangram 4.2 (commercial AI-text classifier)",
+   "category": "statistical_text",
+   "how_it_works": "A trained classifier for prose of 50+ words that labels text as human, AI or mixed. Version 4.2 (23 Dec 2026) keeps the earlier architecture and is retrained with more text from recent frontier models, plus a fix for rare Unicode characters.",
+   "published_accuracy": {
+    "text": "Vendor's own tests, no independent audit: 98.23% of 126,846 AI documents from 12 models detected; false positives 0.0107% on English and 0.007% on multilingual pre-collected web text; GPT-6.3 Astra miss rate 7.1% (v4.1) to 2.2%.",
+    "source": "https://www.pangram.com/research/model-card/pangram-4-2"
+   },
+   "weaknesses": [
+    {
+     "text": "Pangram reports a 23% miss rate on a held-out set of AI-written legal opinions.",
+     "source": "https://www.pangram.com/research/model-card/pangram-4-2"
+    },
+    {
+     "text": "Out of scope: code, Markdown, translations, transcriptions, poetry and highly formatted text; the card says the error rate is non-zero and reports no humanizer benchmark.",
+     "source": "https://www.pangram.com/research/model-card/pangram-4-2"
+    }
+   ],
+   "adoption": {
+    "text": "not published (neither the model card nor the launch coverage read gives user or customer numbers for 4.2)",
+    "source": "https://siliconangle.com/2026/12/24/ai-generated-text-detector-pangram-releases-improved-system-to-catch-newest-frontier-models/"
+   },
+   "sources": [
+    "https://www.pangram.com/research/model-card/pangram-4-2",
+    "https://siliconangle.com/2026/12/24/ai-generated-text-detector-pangram-releases-improved-system-to-catch-newest-frontier-models/"
+   ],
+   "last_change": {
+    "date": "2026-12-23",
+    "text": "Pangram 4.2 released: retrained on newer frontier-model text; miss rate on long AI creative writing reported down from 48% to 0.3%."
    }
   }
  ]

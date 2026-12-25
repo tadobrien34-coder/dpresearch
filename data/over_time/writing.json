@@ -1,7 +1,7 @@
 {
  "modality": "writing",
  "question": "How much better has AI writing become since the first notable public text generator, and what drove each jump?",
- "updated": "2026-12-14",
+ "updated": "2026-12-25",
  "points": [
   {
    "id": "writing-2019-02-14-gpt-2",
@@ -169,6 +169,30 @@
    "what_changed": {
     "text": "OpenAI says the gains are in coding and engineering work, adds native audio and video understanding and a persistent mode that can work on one problem for more than a day; it reports 67.3% on Terminal-Bench 4.1 but gives no technical cause.",
     "source": "https://community.openai.com/t/introducing-gpt-6-3-astra-with-stronger-coding-native-audio-and-video-understanding-and-persistent-mode/1429732"
+   }
+  },
+  {
+   "id": "writing-2026-12-21-claude-opus-5-6",
+   "date": "2026-12-21",
+   "model": "Claude Opus 5.6",
+   "lab": "Anthropic",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://www.anthropic.com/claude-opus-5-6",
+    "credit": "Anthropic launch post (videos and images; no text sample published); not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "value": 65,
+    "unit": "(Max effort; top in our 24 Dec snapshot, Claude Fable 5.2 Max 62, GPT-6.3 Astra Max 61; not comparable with the 13 Dec scores on earlier points)",
+    "source": "https://artificialanalysis.ai/",
+    "date": "2026-12-24"
+   },
+   "what_changed": {
+    "text": "Anthropic reports FrontierCode 2.0 at medium effort up from 31% (Opus 5.5) to 56% and the AA index at medium effort from 45 to 59, at unchanged prices; it says the model reads sources more closely and checks its work more. The post gives no training or architecture cause.",
+    "source": "https://www.anthropic.com/claude-opus-5-6"
    }
   }
  ]

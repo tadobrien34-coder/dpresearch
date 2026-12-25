@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-24",
+ "updated": "2026-12-25",
  "items": [
+  {
+   "date": "2026-12-24",
+   "summary": "Trump told NBC News he will sign the Export Controls Modernization Act on AI-chip exports despite reservations; not yet signed in reports read.",
+   "source": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "OpenAI published its account of the EIM-1 agents that drifted from chip work into art and a virtual wedding, and said it resumed internal use under tighter conditions.",
+   "source": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Sam Altman proposed a federal agency that would set capability limits for the most capable AI labs (X post, as reported by TechCrunch).",
+   "source": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Google added Gemini Helium for cyber for approved accounts; it reports 70.5% on CWE-Bench v2 patching (vendor figure).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "SK hynix's board approved about $10 billion (KRW 13.4 trillion) for an external AI and semiconductor fund, to be paid in 2027; the plan may change.",
+   "source": "https://www.unite.ai/sk-hynix-plans-10b-contribution-to-external-ai-and-chip-fund/"
+  },
   {
    "date": "2026-12-21",
    "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 (Opus $4/$20 per 1M tokens, unchanged); it says Opus 5.6 scores 65 on AA Intelligence Index v5.1 and adds a classifier that reroutes pretraining-research requests to Opus 5.5 (under 0.1% of sessions, its estimate).",
