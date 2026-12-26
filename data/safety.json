@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -55,6 +55,11 @@
    "date": "2026-12-25",
    "summary": "South Korea's customs service reports a suspected AI-powered hack that may have exposed data of about 860,000 travellers; it has not explained why it suspects AI and named no suspect.",
    "source": "https://kathmandupost.com/world/2026/12/25/south-korea-says-suspected-ai-hack-exposes-data-of-860-000-travellers"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",
+   "source": "https://news.sulat.com/2026/12/26/claude-opus-protein-data/"
   }
  ],
  "frameworks": [
@@ -203,8 +208,8 @@
   {
    "name": "Export Controls Modernization Act (S. 6088, per relays): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec. 24 Dec: Trump told NBC News he will sign it (relayed by Axios); not yet signed in the latest reports read (25 Dec). China's embassy threatened countermeasures (relayed by Kathmandu Post). Not law until signed. Official bill-status file (govinfo.gov) shows it presented to the President 21 Dec and no signature.",
-   "status_date": "2026-12-24",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. No signature in the official bill-status file (govinfo.gov, stored copy of 26 Dec 01:13 UTC). Al Jazeera (25 Dec): Trump must sign or veto by 1 Jan and has said he will sign. China's foreign ministry warned of countermeasures (24 Dec, Anadolu). Not law until signed.",
+   "status_date": "2026-12-25",
    "official_link": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
   },
   {

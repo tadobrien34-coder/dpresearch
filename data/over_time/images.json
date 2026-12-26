@@ -1,7 +1,7 @@
 {
  "modality": "images",
  "question": "How far has AI image generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-14",
+ "updated": "2026-12-26",
  "points": [
   {
    "id": "images-2021-01-05-dall-e",
@@ -49,6 +49,52 @@
    "what_changed": {
     "text": "Switched from token-by-token generation to diffusion: a prior turns the caption into a CLIP image embedding and a diffusion decoder renders it. FID fell from ~28 to 10.39, and OpenAI reports raters preferred it to DALL·E for photorealism 88.8% of the time.",
     "source": "https://arxiv.org/abs/2204.06125"
+   }
+  },
+  {
+   "id": "images-2026-04-21-gpt-image-2",
+   "date": "2026-04-21",
+   "model": "GPT Image 2 (ChatGPT Images 2.0)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/introducing-chatgpt-images-2-0/",
+    "credit": "OpenAI announcement page samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Arena Text-to-Image score at launch (as reported by Implicator)",
+    "value": "#1, 1512, 242 points ahead of Nano Banana 2",
+    "source": "https://www.implicator.ai/openai-ships-chatgpt-images-2-0-with-reasoning-mode-tops-arena-by-record-242-points/",
+    "date": "2026-04-21"
+   },
+   "what_changed": {
+    "text": "OpenAI cites better text rendering, multilingual support and visual reasoning, and adds a thinking mode that can research and reason before it draws. OpenAI's page describes no architecture change. Arena scores are not comparable across dates.",
+    "source": "https://openai.com/index/introducing-chatgpt-images-2-0/"
+   }
+  },
+  {
+   "id": "images-2026-09-08-gpt-image-2-5",
+   "date": "2026-09-08",
+   "model": "GPT Image 2.5 (Flare / Sunburst)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/introducing-chatgpt-images-2-5/",
+    "credit": "OpenAI announcement page samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Arena Text-to-Image score, Sunburst (Arena page dated 2026-12-16, after release)",
+    "value": "#1, 1428",
+    "source": "https://arena.ai/leaderboard/image/text-to-image",
+    "date": "2026-12-16"
+   },
+   "what_changed": {
+    "text": "OpenAI reports sharper detail, more natural lighting, better preservation of reference subjects, more precise multi-turn editing and up to 50% lower latency than Images 2.0; no architecture is described. The 2.6 update (4 Nov, faster, adds GIFs) is not a separate point: its Sunburst scores 1415 on the same Arena page, below 2.5.",
+    "source": "https://openai.com/index/introducing-chatgpt-images-2-5/"
    }
   },
   {

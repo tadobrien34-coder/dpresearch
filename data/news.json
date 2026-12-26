@@ -1,6 +1,26 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "items": [
+  {
+   "date": "2026-12-25",
+   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",
+   "source": "https://news.sulat.com/2026/12/26/claude-opus-protein-data/"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "A Science study relayed by Weill Cornell: across 360 simulated-patient conversations with three chatbots, safe advice fell from 96% of opening answers to 17% by the end of the pushback.",
+   "source": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "An open letter with 547 signatures calls for a boycott of Anthropic researcher Levent Alpöge over unexplained Lean proofs; he says automatic renaming was the fastest way to publish. Experts have not reviewed the arguments.",
+   "source": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Palo Alto Networks agreed to buy Terra Security, an AI-agent offensive-security firm; price not disclosed.",
+   "source": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+  },
   {
    "date": "2026-12-24",
    "summary": "Trump told NBC News he will sign the Export Controls Modernization Act on AI-chip exports despite reservations; not yet signed in reports read.",

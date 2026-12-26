@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "statements": [
   {
    "date": "2026-12-23",
@@ -19,6 +19,24 @@
    "link_kind": "primary_text"
   },
   {
+   "date": "2026-12-21",
+   "speaker": "Jensen Huang",
+   "role": "CEO, Nvidia",
+   "setting": "Year-end letter to Nvidia staff (as reported by ABC News)",
+   "kind": "paraphrase",
+   "text": "Argues that keeping AI open lets individuals and companies of all sizes innovate and compete, and says he will work with policymakers to keep AI \"open and safe\".",
+   "topics": [
+    "openness",
+    "safety",
+    "regulation"
+   ],
+   "position": {
+    "openness": "keep AI open",
+    "regulation": "work with policymakers on open and safe AI"
+   },
+   "link": "https://abcnews.com/Business/jensen-huang-sends-holiday-letter-nvidia-staffers-im/story?id=139101243"
+  },
+  {
    "date": "2026-12-20",
    "speaker": "Satya Nadella",
    "role": "CEO, Microsoft",
@@ -35,6 +53,25 @@
    },
    "link": "https://x.com/satyanadella/article/2134674194805731805",
    "link_kind": "primary_text"
+  },
+  {
+   "date": "2026-12-18",
+   "speaker": "Neel Nanda",
+   "role": "Former interpretability team lead, Google DeepMind",
+   "setting": "Thread on X announcing his departure (as reported by Dawn; X not fetched)",
+   "kind": "paraphrase",
+   "text": "Says AI is moving too fast, urges slowing development and speeding safety, backs government limits on research compute and self-improvement, and estimates 3 to 12 months of useful chain-of-thought monitoring.",
+   "topics": [
+    "safety",
+    "timelines",
+    "regulation"
+   ],
+   "position": {
+    "safety": "slow development, speed safety work",
+    "timelines": "chain-of-thought monitoring useful for 3-12 more months",
+    "regulation": "government limits on research compute and self-improvement pace"
+   },
+   "link": "https://dawn.com/news/2052362"
   },
   {
    "date": "2026-12-17",

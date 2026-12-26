@@ -86,3 +86,4 @@ svg.stair .st-step{cursor:default}svg.stair .st-step:focus{outline:none}svg.stai
 .st-opt[aria-pressed=true]{background:var(--acc);color:#fff}
 main#main{min-height:100vh}/* keep the footer below the fold until a tab renders (CLS: footer shift 0.149 on 12-14/12-21 audits) */
 h2.h3{font-size:19px}
+#cmpwrap select{max-width:100%}
