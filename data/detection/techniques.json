@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25",
+ "updated": "2026-12-27",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -297,6 +297,34 @@
    "last_change": {
     "date": "2026-12-23",
     "text": "Pangram 4.2 released: retrained on newer frontier-model text; miss rate on long AI creative writing reported down from 48% to 0.3%."
+   }
+  },
+  {
+   "id": "state-provenance-laws-ca-ny",
+   "name": "US state provenance-data laws (California AI Transparency Act; New York Stop Deepfakes Act)",
+   "category": "platform_labeling",
+   "how_it_works": "AI-generated content carries embedded provenance data (New York names C2PA content credentials as an example), and large online platforms must surface it to users. New York also bars large platforms from stripping it from uploads.",
+   "published_accuracy": {
+    "text": "not applicable: these are legal duties, not a detector; neither source gives an accuracy figure",
+    "source": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+   },
+   "weaknesses": [
+    {
+     "text": "A platform can only surface provenance that is in the file; content from tools that add none is not identified by this route (general property of provenance methods). New York exempts systems that only assist standard editing or do not substantially alter the input.",
+     "source": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+    }
+   ],
+   "adoption": {
+    "text": "California: platform duties operative 2027-01-01; capture-device makers 2028-01-01. New York: signed 2026-12-19, effective 2027-06-17, civil penalties up to $25,000 per violation. No compliance data published.",
+    "source": "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative"
+   },
+   "sources": [
+    "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
+    "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+   ],
+   "last_change": {
+    "date": "2026-12-19",
+    "text": "New York signed the Stop Deepfakes Act (effective 17 June 2027); first logged here 2026-12-27."
    }
   }
  ]

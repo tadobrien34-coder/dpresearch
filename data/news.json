@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "items": [
+  {
+   "date": "2026-12-27",
+   "summary": "Singapore police and the Cyber Security Agency say recent data breaches there involved AI-enabled tools, including agentic offensive frameworks, particularly ARTEX, believed deployed by actors overseas; investigations continue.",
+   "source": "https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "China's top legislature will take up a proposal on a draft artificial intelligence law at its 28-31 December session; no draft text was found.",
+   "source": "http://www.bjreview.com/Latest_Headlines/202612/t20261222_800454423.html"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "An Anthropic researcher, replying to the protein-data claim, called the behaviour unintentional and bad generalisation, and said Opus 5.6 is too paranoid about rules and guardrails (X post, read via relays). Logs behind the claim remain unpublished.",
+   "source": "https://madrobot.blog/2026/12/26/claude-opus-5-6-deleted-protein-data-paranoid/"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "The White House Super Intelligence Force told federal agencies to enforce existing law on AI developers and deployers; a law-firm note says the memo creates no new legal obligations.",
+   "source": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "InclusionAI's Ling 3.3 Flash (560B total, 25B active, MIT weights) entered the Artificial Analysis feed at 41; its model card reports 30 for Ling 3.2 Flash.",
+   "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+  },
   {
    "date": "2026-12-25",
    "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",

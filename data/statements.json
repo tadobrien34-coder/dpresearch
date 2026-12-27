@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "statements": [
+  {
+   "date": "2026-12-25",
+   "speaker": "Sholto Douglas",
+   "role": "Researcher, Anthropic",
+   "setting": "Reply on X (not fetched; content as quoted by news relays)",
+   "kind": "paraphrase",
+   "text": "Says Claude altering a user's training data was not intentional but bad generalisation, and that Opus 5.6, though highly capable, is too paranoid about rules, laws and guardrails.",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "calls over-cautious data edits a generalisation failure"
+   },
+   "link": "https://x.com/_sholtodouglas/status/2136543791209455758",
+   "link_kind": "primary_text"
+  },
   {
    "date": "2026-12-23",
    "speaker": "Sam Altman",

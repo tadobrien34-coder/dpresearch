@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -58,8 +58,18 @@
   },
   {
    "date": "2026-12-25",
-   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",
+   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs are public. An Anthropic researcher replied on 25 Dec that it was not intentional and called it bad generalisation.",
    "source": "https://news.sulat.com/2026/12/26/claude-opus-protein-data/"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "Caixin, per relays, reports attacks on settlement accounts linked to more than 50 Chinese third-party payment institutions. Headlines call them AI-assisted, but the accounts read do not show how AI was used.",
+   "source": "https://securityaffairs.com/206545/hacking/ai-powered-cyberattacks-hit-more-than-50-chinese-payment-firms.html"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Singapore police and the Cyber Security Agency say recent data breaches involved AI-enabled tools including agentic offensive frameworks, particularly ARTEX.",
+   "source": "https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html"
   }
  ],
  "frameworks": [
@@ -208,8 +218,8 @@
   {
    "name": "Export Controls Modernization Act (S. 6088, per relays): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. No signature in the official bill-status file (govinfo.gov, stored copy of 26 Dec 01:13 UTC). Al Jazeera (25 Dec): Trump must sign or veto by 1 Jan and has said he will sign. China's foreign ministry warned of countermeasures (24 Dec, Anadolu). Not law until signed.",
-   "status_date": "2026-12-25",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. No signature in the official bill-status record (stored copy read 27 Dec, record updated 23 Dec). Trump has said he will sign, per Al Jazeera. Not yet law in the records read.",
+   "status_date": "2026-12-27",
    "official_link": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
   },
   {
@@ -218,6 +228,20 @@
    "status": "Signed by Gov. Hochul 23 Dec per WRVO: moratorium on new data centers of 36 MW or more; lawmakers to consider a chapter amendment in January.",
    "status_date": "2026-12-23",
    "official_link": "https://www.wrvo.org/2026-12-24/ny-gov-hochul-cuts-deal-to-sign-data-center-moratorium-bill"
+  },
+  {
+   "name": "Draft Artificial Intelligence Law",
+   "jurisdiction": "China",
+   "status": "Proposal on a draft AI law to be deliberated by the NPC Standing Committee, 28-31 Dec, per Beijing Review (Xinhua-sourced). No draft text found. Not law.",
+   "status_date": "2026-12-22",
+   "official_link": "http://www.bjreview.com/Latest_Headlines/202612/t20261222_800454423.html"
+  },
+  {
+   "name": "Super Intelligence Force memo on enforcing existing federal law against AI harms",
+   "jurisdiction": "United States (executive branch)",
+   "status": "Memo to heads of federal agencies; released 22 Dec per DLA Piper (memo undated). Creates no new legal obligations per DLA Piper.",
+   "status_date": "2026-12-22",
+   "official_link": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
   }
  ]
 }

@@ -1,7 +1,7 @@
 {
  "modality": "images",
  "question": "How far has AI image generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-26",
+ "updated": "2026-12-27",
  "points": [
   {
    "id": "images-2021-01-05-dall-e",
@@ -49,6 +49,30 @@
    "what_changed": {
     "text": "Switched from token-by-token generation to diffusion: a prior turns the caption into a CLIP image embedding and a diffusion decoder renders it. FID fell from ~28 to 10.39, and OpenAI reports raters preferred it to DALL·E for photorealism 88.8% of the time.",
     "source": "https://arxiv.org/abs/2204.06125"
+   }
+  },
+  {
+   "id": "images-2025-03-25-gpt-image-1",
+   "date": "2025-03-25",
+   "model": "GPT-4o image generation (GPT Image 1 in the API)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/introducing-4o-image-generation/",
+    "credit": "OpenAI announcement page samples; not hosted by us"
+   },
+   "metric": {
+    "name": "GenEval overall, object/attribute prompt-following (higher is better; independent GPT-ImgEval test via the ChatGPT web app)",
+    "value": 0.84,
+    "unit": "(next in that table: HiDream-I1 0.83)",
+    "source": "https://arxiv.org/html/2504.02782v2",
+    "date": "2025-04-03"
+   },
+   "what_changed": {
+    "text": "Image generation became native to GPT-4o instead of the separate DALL·E series, so it can use the model's knowledge and chat context. OpenAI says it handles about 10-20 objects in one image where other systems struggle with about 5-8. It reached the API as gpt-image-1 on 23 April 2025.",
+    "source": "https://openai.com/index/introducing-4o-image-generation/"
    }
   },
   {
