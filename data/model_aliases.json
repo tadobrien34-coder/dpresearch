@@ -12,5 +12,9 @@
  "Gemini Helium (Xhigh)": "Gemini Helium (xHigh)",
  "Gemini 4 Neon (Xhigh)": "Gemini 4 Neon (xHigh)",
  "Gemini 4 Hydrogen (Xhigh)": "Gemini 4 Hydrogen (xHigh)",
- "Muse Ember (Max)": "Muse Ember 1.0 (Max)"
+ "Muse Ember (Max)": "Muse Ember 1.0 (Max)",
+ "Mistral 5 Flash (max)": "Mistral 5 Flash (Max)",
+ "Mistral 5 Nano (max)": "Mistral 5 Nano (Max)",
+ "Claude Opus 5.6 (Medium, Default Fallback)": "Claude Opus 5.6 (Medium)",
+ "Claude Sonnet 5.6 (Medium, Default Fallback)": "Claude Sonnet 5.6 (Medium)"
 }

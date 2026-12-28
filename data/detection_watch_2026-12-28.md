@@ -1,0 +1,10 @@
+# Detection watch, WEEKLY 2026-12-28 (week 12-21 → 12-27)
+
+Source: AI Site & Detection desk; tracker `dpresearch/data/detection/techniques.json` (7 entries added, now 18). Only the first item below is dated inside the week; the rest are catch-up.
+
+- **New this week: outside tests for text watermarks can mislead.** A preprint posted 21 December tried to detect watermarks without the company's key. On a model with no watermark, 3 of 12 tests wrongly came out positive; with Google's SynthID and 16 mixed keys, the test missed the mark on 12 of 20 prompt grids. The author says these counts do not estimate error rates for other models ([arXiv 2612.35509](https://arxiv.org/html/2612.35509v1), primary, not peer reviewed; first 100,000 of 120,000 characters read).
+- **Image detectors fail more often on re-saved files (18 Dec).** Across 14 detector set-ups, average balanced accuracy fell from 67.49% to 57.65% (50% is guessing) once real and fake photos were saved in matching JPEG form ([FutureBench](https://arxiv.org/abs/2612.30021), primary, abstract only).
+- **NIST asks forensic labs how they detect deepfakes (17 Dec).** Comments close 16 February 2027 ([Federal Register](https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection), primary).
+- **EU marking duty now covers older systems (2 Dec).** AI systems on sale before 2 August 2026 had until 2 December to add machine-readable marks ([Article 111](https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111), primary).
+- **Also added:** Anthropic's text watermark ([help page](https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content), primary), GPTZero 4.3m ([release notes](https://gptzero.me/news/ai-detection-model-api-updates), primary) and Google's signed agent traffic ([guide](https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent), primary). None publishes an accuracy figure on the page cited.
+- **Our detector:** `detector_eval.json` is unchanged (not_evaluated). All four model-file requests were refused with a proxy 403, so no accuracy was measured.

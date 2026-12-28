@@ -1,7 +1,7 @@
 {
  "modality": "video",
  "question": "How far has AI video generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-21",
+ "updated": "2026-12-28",
  "points": [
   {
    "id": "video-2022-09-29-make-a-video",
@@ -52,6 +52,78 @@
    }
   },
   {
+   "id": "video-2024-10-04-movie-gen",
+   "date": "2024-10-04",
+   "model": "Movie Gen Video",
+   "lab": "Meta AI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://ai.meta.com/blog/movie-gen-media-foundation-models-generative-ai-video/",
+    "credit": "Meta announcement samples (research model, no public release at the time); not hosted by us"
+   },
+   "metric": {
+    "name": "Human raters, overall quality: wins minus losses against Sora",
+    "value": "+8.23 points",
+    "unit": "(± 5.07; against Runway Gen3 +35.02, against Kling 1.5 +3.87, which is within the error; Meta's own test)",
+    "source": "https://arxiv.org/pdf/2410.13720",
+    "date": "2024-10-17"
+   },
+   "what_changed": {
+    "text": "A 30-billion-parameter transformer built much like Llama 3 and trained on about 100 million videos and a billion images. It makes clips of up to 16 seconds at 1080p after upscaling, and a separate 13-billion-parameter model adds sound.",
+    "source": "https://arxiv.org/pdf/2410.13720"
+   }
+  },
+  {
+   "id": "video-2025-05-20-veo-3",
+   "date": "2025-05-20",
+   "model": "Veo 3",
+   "lab": "Google DeepMind",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://blog.google/technology/ai/generative-media-models-io-2025/",
+    "credit": "Google I/O post samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Video Arena rank, text to video",
+    "value": "#1",
+    "unit": "(ahead of Kling 2.0 and Sora after about a day of voting; the article gives no score)",
+    "source": "https://artificialanalysis.ai/articles/google-io-2024-benchmarking-results",
+    "date": "2025-05-21"
+   },
+   "what_changed": {
+    "text": "Google's first Veo model to generate sound with the picture, including street noise, birdsong and spoken dialogue. Google also claims better physics and lip-syncing than Veo 2 but gives no technical cause. Outputs carry the SynthID watermark.",
+    "source": "https://blog.google/technology/ai/generative-media-models-io-2025/"
+   }
+  },
+  {
+   "id": "video-2025-09-30-sora-2",
+   "date": "2025-09-30",
+   "model": "Sora 2",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/sora-2/",
+    "credit": "OpenAI announcement samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Quantitative benchmark",
+    "value": "not published",
+    "unit": "(OpenAI's post gives examples only)",
+    "source": "https://openai.com/index/sora-2/",
+    "date": "2025-09-30"
+   },
+   "what_changed": {
+    "text": "Adds synchronized dialogue and sound, and more believable physics: a missed basketball shot now rebounds instead of jumping to the hoop, though OpenAI calls it still imperfect. OpenAI credits training on large-scale video data. Its page notes the Sora product has been unavailable since 26 April 2026.",
+    "source": "https://openai.com/index/sora-2/"
+   }
+  },
+  {
    "id": "video-2026-12-09-flux-3-1-video",
    "date": "2026-12-09",
    "model": "FLUX 3.1 Video",
@@ -73,6 +145,30 @@
    "what_changed": {
     "text": "Combines several reference images, clips and audio in one request and generates video with sound, aimed at keeping faces and products consistent across shots. The page states no watermark or content credential.",
     "source": "https://bfl.ai/blog/flux-3-1-video"
+   }
+  },
+  {
+   "id": "video-2026-12-16-seedance-2-6",
+   "date": "2026-12-16",
+   "model": "Seedance 2.6",
+   "lab": "ByteDance",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://dreamina.capcut.com/seedance/seedance-2-6",
+    "credit": "Dreamina product page samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Arena text-to-video score (Dreamina Seedance 2.6, 720p)",
+    "value": 1583,
+    "unit": "(#2; Muse Video 2 #1 at 1612 on the same page)",
+    "source": "https://arena.ai/leaderboard/video/text-to-video",
+    "date": "2026-12-21"
+   },
+   "what_changed": {
+    "text": "Clips of 4 to 30 seconds with synchronized speech and sound, and native 4K for some accounts. ByteDance says it follows prompts more closely, handles fast motion better and is stronger at editing and extending clips than 2.5; the product page gives no technical cause and does not mention a watermark.",
+    "source": "https://dreamina.capcut.com/seedance/seedance-2-6"
    }
   },
   {

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -149,6 +149,41 @@
    "version": "safety-case update",
    "date": "2026-12-22",
    "link": "https://openai.com/index/openai-safety-cases-update"
+  },
+  {
+   "lab": "Google",
+   "name": "Cryptanalysis safeguards on Gemini 4 Carbon and Neon: refuses to break widely used schemes, weaken their hardness assumptions, or narrow complexity gaps that affect them; defensive and textbook work allowed",
+   "version": "rolling out",
+   "date": "2026-12-27",
+   "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Pilot of a 14-day waiting period before a new frontier model may be used for capabilities research; self-written and self-judged, one model, minor violations found",
+   "version": "pilot (from 4 December)",
+   "date": "2026-12-21",
+   "link": "https://www.anthropic.com/news/piloting-a-speed-limit"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Claude's constitution, version 2: organised around role and character, new multi-agent section, no unauthorised whistleblowing",
+   "version": "v2",
+   "date": "2026-12-21",
+   "link": "https://www.anthropic.com/news/updating-claudes-constitution"
+  },
+  {
+   "lab": "OpenAI",
+   "name": "Usage policy now bars developing or improving attacks on widely used cryptography",
+   "version": "effective 17 December 2026",
+   "date": "2026-12-17",
+   "link": "https://openai.com/policies/usage-policies/"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "Expanded cryptanalysis safeguards for all customers, including those in the Cyber Verification Program",
+   "version": "effective 8 December 2026",
+   "date": "2026-12-08",
+   "link": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
   }
  ],
  "legislation": [
@@ -216,11 +251,11 @@
    "official_link": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
   },
   {
-   "name": "Export Controls Modernization Act (S. 6088, per relays): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
+   "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. No signature in the official bill-status record (stored copy read 27 Dec, record updated 23 Dec). Trump has said he will sign, per Al Jazeera. Not yet law in the records read.",
-   "status_date": "2026-12-27",
-   "official_link": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. On 27 Dec Trump said he will not sign it but will let it become law (ABC News); relays give 1 January. Not yet law in the official bill-status record read 28 Dec.",
+   "status_date": "2026-12-28",
+   "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
    "name": "New York data-center moratorium extension",
@@ -232,9 +267,9 @@
   {
    "name": "Draft Artificial Intelligence Law",
    "jurisdiction": "China",
-   "status": "Proposal on a draft AI law to be deliberated by the NPC Standing Committee, 28-31 Dec, per Beijing Review (Xinhua-sourced). No draft text found. Not law.",
-   "status_date": "2026-12-22",
-   "official_link": "http://www.bjreview.com/Latest_Headlines/202612/t20261222_800454423.html"
+   "status": "Submitted for first reading on 28 Dec at the NPC Standing Committee session running to 31 Dec: six chapters, 81 articles (Xinhua, RTHK). Text not published. Not law.",
+   "status_date": "2026-12-28",
+   "official_link": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
   },
   {
    "name": "Super Intelligence Force memo on enforcing existing federal law against AI harms",

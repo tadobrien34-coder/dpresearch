@@ -169,15 +169,97 @@ function bumpInteract() {
   });
   svg.addEventListener('keydown', e => { if (e.key === 'Escape') { document.activeElement?.blur(); hide(); } });
 }
-function pareto(snap) {
-  const pts = snap.models.filter(m => typeof m.cost === 'object' && m.cost.out > 0);
-  if (pts.length < 3) return '<p class="note">Fewer than 3 models with a published price: no chart.</p>';
-  const W = Math.max(320, Math.min(1100, Math.round((document.querySelector('#main')?.clientWidth || 900) - 40))), H = W < 600 ? 300 : 380, L = 50, T = 20, B = 40, Rr = 20, xs = pts.map(m => Math.log10(m.cost.out));
-  const x0 = Math.min(...xs), x1 = Math.max(...xs) || x0 + 1, x = v => L + (Math.log10(v) - x0) / ((x1 - x0) || 1) * (W - L - Rr), y = v => H - B - v * (H - T - B);
-  let s = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Output price versus composite score" style="width:100%;height:auto"><line x1="${L}" y1="${H - B}" x2="${W - Rr}" y2="${H - B}" stroke="#ccc"/><line x1="${L}" y1="${T}" x2="${L}" y2="${H - B}" stroke="#ccc"/>`;
-  s += `<text x="${W / 2}" y="${H - 6}" text-anchor="middle" font-size="12" fill="#5d6470">Output price, USD per 1M tokens (log scale)</text><text x="14" y="${H / 2}" transform="rotate(-90 14 ${H / 2})" text-anchor="middle" font-size="12" fill="#5d6470">Composite score</text>`;
-  pts.forEach(m => { s += `<circle cx="${x(m.cost.out)}" cy="${y(m.composite_score)}" r="5" fill="#0f766e" fill-opacity=".7"><title>${esc(m.model)}: $${m.cost.out}/1M out, score ${m.composite_score}</title></circle>`; });
-  return s + '</svg>';
+// Price vs capability Pareto (UI_BACKLOG #2, 2026-12-28): AA Intelligence Index against the OpenRouter list price for output
+// tokens, one dot per model (its best-scoring effort setting, since the price per token is the same at every setting).
+// Rows are joined only when the two feeds use the same model name once the vendor prefix, brackets and punctuation go.
+const priceKey = s => s.replace(/^[^:]+: /, '').replace(/\([^)]*\)/g, '').toLowerCase().replace(/[^a-z0-9.+]+/g, '');
+const bare = s => s.replace(/ \([^)]*\)$/, '');
+const usd = v => '$' + (v < 1 ? (Math.abs(v * 100 - Math.round(v * 100)) < 1e-9 ? v.toFixed(2) : String(+v.toPrecision(3))) : v.toLocaleString('en-US', { minimumFractionDigits: v % 1 ? 2 : 0, maximumFractionDigits: 2 }));
+function paretoData(aaRows, priceRows) {
+  const price = new Map(), best = new Map();
+  priceRows.filter(r => !r.model_id.includes(':') && r.price_out_usd_per_1m > 0).forEach(r => { const k = priceKey(r.model); if (!price.has(k)) price.set(k, r); });   // ":batch", ":free", ":tee" listings are other products
+  aaRows.filter(r => typeof r.aa_intelligence_index === 'number').forEach(r => { const k = priceKey(r.model), b = best.get(k); if (!b || r.aa_intelligence_index > b.aa_intelligence_index) best.set(k, r); });
+  const pts = [], missing = [];
+  best.forEach((r, k) => { const p = price.get(k); if (p) pts.push({ name: r.model.replace(', Default Fallback', ''), lab: r.lab, v: r.aa_intelligence_index, p: p.price_out_usd_per_1m, pin: p.price_in_usd_per_1m }); else missing.push(bare(r.model)); });
+  pts.sort((a, b) => a.p - b.p || b.v - a.v);
+  let top = -Infinity; pts.forEach(q => { q.front = q.v > top; if (q.front) top = q.v; });
+  return { pts, front: pts.filter(q => q.front), missing };
+}
+function paretoFinding({ pts, front }) {
+  const lead = front[front.length - 1], pmax = pts[pts.length - 1].p, dear = pts.filter(q => q.p === pmax);
+  const list = a => a.length < 2 ? a.join('') : a.slice(0, -1).join(', ') + ' and ' + a[a.length - 1];
+  if (lead.p < pmax) return `Of ${pts.length} models, the most expensive ${dear.length > 1 ? 'do' : 'one does'} not score highest: ${esc(bare(lead.name))} scores ${lead.v} at ${usd(lead.p)} per million output tokens, ahead of ${list(dear.map(q => `${esc(bare(q.name))} (${q.v})`))} at ${usd(pmax)}.`;
+  return `Of ${pts.length} models, the best scorer also costs the most: ${esc(bare(lead.name))} scores ${lead.v} at ${usd(lead.p)} per million output tokens.`;
+}
+function pareto(aa, pr) {
+  const D = paretoData(aa.feed.rows, pr.feed.rows), { pts, front, missing } = D;
+  if (pts.length < 3) return '<h2>Price vs capability</h2><p class="note">Fewer than 3 models with both a score and a list price: no chart.</p>';
+  const W = Math.max(320, Math.min(1100, Math.round((document.querySelector('#main')?.clientWidth || 900) - 40))), narrow = W < 600;
+  const H = narrow ? 380 : 440, L = 34, Rr = narrow ? 14 : 150, T = 26, B = 44, fs = narrow ? 11 : 12;
+  const lead = front[front.length - 1], pmax = pts[pts.length - 1].p, vmax = Math.ceil((lead.v + 3) / 10) * 10;
+  const l0 = Math.log10(pts[0].p * 0.8), l1 = Math.log10(pmax * 1.15);
+  const x = v => L + (Math.log10(v) - l0) / (l1 - l0) * (W - L - Rr), y = v => H - B - v / vmax * (H - T - B);
+  pts.forEach(q => { q.x = x(q.p); q.y = y(q.v); });
+  let s = `<svg class="pareto" viewBox="0 0 ${W} ${H}" width="${W}" height="${H}" role="group" aria-label="Scatter chart of ${pts.length} models: output price per million tokens on a log scale against Artificial Analysis Intelligence Index, with a line through the ${front.length} models that no cheaper or equally priced model matches. A table view follows.">`;
+  for (let v = 0; v <= vmax; v += 10) s += `<line x1="${L}" x2="${W - Rr}" y1="${y(v)}" y2="${y(v)}" stroke="${v ? '#eeebe4' : '#c9c6bd'}"/><text x="${L - 6}" y="${y(v) + 4}" text-anchor="end" font-size="11" fill="#5d6470">${v}</text>`;
+  for (let e = -4; e <= 4; e++) (narrow ? [1] : [1, 3]).forEach(m => { const v = m * 10 ** e; if (Math.log10(v) < l0 || Math.log10(v) > l1) return;
+    s += `<line x1="${x(v)}" x2="${x(v)}" y1="${H - B}" y2="${H - B + 4}" stroke="#c9c6bd"/><text x="${x(v)}" y="${H - B + 17}" font-size="11" text-anchor="middle" fill="#5d6470">${usd(v)}</text>`; });
+  s += `<text x="${L - 26}" y="12" font-size="11" fill="#5d6470">Intelligence Index</text><text x="${W - Rr}" y="${H - 6}" text-anchor="end" font-size="11" fill="#5d6470">List price per million output tokens (log scale)</text>`;
+  let d = `M${front[0].x.toFixed(1)},${front[0].y.toFixed(1)}`;
+  front.forEach((q, i) => { if (i) d += `H${q.x.toFixed(1)}V${q.y.toFixed(1)}`; }); d += `H${x(pmax).toFixed(1)}`;
+  s += `<path d="${d}" fill="none" stroke="#16181d" stroke-width="2" stroke-linejoin="round"/>`;
+  const dot = (q, i) => `<circle data-i="${i}" ${q.front ? 'tabindex="0" role="img"' : ''} ${q.front ? `aria-label="${esc(q.name)} (${esc(q.lab)}): index ${q.v} at ${usd(q.p)}"` : ''} cx="${q.x.toFixed(1)}" cy="${q.y.toFixed(1)}" r="${q.front ? 5 : 4}" fill="${labCol(q.lab)}" fill-opacity="${q.front ? 1 : .5}" stroke="#fff" stroke-width="${q.front ? 2 : 1}"/>`;
+  s += pts.map((q, i) => q.front ? '' : dot(q, i)).join('') + pts.map((q, i) => q.front ? dot(q, i) : '').join('');
+  // Selective labels: the frontier from the top down; a label is drawn
+  // only where it touches no other label, dot or stretch of the frontier line. Every value is in the readout and the table.
+  const boxes = [], hits = (b, own) => b.x0 < L + 2 || b.x1 > W - 2 || b.y0 < 14 || boxes.some(o => b.x0 < o.x1 && b.x1 > o.x0 && b.y0 < o.y1 && b.y1 > o.y0)
+    || pts.some(q => q !== own && q.x + 5 > b.x0 && q.x - 5 < b.x1 && q.y + 5 > b.y0 && q.y - 5 < b.y1)
+    || front.some((q, i) => { const n = front[i + 1], x2 = n ? n.x : x(pmax); return (q.y > b.y0 && q.y < b.y1 && q.x < b.x1 && x2 > b.x0) || (n && n.x > b.x0 && n.x < b.x1 && n.y < b.y1 && q.y > b.y0); });
+  const text = (q, tx, ty, an) => `<text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" font-size="${fs}" fill="#16181d" text-anchor="${an}"><tspan font-weight="700">${q.v}</tspan> ${esc(bare(q.name))}</text>`;
+  if (!narrow) { let ly = -Infinity; pts.filter(q => q.p === pmax && q !== lead).forEach(q => { ly = Math.max(q.y + 4, ly + fs + 3); s += text(q, q.x + 10, ly, 'start'); }); }   // the dearest models sit at the right edge: labels go in the margin (phones: title and readout name them)
+  const order = [lead, ...front.slice(0, -1).reverse()];
+  order.forEach(q => {
+    const txt = `${q.v} ${bare(q.name)}`, w = txt.length * fs * 0.56 + 4;
+    const spots = [[q.x - 6, q.y - 7, 'end'], [q.x + 6, q.y - 7, 'start'], [q.x - 8, q.y + 4, 'end'], [q.x + 8, q.y + 4, 'start'], [q.x + 6, q.y + fs + 5, 'start'], [q.x + 5, q.y + fs + 5, 'end'], [q.x + 5, q.y + 2 * fs + 5, 'end'], [q.x + 5, q.y - 8, 'end']];
+    for (const [tx, ty, an] of spots) {
+      const b = { x0: an === 'end' ? tx - w : tx, x1: an === 'end' ? tx : tx + w, y0: ty - fs + 1, y1: ty + 3 };
+      if (hits(b, q)) continue;
+      boxes.push(b); s += text(q, tx, ty, an); break;
+    }
+  });
+  s += '</svg>';
+  const has = new Set(pts.map(q => LAB_COL[q.lab] ? q.lab : 'Other'));
+  const legend = `<div class="legend" aria-hidden="true">${[...Object.keys(LAB_COL), 'Other'].filter(l => has.has(l)).map(l => `<span><i style="background:${LAB_COL[l] || OTHER_COL};border-radius:50%"></i>${esc(l)}</span>`).join('')}<span><i style="background:#16181d;height:2px;vertical-align:middle"></i>Best score available at or below each price</span></div>`;
+  const cheap = pts.find(q => q.v >= lead.v * 2 / 3);
+  window.__pareto = pts;
+  return `<h2 class="st-title">${paretoFinding(D)}</h2>
+  <p class="note st-sub">Every model with both an Artificial Analysis score and an OpenRouter list price (${esc(pr.rd)}). ${cheap && cheap !== lead ? `The cheapest one with at least two-thirds of the top score is ${esc(bare(cheap.name))}: ${cheap.v} at ${usd(cheap.p)}. ` : ''}Colour shows the lab.</p>
+  ${legend}<p class="bump-tip pareto-tip" aria-live="polite"><span class="note">Point at, tap or tab to a dot to see its score and price.</span></p><div class="bump-wrap">${s}</div>
+  <details class="tview"><summary>Table view (${pts.length} models)</summary><div class="tablewrap"><table><thead><tr><th>Model (best setting)</th><th>Lab</th><th>AA index</th><th>$ in per 1M</th><th>$ out per 1M</th><th>On the line?</th></tr></thead><tbody>${[...pts].sort((a, b) => b.v - a.v || a.p - b.p).map(q => `<tr><td>${esc(q.name)}</td><td>${esc(q.lab)}</td><td class="n">${q.v}</td><td class="n">${usd(q.pin)}</td><td class="n">${usd(q.p)}</td><td>${q.front ? 'yes' : 'no'}</td></tr>`).join('')}</tbody></table></div></details>
+  <details class="tview"><summary>ⓘ What the axes mean and what is left out</summary><p class="note"><b>Up:</b> the Artificial Analysis Intelligence Index, a combined score on several language-model tests (<a href="https://artificialanalysis.ai/" rel="noopener" target="_blank">artificialanalysis.ai</a>, feed of ${esc(aa.rd)}). <b>Across:</b> the standard list price for one million output tokens, the text a model writes (<a href="https://openrouter.ai/api/v1/models" rel="noopener" target="_blank">OpenRouter</a>, ${esc(pr.rd)}); the scale is logarithmic, so equal distances are equal price ratios. <b>The line</b> passes through every model that beats all models at the same price or less. A dot below it means something cheaper, or equally priced, scores at least as well.</p>
+  <p class="note"><b>Limits.</b> The price is per token, not per task: a high-effort setting writes more tokens, so a real job can cost more than this suggests. Each model appears once, at its best-scoring setting. Batch, free and private-hosting listings are left out. Models are matched by exact name; ${missing.length} scored model${missing.length === 1 ? ' has' : 's have'} no matching price and ${missing.length === 1 ? 'is' : 'are'} not shown${missing.length ? `: ${missing.map(esc).join(', ')}` : ''}. Small score gaps may be noise: the feed gives no error bars.</p></details>`;
+}
+function paretoInteract() {
+  const svg = document.querySelector('svg.pareto'), pts = window.__pareto; if (!svg || !pts) return;
+  const tip = document.querySelector('.pareto-tip'), idle = tip.innerHTML; let on = null;
+  const show = q => {
+    if (on === q) return; on = q; svg.querySelectorAll('circle.on').forEach(c => c.classList.remove('on'));
+    if (!q) { tip.innerHTML = idle; return; }
+    svg.querySelector(`circle[data-i="${pts.indexOf(q)}"]`).classList.add('on');
+    tip.innerHTML = pts.filter(o => o.p === q.p && o.v === q.v).map(o => `<i style="background:${labCol(o.lab)};border-radius:50%"></i><b>${o.v} · ${usd(o.p)} out</b> (${usd(o.pin)} in) · ${esc(o.name)} <span class="note">${esc(o.lab)}${o.front ? ', on the line' : ''}</span>`).join('<br>');   // models can share one spot
+  };
+  const near = e => { const r = svg.getBoundingClientRect(), k = svg.viewBox.baseVal.width / r.width, px = (e.clientX - r.left) * k, py = (e.clientY - r.top) * k;
+    const q = pts.reduce((a, b) => Math.hypot(b.x - px, b.y - py) < Math.hypot(a.x - px, a.y - py) ? b : a); show(Math.hypot(q.x - px, q.y - py) <= 28 ? q : null); };
+  svg.addEventListener('pointermove', near); svg.addEventListener('pointerdown', near);
+  svg.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') show(null); });
+  svg.addEventListener('focusin', e => { const i = e.target.dataset?.i; if (i != null) show(pts[+i]); }); svg.addEventListener('focusout', () => show(null));
+  svg.addEventListener('keydown', e => { if (e.key === 'Escape') { document.activeElement?.blur(); show(null); } });
+}
+async function paretoSection() {
+  const aa = window.__stair?.[0], st = await tryGet('data/raw/_status.json');
+  const day = st?.['api_prices/openrouter']?.at?.slice(0, 10);
+  let pr = null; for (const rd of new Set([aa?.rd, day])) { if (rd && !pr) { const feed = await tryGet(`data/raw/api_prices/${rd}/openrouter.json`); if (feed?.rows) pr = { rd, feed }; } }
+  return `<section class="card" id="pareto">${aa && pr ? pareto(aa, pr) : '<h2>Price vs capability</h2><p class="note">The score feed or the price feed could not be loaded.</p>'}</section>`;
 }
 // Frontier staircase (UI_BACKLOG #1, 2026-12-21): running best Artificial Analysis Intelligence Index by release date,
 // read from ONE raw AA snapshot at a time (AA re-scales its index between feeds, so snapshots are never mixed).
@@ -265,12 +347,13 @@ async function chartsAfter() {
   await new Promise(r => requestAnimationFrame(() => setTimeout(r, 50)));   // let the staircase paint first
   const snaps = (await Promise.all(days.map(d => tryGet(`data/rankings/${d}.json`)))).filter(Boolean);
   const bpb = await tryGet('data/bpb/estimates.json');
+  const par = await paretoSection();
   if (!document.body.contains(rest)) return;
-  let h = snaps.length ? `<section class="card"><h2>Rank bump chart</h2><p class="note">${bumpHeadline(snaps)} Top 12 models in the newest snapshot, rank in each of the last ${snaps.length} snapshots; colour shows the lab.</p>${bump(days, snaps)}</section>`
-    + `<section class="card"><h2>Price vs capability</h2>${pareto(snaps[snaps.length - 1])}</section>` : '<div class="banner">Could not load the ranking snapshots.</div>';
+  let h = snaps.length ? `<section class="card"><h2>Rank bump chart</h2><p class="note">${bumpHeadline(snaps)} Top 12 models in the newest snapshot, rank in each of the last ${snaps.length} snapshots; colour shows the lab.</p>${bump(days, snaps)}</section>` : '<div class="banner">Could not load the ranking snapshots.</div>';
+  h = par + h;
   h += `<section class="card"><h2>Bits per byte</h2>${bpb ? (bpb.insufficient_data ? `<p>Insufficient data: ${bpb.n_verified} verified points on ${esc(bpb.corpus)} (needs ${bpb.min_verified_points}).</p>` : bpbTable(bpb)) : '<p class="note">No estimate file yet.</p>'}</section>`;
   rest.innerHTML = h; rest.removeAttribute('aria-busy'); rest.style.minHeight = '';
-  bumpInteract();
+  bumpInteract(); paretoInteract();
 }
 R.charts = async () => {
   const idx = await tryGet('data/rankings/index.json'); const days = (idx?.snapshots || []).slice(-30);

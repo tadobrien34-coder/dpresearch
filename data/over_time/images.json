@@ -1,7 +1,7 @@
 {
  "modality": "images",
  "question": "How far has AI image generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "points": [
   {
    "id": "images-2021-01-05-dall-e",
@@ -52,6 +52,54 @@
    }
   },
   {
+   "id": "images-2023-07-04-sdxl",
+   "date": "2023-07-04",
+   "model": "Stable Diffusion XL (SDXL)",
+   "lab": "Stability AI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://arxiv.org/abs/2307.01952",
+    "credit": "Sample images with prompts in the paper; not hosted by us"
+   },
+   "metric": {
+    "name": "Share of users picking its image over three alternatives",
+    "value": "48.44%",
+    "unit": "(with refinement; without it 36.93%, Stable Diffusion 1.5 7.91%, 2.1 6.71%)",
+    "source": "https://arxiv.org/abs/2307.01952",
+    "date": "2023-07-04"
+   },
+   "what_changed": {
+    "text": "The image network is about three times larger than earlier Stable Diffusion versions (2.6 billion parameters against 860 million), uses two text encoders and adds a second model that refines the picture. The authors relied on a user study because the usual automatic score, FID, did not reflect the gain.",
+    "source": "https://arxiv.org/abs/2307.01952"
+   }
+  },
+  {
+   "id": "images-2023-09-20-dall-e-3",
+   "date": "2023-09-20",
+   "model": "DALL·E 3",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/dall-e-3/",
+    "credit": "OpenAI product page samples; not hosted by us"
+   },
+   "metric": {
+    "name": "Drawbench, long prompts: images judged correct by GPT-4 with vision",
+    "value": "81.0%",
+    "unit": "(DALL·E 2 52.4%, SDXL with refiner 51.1%)",
+    "source": "https://cdn.openai.com/papers/dall-e-3.pdf",
+    "date": "2023-09-20"
+   },
+   "what_changed": {
+    "text": "OpenAI rewrote its training captions: a captioning model wrote long, detailed descriptions, and 95% of training used them. That made the model follow prompts more closely. The paper says other, untested improvements also contributed, and that placing objects and rendering text remained unreliable.",
+    "source": "https://cdn.openai.com/papers/dall-e-3.pdf"
+   }
+  },
+  {
    "id": "images-2025-03-25-gpt-image-1",
    "date": "2025-03-25",
    "model": "GPT-4o image generation (GPT Image 1 in the API)",
@@ -73,6 +121,30 @@
    "what_changed": {
     "text": "Image generation became native to GPT-4o instead of the separate DALL·E series, so it can use the model's knowledge and chat context. OpenAI says it handles about 10-20 objects in one image where other systems struggle with about 5-8. It reached the API as gpt-image-1 on 23 April 2025.",
     "source": "https://openai.com/index/introducing-4o-image-generation/"
+   }
+  },
+  {
+   "id": "images-2025-08-26-gemini-2-5-flash-image",
+   "date": "2025-08-26",
+   "model": "Gemini 2.5 Flash Image (Nano Banana)",
+   "lab": "Google DeepMind",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/",
+    "credit": "Google developer post samples; not hosted by us"
+   },
+   "metric": {
+    "name": "List price per image",
+    "value": "$0.039",
+    "unit": "(1,290 output tokens at $30 per million; Google's post gives no benchmark number in its text)",
+    "source": "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/",
+    "date": "2025-08-26"
+   },
+   "what_changed": {
+    "text": "The step was in editing: Google says it keeps a character consistent across edits, changes only what a plain-language prompt asks for, and blends several pictures into one, drawing on Gemini's world knowledge. Every image carries an invisible SynthID watermark. No architecture is described.",
+    "source": "https://developers.googleblog.com/en/introducing-gemini-2-5-flash-image/"
    }
   },
   {

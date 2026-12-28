@@ -1,0 +1,56 @@
+{
+ "date": "2026-12-28",
+ "run": "WEEKLY",
+ "window": "2026-12-21..2026-12-27",
+ "status": "models_unavailable_in_sandbox",
+ "not_an_accuracy_measurement": "No classifier score was produced; nothing here measures accuracy. Accuracy lives only in data/detector_eval.json (unchanged by this run; MONTHLY-only).",
+ "new_generators_this_week": [
+  {
+   "model": "Claude Opus 5.6 / Claude Sonnet 5.6",
+   "lab": "Anthropic",
+   "modality": "text",
+   "date": "2026-12-21",
+   "source": "https://www.anthropic.com/claude-opus-5-6",
+   "sampled": false,
+   "why_not": "the detector's text model could not load here (see probes)"
+  },
+  {
+   "model": "Kimi K3.2 Flash",
+   "lab": "Moonshot AI",
+   "modality": "text",
+   "date": "2026-12-22",
+   "source": "https://www.turingpost.com/p/models-of-december-2026",
+   "sampled": false,
+   "why_not": "no account or API key in this session, and the text model could not load here"
+  },
+  {
+   "model": "Seedance 2.6",
+   "lab": "ByteDance",
+   "modality": "video",
+   "date": "2026-12-16",
+   "source": "https://dreamina.capcut.com/seedance/seedance-2-6",
+   "sampled": false,
+   "why_not": "released the week before but missed by the 12-21 run; no account in this session, and the image model used for video frames could not load here"
+  }
+ ],
+ "probes": [
+  {
+   "url": "https://cdn.jsdelivr.net/npm/@huggingface/transformers@4.3.2/dist/transformers.min.js",
+   "result": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+   "url": "https://huggingface.co/onnx-community/roberta-base-openai-detector-ONNX/resolve/main/config.json",
+   "result": "curl: (56) CONNECT tunnel failed, response 403 (this file loaded on 2026-12-21)"
+  },
+  {
+   "url": "https://huggingface.co/onnx-community/roberta-base-openai-detector-ONNX/resolve/main/onnx/model_quantized.onnx",
+   "result": "curl: (56) CONNECT tunnel failed, response 403"
+  },
+  {
+   "url": "https://huggingface.co/onnx-community/ai-image-detection-ONNX/resolve/main/onnx/model_quantized.onnx",
+   "result": "curl: (56) CONNECT tunnel failed, response 403"
+  }
+ ],
+ "method": "One curl request each from the sandbox at 07:53 UTC on 2026-12-28 for the files the detector needs. All four were refused by the sandbox's network settings, so the detector page was not run.",
+ "plan": "Run it where the model files can be reached: the 'detector eval (monthly)' Action at the MONTHLY run on 2027-01-01."
+}

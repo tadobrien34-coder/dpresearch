@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-27T09:59Z",
+ "updated": "2026-12-28T08:10Z",
  "papers": [
+  {
+   "date": "2026-12-28",
+   "tier": "WEEKLY",
+   "title": "AI paper, week of 21 to 27 December 2026 (WEEKLY)",
+   "path": "papers/2026-12-28-weekly.md",
+   "words": 7107,
+   "incomplete": false
+  },
   {
    "date": "2026-12-27",
    "tier": "DAILY",

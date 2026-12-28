@@ -87,3 +87,11 @@ svg.stair .st-step{cursor:default}svg.stair .st-step:focus{outline:none}svg.stai
 main#main{min-height:100vh}/* keep the footer below the fold until a tab renders (CLS: footer shift 0.149 on 12-14/12-21 audits) */
 h2.h3{font-size:19px}
 #cmpwrap select{max-width:100%}
+
+/* price vs capability (UI_BACKLOG #2, 2026-12-28) */
+svg.pareto{display:block;max-width:100%;height:auto;touch-action:pan-y}
+svg.pareto circle:focus{outline:none}svg.pareto circle.on{stroke:#16181d;stroke-width:2.5;fill-opacity:1}svg.pareto circle:focus-visible{stroke:#b45309;stroke-width:3}
+@media (max-width:600px){.pareto-tip{min-height:6em}}/* two models can share a dot: room for both, so the chart does not jump under the finger */
+/* the question and date load with the data: hold their lines so the slider does not jump (CLS 0.109 on 2026-12-28) */
+body[data-modality] #q:empty{min-height:3.2em}body[data-modality] #upd:empty{min-height:1.6em}
+@media (max-width:480px){body[data-modality] #q:empty{min-height:4.8em}}

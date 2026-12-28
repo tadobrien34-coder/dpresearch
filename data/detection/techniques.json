@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -325,6 +325,205 @@
    "last_change": {
     "date": "2026-12-19",
     "text": "New York signed the Stop Deepfakes Act (effective 17 June 2027); first logged here 2026-12-27."
+   }
+  },
+  {
+   "id": "black-box-watermark-detection-limits",
+   "name": "Outside tests for text watermarks can mislead (black-box detection, research test)",
+   "category": "watermark",
+   "how_it_works": "People without the company's secret key try to spot a watermark by asking a model to complete near-identical sentences many times and checking whether its word choices line up suspiciously. The paper checks how far one such test, called SRI, can be trusted.",
+   "published_accuracy": {
+    "text": "On Gemma 2-2B with no watermark, 3 of 12 tests wrongly came out positive. On Qwen3-4B with Google's SynthID and 16 secret keys mixed, the test missed the mark on 12 of 20 prompt grids. The author says these counts do not estimate error rates for other models.",
+    "source": "https://arxiv.org/html/2612.35509v1"
+   },
+   "weaknesses": [
+    {
+     "text": "A model can favour certain words by itself, which looks like a watermark; and a real watermark can stay below the test's threshold however often the test is repeated. Results also changed with the temperature setting.",
+     "source": "https://arxiv.org/html/2612.35509v1"
+    }
+   ],
+   "adoption": {
+    "text": "Research only: an arXiv preprint, not yet peer reviewed. Its results on Claude and Gemini models do not settle whether those models were watermarked at the time.",
+    "source": "https://arxiv.org/html/2612.35509v1"
+   },
+   "sources": [
+    "https://arxiv.org/html/2612.35509v1"
+   ],
+   "last_change": {
+    "date": "2026-12-21",
+    "text": "Preprint posted to arXiv on 21 December."
+   }
+  },
+  {
+   "id": "futurebench-image-detector-aging",
+   "name": "FutureBench: do image detectors keep working on new photos and re-saved files? (research test)",
+   "category": "image_video_forensics",
+   "how_it_works": "Researchers collected 10,000 Flickr photos uploaded after the newest detector components were released, made AI reconstructions of them, and ran 14 detector set-ups twice: once with the fakes saved losslessly, once with fakes and real photos saved in matching JPEG form.",
+   "published_accuracy": {
+    "text": "Average balanced accuracy (50% is guessing) was 67.49% when the fakes were lossless files and 57.65% when the file formats matched; all 14 set-ups dropped. The main cause was missed fakes, not extra false alarms.",
+    "source": "https://arxiv.org/abs/2612.30021"
+   },
+   "weaknesses": [
+    {
+     "text": "False alarms rise as photography changes: one fixed detector wrongly flagged 3.4% of Flickr photos from 2018 and 6.5% of those from 2025.",
+     "source": "https://arxiv.org/abs/2612.30021"
+    },
+    {
+     "text": "A separate November test, AIGI-26, covers 26 recent image generators and finds most detectors near chance when used as released, without retraining.",
+     "source": "https://arxiv.org/pdf/2611.30236"
+    }
+   ],
+   "adoption": {
+    "text": "A research benchmark, not a product. The authors ask detector makers to report results on real and fake images separately, with upload dates and file settings. Only the abstract could be opened here.",
+    "source": "https://arxiv.org/abs/2612.30021"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.30021",
+    "https://arxiv.org/pdf/2611.30236"
+   ],
+   "last_change": {
+    "date": "2026-12-18",
+    "text": "FutureBench posted to arXiv on 18 December; first logged here 2026-12-28."
+   }
+  },
+  {
+   "id": "nist-guardians-forensic-evidence",
+   "name": "NIST: how forensic labs detect deepfakes (request for information)",
+   "category": "image_video_forensics",
+   "how_it_works": "The US standards agency is asking forensic examiners how they check audio, images and video for AI generation or alteration. It will use the answers to write evaluation guidelines and build a practice kit that shows whether a detection method works and where it fails.",
+   "published_accuracy": {
+    "text": "not published (the notice gives no figures; it asks labs whether they track error rates and what false-positive and false-negative rates they accept)",
+    "source": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection"
+   },
+   "weaknesses": [
+    {
+     "text": "NIST says there is no single detection technique and few clear guidelines, and that tools will probably need frequent re-testing.",
+     "source": "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence"
+    }
+   ],
+   "adoption": {
+    "text": "Comments are open until 16 February 2027; the guidelines and practice kit are planned for 2027. No requirement on labs or courts yet.",
+    "source": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection"
+   },
+   "sources": [
+    "https://www.nist.gov/news-events/news/2026/12/nist-initiates-effort-help-distinguish-deepfakes-real-evidence",
+    "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection"
+   ],
+   "last_change": {
+    "date": "2026-12-17",
+    "text": "Request for information published in the Federal Register; first logged here 2026-12-28."
+   }
+  },
+  {
+   "id": "gptzero-multilingual",
+   "name": "GPTZero (commercial AI-text classifier)",
+   "category": "statistical_text",
+   "how_it_works": "A trained classifier scores text for signs of AI writing, sentence by sentence and for the whole document. English and other languages run on separate model versions.",
+   "published_accuracy": {
+    "text": "not published in the release notes (they say false positives fell in 5.0b and 4.2m but give no figures)",
+    "source": "https://gptzero.me/news/ai-detection-model-api-updates"
+   },
+   "weaknesses": [
+    {
+     "text": "The notes claim fewer false positives without numbers, test sets or languages where the model does poorly, so the gain cannot be checked from them.",
+     "source": "https://gptzero.me/news/ai-detection-model-api-updates"
+    }
+   ],
+   "adoption": {
+    "text": "not published (the release notes give no user numbers)",
+    "source": "https://gptzero.me/news/ai-detection-model-api-updates"
+   },
+   "sources": [
+    "https://gptzero.me/news/ai-detection-model-api-updates"
+   ],
+   "last_change": {
+    "date": "2026-12-17",
+    "text": "Multilingual model 4.3m improves how text is split into sentences; it follows 4.2m (25 Nov) and the base model 5.0b (4 Nov)."
+   }
+  },
+  {
+   "id": "eu-ai-act-article-50-marking",
+   "name": "EU AI Act Article 50: machine-readable marks and deepfake labels",
+   "category": "platform_labeling",
+   "how_it_works": "Companies whose AI systems generate audio, images, video or text must add a machine-readable mark that can be detected. Those who publish deepfakes must label them, as must publishers of AI text on matters of public interest that no person has reviewed.",
+   "published_accuracy": {
+    "text": "not published (the rules set a duty to mark, not a measured detection rate)",
+    "source": "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems"
+   },
+   "weaknesses": [
+    {
+     "text": "There are exceptions for assistive editing and for systems that do not substantially alter the input, and deepfakes made before 2 August 2026 need no label.",
+     "source": "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems"
+    }
+   ],
+   "adoption": {
+    "text": "In force since 2 August 2026. The voluntary code of practice had 266 signatories on 18 November: 103 for marking (among them Anthropic, Google, Meta, Microsoft and OpenAI) and 219 for labelling. Fines reach EUR 15 million or 3% of worldwide turnover (Commission fact page).",
+    "source": "https://digital-strategy.ec.europa.eu/en/news/strong-backing-code-practice-transparency-ai-generated-content"
+   },
+   "sources": [
+    "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111",
+    "https://digital-strategy.ec.europa.eu/en/factpages/quick-facts-transparency-rules-ai-systems",
+    "https://digital-strategy.ec.europa.eu/en/news/strong-backing-code-practice-transparency-ai-generated-content"
+   ],
+   "last_change": {
+    "date": "2026-12-02",
+    "text": "Extra time ended for systems already on sale before 2 August 2026: they must now mark their output too. First logged here 2026-12-28."
+   }
+  },
+  {
+   "id": "anthropic-claude-text-watermark-c2pa",
+   "name": "Anthropic: watermark in Claude's text + C2PA on generated files",
+   "category": "watermark",
+   "how_it_works": "Supported Claude models build an invisible, machine-readable mark into the text they write. Image files Claude generates carry signed C2PA Content Credentials. Anthropic says the text mark does not change meaning or quality.",
+   "published_accuracy": {
+    "text": "not published (Anthropic's help page gives no detection or false-positive rate)",
+    "source": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+   },
+   "weaknesses": [
+    {
+     "text": "A mark shows only that Claude processed the text, which may have been proofreading or translation. A missing mark proves nothing: short text, heavy editing or paraphrasing, older models, and re-saved files or screenshots can all lack it.",
+     "source": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+    }
+   ],
+   "adoption": {
+    "text": "Applied worldwide in the Claude apps and API, and to text through AWS, Google Cloud and Microsoft. Anyone can check a file at claude.com/check-content; checking text is a private preview for groups such as regulators, media and researchers.",
+    "source": "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content"
+   },
+   "sources": [
+    "https://support.claude.com/en/articles/16266773-how-claude-marks-ai-generated-content",
+    "https://techcrunch.com/2026/08/11/anthropic-says-it-will-watermark-text-generated-by-its-ai-models/"
+   ],
+   "last_change": {
+    "date": "2026-08-11",
+    "text": "Text watermarking reported by TechCrunch on 11 August, for models launched in the EU from 2 August. First logged here 2026-12-28 (missed by earlier runs)."
+   }
+  },
+  {
+   "id": "google-agent-web-bot-auth",
+   "name": "Signed AI-agent traffic: Web Bot Auth on Google-Agent",
+   "category": "captcha_bot_detection",
+   "how_it_works": "Instead of guessing whether a visitor is a bot, a site checks a cryptographic signature that the agent adds to its request against the operator's public key. Google's agent signs some requests as agent.bot.goog; sites can also check its published internet addresses.",
+   "published_accuracy": {
+    "text": "not published (a valid signature proves who sent a request; Google gives no share of traffic signed)",
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent"
+   },
+   "weaknesses": [
+    {
+     "text": "Google calls it experimental and does not sign every request, so an unsigned visit is not proof of a fake. It identifies agents that choose to sign; it does not catch bots that hide.",
+     "source": "https://www.searchenginejournal.com/google-testing-web-bot-auth-to-verify-ai-agent-requests/573949/"
+    }
+   ],
+   "adoption": {
+    "text": "Google's guide, updated 17 November 2026, tells sites how to let its agent past firewalls, CAPTCHAs and JavaScript checks. Some content networks and bot-detection services verify it automatically.",
+    "source": "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent"
+   },
+   "sources": [
+    "https://developers.google.com/crawling/docs/crawlers-fetchers/allow-google-agent",
+    "https://www.searchenginejournal.com/google-testing-web-bot-auth-to-verify-ai-agent-requests/573949/"
+   ],
+   "last_change": {
+    "date": "2026-11-17",
+    "text": "Google published its guide to allowing Google-Agent; first logged here 2026-12-28."
    }
   }
  ]

@@ -1,6 +1,46 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "items": [
+  {
+   "date": "2026-12-28",
+   "summary": "China's legislature began a first reading of a draft AI law with six chapters and 81 articles. State media summarise it but have not published the text.",
+   "source": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "President Trump said he will not sign the Export Controls Modernization Act but will let it become law, reversing a 24 December statement that he would sign.",
+   "source": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Google DeepMind began blocking requests to break widely used cryptography on Gemini 4 Carbon and Neon, following Anthropic (8 December) and OpenAI (17 December).",
+   "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "OpenAI published eight manuscripts, dated 25 December, claiming the strong form of the Birch and Swinnerton-Dyer conjecture. The independent MIT check covers only the weaker 19 December result.",
+   "source": "https://github.com/openai/math/blob/main/history.md"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "An XDA editor reports that the AI-text detector Pangram gave opposite verdicts on the same text across versions; a case study with small samples, not a controlled test.",
+   "source": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Artificial Analysis changed its index method to v5.1.1. In our next snapshot 12 scores were up by one or two points and none was down.",
+   "source": "https://artificialanalysis.ai/changelog"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic reported a pilot in which its newest model, Model 8, was kept off capabilities research for 14 days: about 0.3% of its compute went there, against about 12% for Model 7.",
+   "source": "https://www.anthropic.com/news/piloting-a-speed-limit"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic published version 2 of Claude's constitution, with a new section on working with other AI agents and an explicit rule against unauthorised whistleblowing.",
+   "source": "https://www.anthropic.com/news/updating-claudes-constitution"
+  },
   {
    "date": "2026-12-27",
    "summary": "Singapore police and the Cyber Security Agency say recent data breaches there involved AI-enabled tools, including agentic offensive frameworks, particularly ARTEX, believed deployed by actors overseas; investigations continue.",

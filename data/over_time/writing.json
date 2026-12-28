@@ -1,7 +1,7 @@
 {
  "modality": "writing",
  "question": "How much better has AI writing become since the first notable public text generator, and what drove each jump?",
- "updated": "2026-12-25",
+ "updated": "2026-12-28",
  "points": [
   {
    "id": "writing-2019-02-14-gpt-2",
@@ -97,6 +97,54 @@
    "what_changed": {
     "text": "A larger pre-trained model that also accepts images. OpenAI reports MMLU up from 70.0% (GPT-3.5) to 86.4% and says its exam skills appear to come mainly from pre-training rather than from the human-feedback stage.",
     "source": "https://arxiv.org/abs/2303.08774"
+   }
+  },
+  {
+   "id": "writing-2024-09-12-openai-o1",
+   "date": "2024-09-12",
+   "model": "OpenAI o1 (o1-preview released)",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/learning-to-reason-with-llms/",
+    "credit": "OpenAI post with full o1 and GPT-4o answers to the same problems; not hosted by us"
+   },
+   "metric": {
+    "name": "MMLU accuracy",
+    "value": "90.8%",
+    "unit": "(one attempt; GPT-4o 88.0% in the same table)",
+    "source": "https://openai.com/index/learning-to-reason-with-llms/",
+    "date": "2024-09-12"
+   },
+   "what_changed": {
+    "text": "OpenAI trained the model with reinforcement learning to work through a chain of thought before it answers, and says results improve with more training and with more time to think. MMLU barely moved, but average score on the 2024 AIME maths exam rose from about 12% (GPT-4o) to 74%. The scores are for o1; the version released that day was an early one, o1-preview.",
+    "source": "https://openai.com/index/learning-to-reason-with-llms/"
+   }
+  },
+  {
+   "id": "writing-2025-08-07-gpt-5",
+   "date": "2025-08-07",
+   "model": "GPT-5",
+   "lab": "OpenAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://openai.com/index/introducing-gpt-5-for-developers",
+    "credit": "OpenAI developer post with front-end code examples; not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index (August 2025 version)",
+    "value": 68,
+    "unit": "(high effort; the index has since been re-scaled, so not comparable with the 2026 points)",
+    "source": "https://artificialanalysis.ai/es/articles/gpt-5-benchmarks-and-analysis",
+    "date": "2025-08-07"
+   },
+   "what_changed": {
+    "text": "OpenAI reports 74.9% on SWE-bench Verified against 69.1% for o3, with 22% fewer output tokens, and about 80% fewer factual errors than o3 on two long-answer tests. It says it trained the model on real coding tasks with early testers. Developers can choose how long it reasons, down to a minimal setting.",
+    "source": "https://openai.com/index/introducing-gpt-5-for-developers"
    }
   },
   {

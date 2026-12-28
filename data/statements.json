@@ -1,6 +1,23 @@
 {
- "updated": "2026-12-27",
+ "updated": "2026-12-28",
  "statements": [
+  {
+   "date": "2026-12-27",
+   "speaker": "Satya Nadella",
+   "role": "CEO, Microsoft",
+   "setting": "Essay 'A Golden Age for the Living' on his site snscratchpad.com, also posted on X",
+   "kind": "quote",
+   "text": "\"I sometimes catch myself wondering whether any of this will actually leave people better off.\" Argues bigger models alone will not do it, and wants agent controls kept outside the model with an emergency brake.",
+   "topics": [
+    "safety",
+    "other"
+   ],
+   "position": {
+    "safety": "controls outside the model: separate agent identity, limited access, readable records, emergency brake"
+   },
+   "link": "https://snscratchpad.com/posts/a-golden-age-for-the-living/",
+   "link_kind": "primary_text"
+  },
   {
    "date": "2026-12-25",
    "speaker": "Sholto Douglas",
@@ -30,6 +47,24 @@
    ],
    "position": {
     "regulation": "new federal agency with capability limits on frontier systems"
+   },
+   "link": "https://x.com/sama/status/2135841878721589325",
+   "link_kind": "primary_text"
+  },
+  {
+   "date": "2026-12-23",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "Same X post as the federal-agency proposal (X not fetchable here; wording as quoted by ShiftDelete.Net and The Next Web)",
+   "kind": "quote",
+   "text": "\"On our own initiative, we have substantially slowed the rate of our capability improvement to focus on safety and security.\"",
+   "topics": [
+    "safety",
+    "timelines"
+   ],
+   "position": {
+    "safety": "says OpenAI has already slowed its own capability progress",
+    "timelines": "models already smarter than people in some important ways"
    },
    "link": "https://x.com/sama/status/2135841878721589325",
    "link_kind": "primary_text"
@@ -146,7 +181,7 @@
    "date": "2026-12-13",
    "speaker": "Dario Amodei",
    "role": "CEO, Anthropic",
-   "setting": "CBS 60 Minutes interview with Ross Douthat, recorded 9 Dec, aired 13 Dec (relay: Dealroom; CBS page could not be opened)",
+   "setting": "CBS 60 Minutes interview with Ross Douthat, aired 13 Dec (CBS transcript, opened 28 Dec)",
    "kind": "paraphrase",
    "text": "Said leaders from traditional tech do not understand that AI failures are not single fixable bugs; asked whether he meant Huang and Zuckerberg, he answered 'people like that'.",
    "topics": [
@@ -155,7 +190,24 @@
    "position": {
     "safety": "AI risk is not a bug-fixing problem; criticises other tech leaders' framing"
    },
-   "link": "https://dealroom.co/news/181044-leaders-like-jensen-huang-and-mark-zuckerberg-don-t-grasp-how-unpredicta/"
+   "link": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+   "link_kind": "transcript"
+  },
+  {
+   "date": "2026-12-13",
+   "speaker": "Dario Amodei",
+   "role": "CEO, Anthropic",
+   "setting": "CBS 60 Minutes interview with Ross Douthat, aired 13 Dec (CBS transcript, opened 28 Dec)",
+   "kind": "quote",
+   "text": "Asked about a colleague's \"more than 10%\" chance that AI kills all humans within a decade: \"No. My view is the chance is much lower than that.\" Added that probabilities are not the right way to think about it.",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "puts extinction risk within a decade much lower than 10%; rejects giving a number"
+   },
+   "link": "https://www.cbsnews.com/news/anthropic-ceo-dario-amodei-on-promises-and-perils-of-ai-60-minutes-transcript/",
+   "link_kind": "transcript"
   },
   {
    "date": "2026-12-10",
@@ -302,6 +354,21 @@
    },
    "link": "https://singjupost.com/transcript-aws-reinvent-2026-ceo-keynote-ft-matt-garman-sam-altman/",
    "link_kind": "transcript"
+  },
+  {
+   "date": "2026-11-22",
+   "speaker": "Alexandr Wang",
+   "role": "Chief AI Officer, Meta",
+   "setting": "Post on X (as quoted by Newsweek, 23 Nov; X not fetched). Logged late, on 28 Dec",
+   "kind": "quote",
+   "text": "\"It is hard to imagine a world where humanity can maintain control over fully unconstrained recursive self-improvement.\"",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "unconstrained recursive self-improvement would escape human control"
+   },
+   "link": "https://www.newsweek.com/meta-ai-chief-makes-dire-warning-over-impact-of-superintelligence-on-humans-12758800"
   }
  ]
 }
