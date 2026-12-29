@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -162,19 +162,25 @@
     {
      "text": "Relay reading of the report notes it does not say how the text mark holds up under editing or whether it applies outside the EU.",
      "source": "https://inite.ai/en/news/openai-adds-synthid-watermarks-and-eu-text-marking-to"
+    },
+    {
+     "text": "Audio: the mark is harder to detect in very short clips or when mixed with other sounds (OpenAI Sound page). OpenAI's help page says detection is most reliable for 10 to 60 second clips and that a missing signal does not prove a file is not OpenAI's.",
+     "source": "https://help.openai.com/en/articles/8912793-provenance-signals-in-openai-generated-content"
     }
    ],
    "adoption": {
-    "text": "ChatGPT images and audio (SynthID + C2PA); eligible ChatGPT and Codex text in the EU (invisible watermark). OpenAI cites journalists and researchers using the tool during the 2026 elections.",
-    "source": "https://openai.com/index/global-post-election-report/"
+    "text": "ChatGPT images and audio (SynthID + C2PA for media), including OpenAI Sound effects, ambience and music clips (SynthID, 23 December); eligible ChatGPT and Codex text in the EU (invisible watermark). Anyone can check a clip with OpenAI's public verification tool.",
+    "source": "https://deploymentsafety.openai.com/sound"
    },
    "sources": [
     "https://openai.com/index/global-post-election-report/",
-    "https://inite.ai/en/news/openai-adds-synthid-watermarks-and-eu-text-marking-to"
+    "https://inite.ai/en/news/openai-adds-synthid-watermarks-and-eu-text-marking-to",
+    "https://deploymentsafety.openai.com/sound",
+    "https://help.openai.com/en/articles/8912793-provenance-signals-in-openai-generated-content"
    ],
    "last_change": {
-    "date": "2026-12-17",
-    "text": "OpenAI's global post-election report confirms SynthID on ChatGPT images and audio alongside C2PA, and the EU text watermark."
+    "date": "2026-12-23",
+    "text": "OpenAI Sound launched with SynthID in each generated clip; OpenAI's page gives no detection or false-positive figure."
    }
   },
   {
@@ -303,7 +309,7 @@
    "id": "state-provenance-laws-ca-ny",
    "name": "US state provenance-data laws (California AI Transparency Act; New York Stop Deepfakes Act)",
    "category": "platform_labeling",
-   "how_it_works": "AI-generated content carries embedded provenance data (New York names C2PA content credentials as an example), and large online platforms must surface it to users. New York also bars large platforms from stripping it from uploads.",
+   "how_it_works": "AI output carries embedded provenance data (New York names C2PA as an example). From 1 January 2027 California's large online platforms must detect it, indicate what it shows about AI generation or device capture, let users inspect it, and not knowingly strip it where technically feasible (AB 2713, Chapter 856). New York also bars large platforms from stripping it.",
    "published_accuracy": {
     "text": "not applicable: these are legal duties, not a detector; neither source gives an accuracy figure",
     "source": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
@@ -312,19 +318,24 @@
     {
      "text": "A platform can only surface provenance that is in the file; content from tools that add none is not identified by this route (general property of provenance methods). New York exempts systems that only assist standard editing or do not substantially alter the input.",
      "source": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+    },
+    {
+     "text": "California's platform duty does not require action on provenance data or signatures that do not fit widely adopted standards-body specifications (enrolled bill text).",
+     "source": "https://legiscan.com/CA/text/AB2713/id/3457826"
     }
    ],
    "adoption": {
-    "text": "California: platform duties operative 2027-01-01; capture-device makers 2028-01-01. New York: signed 2026-12-19, effective 2027-06-17, civil penalties up to $25,000 per violation. No compliance data published.",
+    "text": "California: platform duties operative 2027-01-01 as rewritten by AB 2713 (chaptered 2026-09-30); capture-device makers 2028-01-01. New York: signed 2026-12-19, effective 2027-06-17, civil penalties up to $25,000 per violation. No compliance data published.",
     "source": "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative"
    },
    "sources": [
+    "https://legiscan.com/CA/text/AB2713/id/3457826",
     "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
     "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
    ],
    "last_change": {
     "date": "2026-12-19",
-    "text": "New York signed the Stop Deepfakes Act (effective 17 June 2027); first logged here 2026-12-27."
+    "text": "New York signed the Stop Deepfakes Act. Added 2026-12-29 (missed earlier): California AB 2713, chaptered 30 September, rewrites the platform duties that start 1 January 2027."
    }
   },
   {
@@ -524,6 +535,61 @@
    "last_change": {
     "date": "2026-11-17",
     "text": "Google published its guide to allowing Google-Agent; first logged here 2026-12-28."
+   }
+  },
+  {
+   "id": "synthetic-performer-ad-disclosure-ca-ny",
+   "name": "Ads with AI 'synthetic performers' must say so (California SB 1050; New York)",
+   "category": "platform_labeling",
+   "how_it_works": "The advertiser discloses, clearly and conspicuously, that a prominently shown performer is AI-generated. California covers video and audio ads; New York excludes audio-only ads. This is a disclosure duty, not a detector.",
+   "published_accuracy": {
+    "text": "not applicable: a legal duty, not a detector; no source gives a compliance or detection rate",
+    "source": "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising"
+   },
+   "weaknesses": [
+    {
+     "text": "Digital replicas of real people are excluded (other laws cover them). Hosts and publishers are generally exempt and need not pre-screen. California adds no separate penalty scheme; New York applies only where the advertiser actually knows.",
+     "source": "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising"
+    }
+   ],
+   "adoption": {
+    "text": "New York in force since 2026-06-09 ($1,000 first violation, $5,000 after). California signed 2026-09-16, effective 2027-01-01, enforced through false-advertising and unfair-competition law.",
+    "source": "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising"
+   },
+   "sources": [
+    "https://www.gov.ca.gov/2026/09/16/governor-newsom-signs-new-law-to-protect-workers-require-disclosures-on-ai-generated-advertising/?stream=top",
+    "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising"
+   ],
+   "last_change": {
+    "date": "2026-09-16",
+    "text": "California signed SB 1050, effective 1 January 2027; first logged here 2026-12-29."
+   }
+  },
+  {
+   "id": "deceptiv-video-detector-benchmark",
+   "name": "DecepTIV: do fake-video detectors work on new video generators? (research test)",
+   "category": "image_video_forensics",
+   "how_it_works": "A benchmark of synthetic videos made from real footage with recent text-to-video and image-to-video models, so real and fake pairs share content. It tests detectors on known generators, unseen generators, altered files and other datasets.",
+   "published_accuracy": {
+    "text": "The authors report limited generalization across 14 detectors; their own baseline, TuneTIV, did best in nearly all settings. No accuracy figures in the abstract (abstract only read).",
+    "source": "https://arxiv.org/abs/2612.22041"
+   },
+   "weaknesses": [
+    {
+     "text": "A preprint: not peer reviewed as far as the abstract page shows, and the best-performing method is the authors' own.",
+     "source": "https://arxiv.org/abs/2612.22041"
+    }
+   ],
+   "adoption": {
+    "text": "Research benchmark submitted 14 December 2026; no use by platforms reported.",
+    "source": "https://arxiv.org/abs/2612.22041"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.22041"
+   ],
+   "last_change": {
+    "date": "2026-12-14",
+    "text": "Preprint posted; first logged here 2026-12-29."
    }
   }
  ]

@@ -1,6 +1,67 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "statements": [
+  {
+   "date": "2026-12-28",
+   "speaker": "Sam Altman",
+   "role": "CEO, OpenAI",
+   "setting": "Statement on a senior alignment executive named in researchers' court declarations (Reuters, relayed by PYMNTS)",
+   "kind": "quote",
+   "text": "Called Mia Glaese \"a powerful and effective pro-safety force inside the company.\"",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "defends OpenAI's safety leadership against sworn allegations"
+   },
+   "link": "https://www.pymnts.com/news/artificial-intelligence/2026/court-filings-expose-internal-clashes-over-ai-safety-at-openai-and-anthropic/"
+  },
+  {
+   "date": "2026-12-27",
+   "speaker": "Geoffrey Hinton",
+   "role": "AI researcher",
+   "setting": "ABC News This Week with George Stephanopoulos (quotes via Fortune; video not watched)",
+   "kind": "quote",
+   "text": "\"The only thing I really regret is not understanding the risk of super-intelligent AI sooner.\" Also warned 2027 could bring an AI Chernobyl.",
+   "topics": [
+    "safety",
+    "timelines"
+   ],
+   "position": {
+    "safety": "warns of a major AI accident as soon as 2027"
+   },
+   "link": "https://abcnews.com/video/139195625/",
+   "link_kind": "video"
+  },
+  {
+   "date": "2026-12-26",
+   "speaker": "Elon Musk",
+   "role": "CEO, SpaceX (xAI)",
+   "setting": "Post on X with a Grok 4.8 benchmark chart (not fetched; quoted by Teslarati North, 27 Dec)",
+   "kind": "quote",
+   "text": "\"These are the last AA benchmarks, but we've made many improvements since then.\"",
+   "topics": [
+    "timelines"
+   ],
+   "link": "https://teslanorth.com/2026/12/27/musk-grok-4-8-benchmark-scores-preview/"
+  },
+  {
+   "date": "2026-12-24",
+   "speaker": "Jensen Huang",
+   "role": "CEO, Nvidia",
+   "setting": "No Priors podcast (air date not confirmed; reported by 24 to 27 Dec; video not watched, quote via TechPowerUp)",
+   "kind": "quote",
+   "text": "Said Nvidia is \"going to be a frontier AI model company\", building base models that partners specialise.",
+   "topics": [
+    "openness",
+    "compute"
+   ],
+   "position": {
+    "openness": "open base models that partners specialise"
+   },
+   "link": "https://www.youtube.com/watch?v=RW2ExRs1U3o",
+   "link_kind": "video"
+  },
   {
    "date": "2026-12-27",
    "speaker": "Satya Nadella",

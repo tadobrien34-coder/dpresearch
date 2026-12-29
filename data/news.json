@@ -1,6 +1,31 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "items": [
+  {
+   "date": "2026-12-28",
+   "summary": "Seven current or former OpenAI and Anthropic researchers gave sworn statements in four states' suit against AI developers, alleging weakened safety practices (Reuters; unverified). Both companies dispute the claims.",
+   "source": "https://ca.finance.yahoo.com/news/former-openai-anthropic-researchers-detail-170731927.html"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Singapore charged Megaspeed under a proceeds-of-crime law over transferring 576 Nvidia-chip servers; the charges do not allege smuggling to China. Next court date 22 February.",
+   "source": "https://thenextweb.com/news/singapore-megaspeed-criminal-charges-proceeds-nvidia"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "A Pentagon notice removing Chinese memory maker CXMT from the Section 1260H military-company list went on public view, citing an appeals-court ruling.",
+   "source": "https://startupfortune.com/pentagon-drops-chinas-cxmt-from-its-military-list-after-a-court-ruling/"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Anthropic staff said a hidden device check in Claude Desktop, found by a researcher, was an account-farm test on some accounts and has been turned off.",
+   "source": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Jensen Huang's remark that Nvidia will be a frontier AI model company was reported; Nvidia says Nemotron 4 Super arrives first in early 2027.",
+   "source": "https://www.techpowerup.com/356171/nvidia-plans-top-tier-ai-models-leaves-the-specializing-to-partners"
+  },
   {
    "date": "2026-12-28",
    "summary": "China's legislature began a first reading of a draft AI law with six chapters and 81 articles. State media summarise it but have not published the text.",

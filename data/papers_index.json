@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-28T08:10Z",
+ "updated": "2026-12-29T09:59Z",
  "papers": [
+  {
+   "date": "2026-12-29",
+   "tier": "DAILY",
+   "title": "AI desk, DAILY, 2026-12-29",
+   "path": "papers/2026-12-29.md",
+   "words": 1783,
+   "incomplete": false
+  },
   {
    "date": "2026-12-28",
    "tier": "WEEKLY",

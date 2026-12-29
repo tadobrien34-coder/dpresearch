@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2026-12-29",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -70,6 +70,11 @@
    "date": "2026-12-27",
    "summary": "Singapore police and the Cyber Security Agency say recent data breaches involved AI-enabled tools including agentic offensive frameworks, particularly ARTEX.",
    "source": "https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "A researcher found a remotely controlled device-inspection feature in Claude Desktop. An Anthropic employee said it was a test on some accounts to catch account farms, did not read chats and is turned off; CyberInsider says the component remains in the app.",
+   "source": "https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/"
   }
  ],
  "frameworks": [
@@ -239,8 +244,8 @@
   {
    "name": "State attorneys general suit v. Anthropic, OpenAI, Meta, Google and others (frontier-model training pause)",
    "jurisdiction": "United States (Rhode Island, New Mexico, Kentucky, New Hampshire)",
-   "status": "Filed 16 Dec in US District Court, Rhode Island, by the attorneys general of RI, KY, NM and NH against entities tied to Alphabet/Google, Anthropic, OpenAI, Meta, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai (per the RI AG release). Claims alleged: abnormally dangerous activity, public nuisance, negligence, COPPA. Seeks independent monitors, a halt to new high-risk training/release until shown safe, strict liability; no money penalties. An expedited preliminary-injunction motion is also filed. Plaintiffs' allegations, untested; no defendant response found. Not law.",
-   "status_date": "2026-12-16",
+   "status": "Filed 16 Dec in US District Court, Rhode Island, by the AGs of RI, KY, NM and NH against entities tied to Alphabet/Google, Anthropic, OpenAI, Meta, SpaceX, Alibaba, DeepSeek, Moonshot AI and Z.ai (RI AG release). Seeks monitors, a halt to new high-risk training/release until shown safe, strict liability; no money penalties. 28 Dec: Reuters reports sworn statements from seven current or former OpenAI and Anthropic researchers; unverified, disputed by both firms. No ruling found. Not law.",
+   "status_date": "2026-12-28",
    "official_link": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
   },
   {
@@ -253,8 +258,8 @@
   {
    "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. On 27 Dec Trump said he will not sign it but will let it become law (ABC News); relays give 1 January. Not yet law in the official bill-status record read 28 Dec.",
-   "status_date": "2026-12-28",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 23 Dec) still ends at presentment. Not shown as law.",
+   "status_date": "2026-12-29",
    "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
