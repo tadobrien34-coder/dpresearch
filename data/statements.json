@@ -1,6 +1,22 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "statements": [
+  {
+   "date": "2026-12-29",
+   "speaker": "Alexandr Wang",
+   "role": "Chief AI Officer, Meta",
+   "setting": "Post on X apologising after a New York Times report on remarks at a private event last summer (as quoted by Fox Business; X not opened)",
+   "kind": "quote",
+   "text": "\"It was totally dumb and wrong and that's on me.\"",
+   "topics": [
+    "other",
+    "jobs"
+   ],
+   "position": {
+    "jobs": "the reported remarks were that AI will be better than humans at building businesses; he apologised for the language"
+   },
+   "link": "https://www.foxbusiness.com/technology/meta-ai-chief-apologizes-dumb-wrong-language-after-leaked-audio-surfaces"
+  },
   {
    "date": "2026-12-28",
    "speaker": "Sam Altman",
@@ -430,6 +446,22 @@
     "safety": "unconstrained recursive self-improvement would escape human control"
    },
    "link": "https://www.newsweek.com/meta-ai-chief-makes-dire-warning-over-impact-of-superintelligence-on-humans-12758800"
+  },
+  {
+   "date": "2026-12-07",
+   "speaker": "Jakub Pachocki",
+   "role": "Chief Scientist, OpenAI",
+   "setting": "Interview with MIT Technology Review, published 7 Dec. Logged late, on 30 Dec",
+   "kind": "quote",
+   "text": "\"We must establish a stopping point.\"",
+   "topics": [
+    "safety",
+    "regulation"
+   ],
+   "position": {
+    "safety": "wants an agreed limit on how capable future models may get; says not to train what cannot be controlled"
+   },
+   "link": "https://www.technologyreview.com/2026/12/07/1151253/openais-chief-scientist-we-must-establish-a-stopping-point"
   }
  ]
 }

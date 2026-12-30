@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -75,6 +75,21 @@
    "date": "2026-12-28",
    "summary": "A researcher found a remotely controlled device-inspection feature in Claude Desktop. An Anthropic employee said it was a test on some accounts to catch account farms, did not read chats and is turned off; CyberInsider says the component remains in the app.",
    "source": "https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "Mistral told users on 24 Dec that an intruder reached some Vibe cloud sandboxes created 3-4 November. It says source code, files or session content may have been exposed and it cannot confirm what was copied (The Next Web).",
+   "source": "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Alphabet disclosed in an 8-K that an attacker exploiting a vulnerability involving an employee credential copied code from versions of Gemini 4 Hydrogen and Carbon in a cloud test environment on 24-25 Dec. No signs of model tampering or insider involvement; law enforcement is involved.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Update to the 28 Dec Claude Desktop item: Anthropic says the test ran 15-27 Dec on under 10% of consumer-plan app accounts, did not read chats, documents or typing, and the data is being deleted except where law requires keeping it. A similar mobile test is off.",
+   "source": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
   }
  ],
  "frameworks": [
@@ -258,8 +273,8 @@
   {
    "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 23 Dec) still ends at presentment. Not shown as law.",
-   "status_date": "2026-12-29",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 23 Dec) still ends at presentment. Not shown as law. 30 Dec: copy updated 28 Dec, same; no public law number.",
+   "status_date": "2026-12-30",
    "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
@@ -282,6 +297,13 @@
    "status": "Memo to heads of federal agencies; released 22 Dec per DLA Piper (memo undated). Creates no new legal obligations per DLA Piper.",
    "status_date": "2026-12-22",
    "official_link": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
+  },
+  {
+   "name": "House and Senate AI hearings with frontier-company CEOs (announced)",
+   "jurisdiction": "United States (Congress)",
+   "status": "29 Dec: incoming House Energy and Commerce chair Pallone set a 9 Feb 2027 hearing listing Amodei, Pichai, Zuckerberg, Altman and Musk as witnesses. Incoming Senate HELP chair Sanders invited the same five and Nadella; no date given. Oversight, not legislation.",
+   "status_date": "2026-12-29",
+   "official_link": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
   }
  ]
 }

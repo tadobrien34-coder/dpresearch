@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -590,6 +590,38 @@
    "last_change": {
     "date": "2026-12-14",
     "text": "Preprint posted; first logged here 2026-12-29."
+   }
+  },
+  {
+   "id": "state-provenance-laws-ut-wa",
+   "name": "Utah and Washington provenance-data laws (Utah HB 276; Washington HB 1170)",
+   "category": "platform_labeling",
+   "how_it_works": "Big AI providers (over 1M monthly users) must embed provenance data in images, video and audio they create or alter. In Utah, platforms over 2M monthly users must also detect it, say it is there, let users inspect it and, where technically feasible, not knowingly strip it.",
+   "published_accuracy": {
+    "text": "not applicable: legal duties, not a detector; neither law text gives an accuracy figure",
+    "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf"
+   },
+   "weaknesses": [
+    {
+     "text": "Utah's provider and capture-device duties are limited by technical feasibility and industry standards; a platform can only show provenance that is in the file. Neither provider duty read here covers text.",
+     "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf"
+    },
+    {
+     "text": "Washington's duty applies only as far as commercially and technically reasonable, requires no detection tool, excludes business-to-business uses and video games, and gives no private right of action.",
+     "source": "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/1170-S2.SL.htm"
+    }
+   ],
+   "adoption": {
+    "text": "Utah: in force from 2027-01-01 (capture devices from 2028-01-01), fines up to $2,500 per violation. Washington: signed 2026-03-24, effective 2027-02-01, enforced by the Attorney General. No compliance data published.",
+    "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf"
+   },
+   "sources": [
+    "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf",
+    "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/1170-S2.SL.htm"
+   ],
+   "last_change": {
+    "date": "2026-03-24",
+    "text": "Both signed by March 2026 (Washington 24 March); Utah takes effect 1 January 2027. First logged here 2026-12-30."
    }
   }
  ]
