@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -90,6 +90,21 @@
    "date": "2026-12-29",
    "summary": "Update to the 28 Dec Claude Desktop item: Anthropic says the test ran 15-27 Dec on under 10% of consumer-plan app accounts, did not read chats, documents or typing, and the data is being deleted except where law requires keeping it. A similar mobile test is off.",
    "source": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Anthropic foiled break-in attempts similar to Google's, with no sign anything was stolen (Reuters source); CEO Amodei said on X it was not compromised. No common attacker established.",
+   "source": "https://srnnews.com/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "New York Times report (via Electrek): SpaceX used Anthropic model outputs to help train Grok, against Anthropic's terms, leading to a November access cut. Musk disputes the report; Anthropic declined to comment.",
+   "source": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Proposed class action Boswell v. Anthropic alleges the Claude Desktop Umber Finch check inspected computers without users' consent. Allegations only.",
+   "source": "https://www.hallattorneys.com/dockets/anthropic"
   }
  ],
  "frameworks": [
@@ -204,6 +219,13 @@
    "version": "effective 8 December 2026",
    "date": "2026-12-08",
    "link": "https://claude.com/changelog/cyber-safeguards-cryptanalysis"
+  },
+  {
+   "lab": "Anthropic",
+   "name": "30-day data retention required by default for Claude Opus 5.6, including zero-data-retention customers unless approved; flagged messages may be kept up to two years",
+   "version": "from Opus 5.6 launch",
+   "date": "2026-12-21",
+   "link": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
   }
  ],
  "legislation": [
@@ -273,8 +295,8 @@
   {
    "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented to the President 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 23 Dec) still ends at presentment. Not shown as law. 30 Dec: copy updated 28 Dec, same; no public law number.",
-   "status_date": "2026-12-30",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 28 Dec) still ends at presentment with no public law number. Checked 31 Dec: not shown as law.",
+   "status_date": "2026-12-31",
    "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
@@ -304,6 +326,27 @@
    "status": "29 Dec: incoming House Energy and Commerce chair Pallone set a 9 Feb 2027 hearing listing Amodei, Pichai, Zuckerberg, Altman and Musk as witnesses. Incoming Senate HELP chair Sanders invited the same five and Nadella; no date given. Oversight, not legislation.",
    "status_date": "2026-12-29",
    "official_link": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+  },
+  {
+   "name": "New York RAISE Act (frontier AI developers)",
+   "jurisdiction": "United States (New York)",
+   "status": "Per the Department of Financial Services page: large frontier developers must file a disclosure statement and register from 1 Jan 2027; critical safety incidents are reported within 72 hours (24 hours to an authority if imminent risk).",
+   "status_date": "2027-01-01",
+   "official_link": "https://www.dfs.ny.gov/digit/Frontier-Developers"
+  },
+  {
+   "name": "Illinois Artificial Intelligence Safety Measures Act (SB 315, P.A. 104-0538)",
+   "jurisdiction": "United States (Illinois)",
+   "status": "Enacted; takes effect 1 Jan 2027, when large frontier developers need a disclosure statement on file. Published safety frameworks are due from 1 Jan 2028 and annual third-party audits from 2028 or later.",
+   "status_date": "2027-01-01",
+   "official_link": "https://ilga.gov/Legislation/PublicActs/PrinterFriendly/104-0538"
+  },
+  {
+   "name": "Colorado SB 26-189 (automated decision-making technology)",
+   "jurisdiction": "United States (Colorado)",
+   "status": "Enacted (effective date 14 May 2026); developer documentation duties start 1 Jan 2027. A relay says the Attorney General will not enforce for the first three months.",
+   "status_date": "2027-01-01",
+   "official_link": "https://leg.colorado.gov/bills/SB26-189"
   }
  ]
 }

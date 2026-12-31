@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "items": [
   {
    "date": "2026-12-28",
@@ -475,6 +475,41 @@
    "date": "2026-12-27",
    "summary": "Mistral confirmed (per The Next Web, citing Reuters) that an intruder accessed a limited number of Vibe cloud sandboxes in early November; users were emailed on 24 December. Source code, files and session content may have been exposed.",
    "source": "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Anthropic detected and foiled break-in attempts similar to the Google theft, a source told Reuters, with no sign anything was taken. CEO Dario Amodei said on X the company was not compromised and will spend much more on security. Reuters could not tie the two to one actor.",
+   "source": "https://srnnews.com/exclusive-anthropic-saw-unsuccessful-hacking-attempts-around-same-time-as-google-ai-breach-source-says/"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "The New York Times reports (via Electrek) that SpaceX used Anthropic models to improve Grok for over a year and that access was cut in November, briefly including Tesla. Anthropic declined to comment; Musk called the report half-truths and lies.",
+   "source": "https://electrek.co/2026/12/30/tesla-claude-access-spacex-grok-training/"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Anthropic no longer offers zero data retention on Claude Opus 5.6 by default: unapproved business customers must accept 30-day retention. Anthropic says it needs the data to catch attacks spread over many sessions; some customers object (TNW).",
+   "source": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Two Claude Desktop subscribers filed a proposed class action, Boswell v. Anthropic (N.D. Cal., 3:26-cv-17205), alleging its Umber Finch module inspected computers without consent. Allegations only; no class certified.",
+   "source": "https://www.hallattorneys.com/dockets/anthropic"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Broadcom is reported (The Information, via CNBC and 24/7 Wall St.) to be Oracle's lender on up to $15.7B to buy OpenAI's Jalapeño chips. Neither company's filing names the other; a 15 Dec Semafor report had named Nvidia.",
+   "source": "https://finance.yahoo.com/technology/ai/articles/why-broadcom-bankrolling-oracle-chip-131101928.html"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "Alibaba's Qwen team released Qwen-Image-3.5, a hosted image generation and editing model with no weights announced, listed at $0.012 per 1K output image.",
+   "source": "https://emergent.sh/news/qwen-image-3-5-long-edit-chains"
+  },
+  {
+   "date": "2026-12-30",
+   "summary": "French Prime Minister Sébastien Lecornu said the country faces an unprecedented wave of cyberattacks, said AI now industrialises attacks, and cited €130M to automate detection and patching, with Mistral among partners.",
+   "source": "https://www.boursorama.com/bourse/actualites/la-france-confrontee-a-une-vague-de-cyberattaques-sans-precedent-lecornu-6bd9957ad36e3a0be2a7d385a4b4f790"
   }
  ]
 }

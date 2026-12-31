@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -622,6 +622,91 @@
    "last_change": {
     "date": "2026-03-24",
     "text": "Both signed by March 2026 (Washington 24 March); Utah takes effect 1 January 2027. First logged here 2026-12-30."
+   }
+  },
+  {
+   "id": "india-it-rules-sgi-labels",
+   "name": "India: IT Rules on synthetically generated information (labels, metadata, user declarations)",
+   "category": "platform_labeling",
+   "how_it_works": "Permitted synthetic content must be clearly labelled (audio gets a spoken prefix) and, where technically feasible, carry permanent metadata or provenance with a unique identifier. Large social platforms must ask users to declare synthetic content, check the declaration with technical measures and label it. Platforms must not let users strip labels or metadata.",
+   "published_accuracy": {
+    "text": "not applicable: legal duties, not a detector; the official FAQ names no detection standard and gives no accuracy figure",
+    "source": "https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf"
+   },
+   "weaknesses": [
+    {
+     "text": "Metadata is required only to the extent technically feasible, and the official FAQ does not say what detection standard platforms must use to check user declarations.",
+     "source": "https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf"
+    }
+   ],
+   "adoption": {
+    "text": "In force from 2026-02-20. On 2026-12-24 MeitY's AI consultation paper asked whether more provenance, labelling and detection measures are needed (comments to 2027-01-15). No compliance data published.",
+    "source": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf"
+   },
+   "sources": [
+    "https://www.meity.gov.in/static/uploads/2025/10/065b6deb585441b5ccdf8be42502a49c.pdf",
+    "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf"
+   ],
+   "last_change": {
+    "date": "2026-12-24",
+    "text": "MeitY consultation paper asks about further measures; it is not a rule. First logged here 2026-12-31 (the 2026 amendment was missed earlier)."
+   }
+  },
+  {
+   "id": "china-ai-content-labeling-measures",
+   "name": "China: Measures for Labeling AI-Generated Synthetic Content",
+   "category": "platform_labeling",
+   "how_it_works": "Providers add visible (or audible) labels and hidden labels in file metadata giving content attributes, provider and a reference number; watermarks are encouraged, not required. Distribution platforms must check the metadata and mark content as AI-generated, possibly AI-generated (user says so) or suspected (other traces found).",
+   "published_accuracy": {
+    "text": "not applicable: legal duties, not a detector; the measures give no accuracy figure",
+    "source": "https://www.chinalawtranslate.com/en/ai-labeling/"
+   },
+   "weaknesses": [
+    {
+     "text": "A provider may supply content without a visible label if the user asks, after stating the user's own labeling duties and keeping logs for at least six months. Platforms' fallback marks rest on user statements or detected traces.",
+     "source": "https://www.chinalawtranslate.com/en/ai-labeling/"
+    }
+   ],
+   "adoption": {
+    "text": "In force since 2025-09-01. No compliance data read for this entry.",
+    "source": "https://www.chinalawtranslate.com/en/ai-labeling/"
+   },
+   "sources": [
+    "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+    "https://www.chinalawtranslate.com/en/ai-labeling/"
+   ],
+   "last_change": {
+    "date": "2025-09-01",
+    "text": "Measures took effect (issued March 2025). First logged here 2026-12-31. Text read is an unofficial translation."
+   }
+  },
+  {
+   "id": "korea-ai-basic-act-labeling",
+   "name": "South Korea: AI Basic Act notice and labeling duties",
+   "category": "platform_labeling",
+   "how_it_works": "Generative-AI businesses must mark output as AI-made. Content leaving the service needs a visible or audible watermark, or a human-readable notice plus machine-readable data such as metadata; in-service content can use lighter notices. Realistic deepfakes need a clearly human-recognisable label.",
+   "published_accuracy": {
+    "text": "not applicable: legal duties, not a detector; the sources read give no accuracy figure",
+    "source": "https://view.asiae.co.kr/en/article/2026012112451263037"
+   },
+   "weaknesses": [
+    {
+     "text": "Administrative fines (up to 30 million won) are suspended for a grace period of at least one year from 22 January 2026.",
+     "source": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways"
+    }
+   ],
+   "adoption": {
+    "text": "In force since 2026-01-22. No compliance data published in the sources read.",
+    "source": "https://www.korea.net/NewsFocus/policies/view?articleId=286183"
+   },
+   "sources": [
+    "https://www.korea.net/NewsFocus/policies/view?articleId=286183",
+    "https://view.asiae.co.kr/en/article/2026012112451263037",
+    "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways"
+   ],
+   "last_change": {
+    "date": "2026-01-22",
+    "text": "Act took effect. First logged here 2026-12-31."
    }
   }
  ]

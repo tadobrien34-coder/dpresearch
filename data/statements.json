@@ -1,6 +1,33 @@
 {
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "statements": [
+  {
+   "date": "2026-12-30",
+   "speaker": "Dario Amodei",
+   "role": "CEO, Anthropic",
+   "setting": "Post on X after this week's attacks on AI companies (quotes via AFP on Yahoo; X not opened)",
+   "kind": "quote",
+   "text": "\"Greatly ramp up our investment in security, even if it slows down model development.\"",
+   "topics": [
+    "safety"
+   ],
+   "position": {
+    "safety": "says Anthropic was not compromised, that luck plays a part, and puts security first even at a cost in development speed"
+   },
+   "link": "https://sg.news.yahoo.com/anthropic-ceo-says-hack-prevented-004226523.html"
+  },
+  {
+   "date": "2026-12-30",
+   "speaker": "Elon Musk",
+   "role": "CEO, SpaceX (xAI)",
+   "setting": "Post on X answering a New York Times report on use of Anthropic models to train Grok (as quoted by Yahoo Finance; X not opened)",
+   "kind": "quote",
+   "text": "\"Some microscopic number of Anthropic coding examples is irrelevant.\"",
+   "topics": [
+    "other"
+   ],
+   "link": "https://ca.finance.yahoo.com/news/spacex-stopped-using-anthropics-ai-to-train-grok-after-getting-caught-nyt-reports-164029343.html"
+  },
   {
    "date": "2026-12-29",
    "speaker": "Alexandr Wang",
