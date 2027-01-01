@@ -1,7 +1,7 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2027-01-01T06:19:40Z",
+ "fetched": "2027-01-01T07:16:22Z",
  "rows": [
   {
    "model_id": "moonshotai/kimi-k3.2-flash",
@@ -205,8 +205,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash-1214",
    "model": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.6,
+   "price_in_usd_per_1m": 0.03,
+   "price_out_usd_per_1m": 0.12,
    "context_length": 1048576,
    "created": 1797250980
   },
@@ -1420,8 +1420,8 @@
    "model_id": "~deepseek/deepseek-flash-latest",
    "model": "DeepSeek: DeepSeek Flash Latest",
    "lab": "~deepseek",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.6,
+   "price_in_usd_per_1m": 0.03,
+   "price_out_usd_per_1m": 0.12,
    "context_length": 1048576,
    "created": 1789399150
   },
