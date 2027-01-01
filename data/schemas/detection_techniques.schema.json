@@ -77,6 +77,31 @@
        "date",
        "text"
       ]
+     },
+     "status": {
+      "type": "object",
+      "description": "Laws and policies only: what applies on the as_of date.",
+      "required": [
+       "as_of",
+       "state",
+       "text",
+       "source",
+       "basis"
+      ],
+      "properties": {
+       "state": {
+        "enum": [
+         "in_force",
+         "partly_in_force",
+         "not_yet",
+         "consultation"
+        ]
+       },
+       "source": {
+        "type": "string",
+        "pattern": "^https?://"
+       }
+      }
      }
     }
    }

@@ -71,7 +71,24 @@
         }
        }
       ]
+     },
+     "usable_signal": {
+      "type": "boolean"
      }
+    },
+    "if": {
+     "properties": {
+      "status": {
+       "const": "evaluated"
+      }
+     }
+    },
+    "then": {
+     "required": [
+      "usable_signal",
+      "run",
+      "test_set"
+     ]
     }
    }
   },

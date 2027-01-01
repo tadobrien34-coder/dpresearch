@@ -7,6 +7,7 @@
 <meta name="referrer" content="no-referrer">
 <link rel="icon" href="data:,">
 <title>AI detector · dpresearch</title>
+<meta name="description" content="Check text, images or video for signs of AI, entirely in your browser, with the measured accuracy shown next to every result.">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
@@ -15,6 +16,7 @@
 <h1>Is this AI-made?</h1>
 <p class="q">Can this file or text be told apart from human work, and how sure can we be?</p>
 <p class="upd" id="upd"></p>
+<p class="caveat" id="signal"></p>
 <p class="banner">Private by design: your text and files are processed on this device and are never uploaded. The first run downloads the open-weight models from the CDN; no input is sent with those requests.</p>
 <form id="form" class="card" novalidate>
   <fieldset style="border:0;padding:0;margin:0 0 12px"><legend class="note">What are you checking?</legend>
@@ -31,9 +33,9 @@
 <ul>
 <li><b>Content credentials and metadata</b> (all files): looks for a C2PA manifest, IPTC/XMP "digital source type", generator text chunks and tool names.</li>
 <li><b>Open-weight classifiers</b>: an image classifier for images and sampled video frames; a text classifier plus perplexity and burstiness from a small language model, all run in the browser with ONNX.</li>
-<li><b>Calibration</b>: the raw score is mapped to the share of AI items with that score in our latest test set, with a 95% interval. Where calibration is weak, or before the first evaluation, the result is "uncertain".</li>
+<li><b>Calibration</b>: the raw score is mapped to the share of AI items with that score in our latest test set, with a 95% interval. Where calibration is weak, the result is "uncertain". Where the score did not separate AI from human items at all, no probability is shown.</li>
 </ul>
-<p class="note">Method and accuracy history: <a href="../../#method">Method</a> · <a href="../../data/detector_eval.json">detector_eval.json</a></p></section>
+<p class="note">Accuracy history and every test score: <a href="../../#detector">Detector tab</a> · <a href="../../#method">Method</a> · <a href="../../data/detector_eval.json">detector_eval.json</a></p></section>
 </main>
 <script type="module" src="../../assets/detector.js"></script>
 </body>

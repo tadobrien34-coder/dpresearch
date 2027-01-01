@@ -1,5 +1,7 @@
 // dpresearch single-page app: hash routing over the 13 tabs. Data is read from data/*.json (same origin only).
 import { md, esc } from './md.js';
+import { timelineSection, timelineAfter, scoresSection, scoresAfter } from './charts-extra.js';
+import { accuracyText } from './detector-core.js';
 
 const BASE = new URL('..', import.meta.url).href;            // site root, works on GitHub Pages project paths
 const get = async p => { const r = await fetch(BASE + p, { cache: 'no-cache' }); if (!r.ok) throw new Error(`${p}: ${r.status}`); return r.headers.get('content-type')?.includes('json') || p.endsWith('.json') ? r.json() : r.text(); };
@@ -39,7 +41,7 @@ async function latestSnapshot() {
   return { snap: await tryGet(`data/rankings/${days[days.length - 1]}.json`), days };
 }
 
-function inputCell(x, d = 0) { return x ? `<a href="${esc(x.source)}" title="${esc(x.date)}" rel="noopener" target="_blank">${num(x.value, d)}</a>` : '—'; }
+function inputCell(x, d = 0) { return x ? `<a href="${esc(x.source)}" title="${esc(x.date)}${x.carried ? ', carried forward: the model has since left this list' : ''}" rel="noopener" target="_blank">${num(x.value, d)}</a>${x.carried ? ` <span class="note">(${esc(x.date.slice(5))})</span>` : ''}` : '—'; }
 function costCell(c) { return c && typeof c === 'object' ? `<a href="${esc(c.source)}" rel="noopener" target="_blank">$${num(c.in, 2)} / $${num(c.out, 2)}</a>` : esc(c || 'not published'); }
 
 function sortable(table) {
@@ -51,13 +53,26 @@ function sortable(table) {
 }
 
 const R = {};
+// The Overview reads data/latest_top.json (about 4 KB, written by scripts/build_index.py) and loads the full 0.4 MB snapshot
+// only when that file is missing or older than the newest snapshot in index.json.
+async function overviewTop() {
+  const [top, idx] = await Promise.all([tryGet('data/latest_top.json'), tryGet('data/rankings/index.json')]);
+  const last = idx?.snapshots?.at(-1);
+  if (top && (!last || top.snapshot === last)) return { ...top, movers: top.movers };
+  const { snap } = await latestSnapshot(); if (!snap) return null;
+  return { ...snap, movers: snap.models.filter(m => m.prev_rank != null && m.prev_rank !== m.rank).sort((a, b) => Math.abs(b.prev_rank - b.rank) - Math.abs(a.prev_rank - a.rank)).slice(0, 8) };
+}
+// Since method 1.1.0 each move is split: this model's own new scores against rows entering or leaving the list around it.
+const signed = n => n > 0 ? `+${n}` : n < 0 ? `−${-n}` : '0';
+const moveWhy = m => m.movement_parts && m.prev_rank !== m.rank ? `new scores ${signed(m.movement_parts.scores)}, models entering or leaving ${signed(m.movement_parts.entries)}` : '';
+const basisNote = s => s?.movement_basis?.startsWith('recomputed') ? `The ranking method or name list changed since the last snapshot, so the earlier ranks were recalculated the new way before comparing (${esc(s.movement_basis.replace('recomputed: ', ''))}).` : '';
 R.overview = async () => {
-  const { snap } = await latestSnapshot(); const papers = await tryGet('data/papers_index.json'); const news = await tryGet('data/news.json');
+  const [snap, papers, news] = await Promise.all([overviewTop(), tryGet('data/papers_index.json'), tryGet('data/news.json')]);
   let h = head('overview', snap?.built);
   if (!snap) return h + empty('No ranking snapshot yet. The first DAILY run (3:47 AM Central) builds <code>data/rankings/&lt;date&gt;.json</code> from the Actions\' raw leaderboard data.');
-  const movers = [...snap.models].filter(m => m.prev_rank != null && m.prev_rank !== m.rank).sort((a, b) => Math.abs(b.prev_rank - b.rank) - Math.abs(a.prev_rank - a.rank)).slice(0, 8);
+  const movers = snap.movers;
   h += `<div class="grid"><section class="card"><h2 class="h3">Top 10 models</h2><ol>${snap.models.slice(0, 10).map(m => `<li>${esc(m.model)} <span class="note">${esc(m.lab || '')}</span> ${mv(m.movement)}</li>`).join('')}</ol></section>
-  <section class="card"><h2 class="h3">Biggest movers</h2>${movers.length ? `<ul>${movers.map(m => `<li>${esc(m.model)} ${mv(m.movement)} <span class="note">#${m.prev_rank} → #${m.rank}</span></li>`).join('')}</ul>` : '<p class="note">No movement against the previous snapshot.</p>'}</section>
+  <section class="card"><h2 class="h3">Biggest movers</h2>${movers.length ? `<ul>${movers.map(m => `<li>${esc(m.model)} ${mv(m.movement)} <span class="note">#${m.prev_rank} → #${m.rank}${moveWhy(m) ? ` (${moveWhy(m)})` : ''}</span></li>`).join('')}</ul>${basisNote(snap) ? `<p class="note">${basisNote(snap)}</p>` : ''}` : '<p class="note">No movement against the previous snapshot.</p>'}</section>
   <section class="card"><h2 class="h3">Latest paper</h2>${papers?.papers?.length ? `<p><a href="#reports/${esc(papers.papers[0].path)}">${esc(papers.papers[0].title)}</a></p>` : '<p class="note">None yet.</p>'}</section></div>`;
   if (news?.items?.length) h += `<section class="card"><h2 class="h3">Top news</h2><ol>${news.items.slice(0, 10).map(n => `<li>${esc(n.summary)} ${link('source', n.source)}</li>`).join('')}</ol></section>`;
   return h;
@@ -68,9 +83,9 @@ R.models = async () => {
   let h = head('models', snap?.built);
   if (!snap) return h + empty('No snapshot yet.');
   const top = snap.models.slice(0, snap.display_top || 100);
-  h += `<div class="controls"><input type="search" id="mf" placeholder="Filter models or labs" aria-label="Filter models"><span class="note">${snap.n_scored} models scored; showing top ${top.length}. Movement vs ${esc(snap.previous || 'no previous snapshot')}. Click a header to sort.</span></div>
+  h += `<div class="controls"><input type="search" id="mf" placeholder="Filter models or labs" aria-label="Filter models"><span class="note">${snap.n_scored} models scored; showing top ${top.length}. Movement vs ${esc(snap.previous || 'no previous snapshot')}. Click a header to sort. ${basisNote(snap)}</span></div>
   <div class="tablewrap"><table id="mt"><thead><tr><th>#</th><th>Move</th><th>Model</th><th>Lab</th><th>Modality</th><th>Released</th><th>Score</th><th>Arena Elo</th><th>AA index</th><th>OpenRouter share</th><th>Log ppl</th><th>$ in/out per 1M</th><th>Training FLOP</th><th>Recent</th></tr></thead><tbody>
-  ${top.map(m => `<tr><td class="n">${m.rank}</td><td>${mv(m.movement)}</td><td>${esc(m.model)}${m.low_coverage ? ' <span class="pill unc" title="Scored on one input">1 input</span>' : ''}</td><td>${esc(m.lab || '—')}</td><td>${esc(m.modality || '—')}</td><td>${esc(m.release_date || '—')}</td>
+  ${top.map(m => `<tr><td class="n">${m.rank}</td><td${moveWhy(m) ? ` title="${moveWhy(m)}"` : ''}>${mv(m.movement)}</td><td>${esc(m.model)}${m.low_coverage ? ' <span class="pill unc" title="Scored on one input">1 input</span>' : ''}</td><td>${esc(m.lab || '—')}</td><td>${esc(m.modality || '—')}</td><td>${esc(m.release_date || '—')}</td>
   <td class="n">${num(m.composite_score, 3)}</td><td class="n">${inputCell(m.inputs.arena_elo)}</td><td class="n">${inputCell(m.inputs.aa_intelligence_index, 1)}</td><td class="n">${inputCell(m.inputs.openrouter_token_share, 4)}</td>
   <td class="n">${m.log_perplexity && typeof m.log_perplexity === 'object' ? inputCell(m.log_perplexity, 3) : esc(m.log_perplexity ?? '—')}</td><td class="n">${costCell(m.cost)}</td>
   <td class="n">${typeof m.training_compute === 'object' ? `<a href="${esc(m.training_compute.source)}">${Number(m.training_compute.flop).toExponential(1)}</a>` : esc(m.training_compute)}</td>
@@ -383,11 +398,14 @@ R.leaders = async () => {
   if (!d?.statements?.length) return h + empty('No statements logged yet. Each entry links to the primary video or transcript.');
   const by = {}; d.statements.forEach(s => (by[s.speaker] ||= []).push(s));
   const topics = ['timelines', 'safety', 'openness'];
-  h += `<section class="card"><h2>Position shifts</h2><p class="note">Each cell: the speaker's coded position on the topic, oldest → newest, with the date it was said.</p><div class="tablewrap"><table><thead><tr><th>Speaker</th>${topics.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>
+  h += timelineSection(d.statements);
+  h += `<section class="card"><h2>Every coded position</h2><p class="note">Each cell: the speaker's coded position on the topic, oldest → newest, with the date it was said.</p><div class="tablewrap"><table><thead><tr><th>Speaker</th>${topics.map(t => `<th>${t}</th>`).join('')}</tr></thead><tbody>
   ${Object.entries(by).map(([sp, arr]) => `<tr><td>${esc(sp)}<br><span class="note">${esc(arr[0].role)}</span></td>${topics.map(t => `<td>${arr.filter(s => s.position?.[t]).sort((a, b) => a.date.localeCompare(b.date)).map(s => `<a href="${esc(s.link)}" rel="noopener">${esc(s.position[t])}</a> <span class="note">${esc(s.date)}</span>`).join(' → ') || '—'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></section>`;
   h += `<section class="card"><h2>All statements</h2><ul>${[...d.statements].sort((a, b) => b.date.localeCompare(a.date)).map(s => `<li><b>${esc(s.speaker)}</b> <span class="note">${esc(s.date)} · ${esc(s.setting)}</span><br>${s.kind === 'quote' ? `“${esc(s.text)}”` : esc(s.text) + ' <span class="note">(paraphrase)</span>'} ${link(s.link_kind || 'source', s.link)} ${s.topics.map(t => `<span class="pill">${esc(t)}</span>`).join(' ')}</li>`).join('')}</ul></section>`;
   return h;
 };
+
+R.leaders.after = timelineAfter;
 
 R.safety = async () => {
   const d = await tryGet('data/safety.json');
@@ -405,10 +423,16 @@ R.detection = async () => {
   return head('detection', d?.updated) + `<p><a href="pages/detection/">Open the full technique tracker →</a></p>` + (d?.techniques?.length ? `<ul>${d.techniques.map(t => `<li><b>${esc(t.name)}</b> <span class="pill">${esc(t.category.replace(/_/g, ' '))}</span> ${esc(t.last_change.text)}</li>`).join('')}</ul>` : empty('No techniques logged yet.'));
 };
 R.detector = async () => {
-  const e = await tryGet('data/detector_eval.json');
-  return head('detector', e?.updated) + `<p>The detector runs entirely in your browser: files and text never leave your device.</p><p><a href="pages/detector/"><b>Open the detector →</b></a></p>
-  <div class="tablewrap"><table><thead><tr><th>Modality</th><th>Status</th><th>Accuracy</th><th>False-positive rate</th><th>AUROC</th><th>Tested</th></tr></thead><tbody>${Object.entries(e?.modalities || {}).map(([k, v]) => `<tr><td>${k}</td><td>${v.status === 'evaluated' ? 'evaluated' : 'not evaluated yet: every result is UNCERTAIN'}</td><td class="n">${num(v.metrics?.accuracy, 3)}</td><td class="n">${num(v.metrics?.false_positive_rate, 3)}</td><td class="n">${num(v.metrics?.auroc, 3)}</td><td>${esc(v.metrics?.test_date || '—')}</td></tr>`).join('')}</tbody></table></div>`;
+  const e = await tryGet('data/detector_eval.json'), mods = Object.entries(e?.modalities || {}), ci = v => v ? ` <span class="note">(${v.map(x => x.toFixed(2)).join('–')})</span>` : '';
+  const state = v => v.status !== 'evaluated' ? `not evaluated: every result is Uncertain${v.why ? `. ${esc(v.why)}` : ''}` : v.usable_signal ? 'evaluated' : '<b>no usable signal</b>: every result is Uncertain';
+  let h = head('detector', e?.updated) + `<p>The detector runs entirely in your browser: files and text never leave your device.</p><p><a href="pages/detector/"><b>Open the detector →</b></a></p>`;
+  h += await scoresSection(e, tryGet);
+  h += `<section class="card"><h2>Measured accuracy</h2>${mods.filter(([, v]) => v.metrics).map(([k, v]) => `<p><b>${k[0].toUpperCase() + k.slice(1)}:</b> ${esc(accuracyText(v.metrics))}</p>`).join('')}
+  <div class="tablewrap"><table><thead><tr><th>Input</th><th>Accuracy</th><th>False-positive rate</th><th>AUROC</th><th>Tested</th><th>Status</th></tr></thead><tbody>${mods.map(([k, v]) => `<tr><td>${k}</td><td class="n">${num(v.metrics?.accuracy, 3)}</td><td class="n">${num(v.metrics?.false_positive_rate, 3)}</td><td class="n">${num(v.metrics?.primary_auroc ?? v.metrics?.auroc, 2)}${ci(v.metrics?.primary_auroc_ci95)}</td><td>${esc(v.metrics?.test_date || '—')}</td><td>${state(v)}</td></tr>`).join('')}</tbody></table></div></section>`;
+  if (e?.history?.length) h += `<section class="card"><h2>Every test so far</h2><div class="tablewrap"><table><thead><tr><th>Test</th><th>Input</th><th>AI items</th><th>Human items</th><th>AUROC (95% interval)</th><th>Test set</th></tr></thead><tbody>${[...e.history].reverse().map(x => `<tr><td><a href="${esc(x.run)}">${esc(x.date)}</a></td><td>${esc(x.modality)}</td><td class="n">${x.n_ai}</td><td class="n">${x.n_human}</td><td class="n">${x.primary_auroc.toFixed(2)}${ci(x.primary_auroc_ci95)}</td><td>${esc(x.test_set)}</td></tr>`).join('')}</tbody></table></div><p class="note">Test sets change between tests, so a change in AUROC is not by itself a change in the detector.</p></section>`;
+  return h;
 };
+R.detector.after = scoresAfter;
 
 R.reports = async (arg) => {
   const idx = await tryGet('data/papers_index.json');
@@ -442,9 +466,10 @@ R.method = async () => {
   let h = head('method', m?.updated);
   if (!m) return h;
   const w = m.ranking.inputs;
-  h += `<section class="card"><h2>Rankings</h2><p>${esc(m.ranking.composite)} ${esc(m.ranking.normalization)}</p><ul>${Object.entries(w).map(([k, v]) => `<li><b>${k}</b>: weight ${v.weight}${v.transform ? ` (${v.transform} transform)` : ''}; source ${m.sources[v.source_key]?.url ? link(v.source_key, m.sources[v.source_key].url) : esc(v.source_key) + ' (not set: ' + esc(m.sources[v.source_key]?.status || '') + ')'}</li>`).join('')}</ul><p class="note">${esc(m.ranking.coverage_flag)}</p></section>`;
+  h += `<section class="card"><h2>Rankings</h2><p>${esc(m.ranking.composite)} ${esc(m.ranking.normalization)}</p><ul>${Object.entries(w).map(([k, v]) => `<li><b>${k}</b>: weight ${v.weight}${v.transform ? ` (${v.transform} transform)` : ''}; source ${m.sources[v.source_key]?.url ? link(v.source_key, m.sources[v.source_key].url) : esc(v.source_key) + ' (not set: ' + esc(m.sources[v.source_key]?.status || '') + ')'}</li>`).join('')}</ul><p class="note">${esc(m.ranking.coverage_flag)}</p>${m.ranking.carry_forward ? `<p class="note">${esc(m.ranking.carry_forward)}</p>` : ''}
+  ${m.ranking.movement?.parts ? `<p>Each change in rank is split in two: the model's own new scores, and models entering or leaving the list around it. When the method or the name list changes, the earlier ranks are recalculated the new way first, so the arrows compare like with like. Method version ${esc(m.version)}.</p>` : ''}</section>`;
   h += `<section class="card"><h2>Bits per byte</h2><p>Corpus: <b>${esc(m.bpb.corpus.name)}</b>. ${esc(m.bpb.corpus.why)}</p><ul>${Object.entries(m.bpb.status_rules).map(([k, v]) => `<li><b>${k}</b>: ${esc(v)}</li>`).join('')}</ul><p>Estimator: ${esc(m.estimator.model)}. ${esc(m.estimator.ci)} ${m.estimator.bootstrap_samples} samples, seed ${m.estimator.seed}, at least ${m.estimator.min_verified_points} verified points. Fallback: ${esc(m.estimator.fallback)}</p></section>`;
-  h += `<section class="card"><h2>Detector</h2><p>Models: ${Object.entries(e?.models || {}).map(([k, v]) => `${k} = <a href="https://huggingface.co/${esc(v)}">${esc(v)}</a>`).join(' · ')}. ${esc(e?.uncertain_rule?.weak_calibration || '')}</p></section>`;
+  h += `<section class="card"><h2>Detector</h2><p>Models: ${Object.entries(e?.models || {}).map(([k, v]) => `${k} = <a href="https://huggingface.co/${esc(v)}">${esc(v)}</a>`).join(' · ')}. ${esc(e?.uncertain_rule?.weak_calibration || '')} ${esc(e?.uncertain_rule?.no_signal || '')}</p></section>`;
   h += `<section class="card"><h2>Change log</h2><ul>${m.change_log.map(c => `<li>${esc(c.date)} · ${esc(c.field)}: ${esc(c.reason)}</li>`).join('')}</ul></section>`;
   return h;
 };
