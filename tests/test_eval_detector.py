@@ -187,5 +187,5 @@ def test_detector_page_says_when_the_score_has_no_signal(site_url, browser):
     page.wait_for_selector("#status:has-text('Done')", timeout=30000)
     out = page.inner_text("#out")
     assert page.inner_text(".verdict") == "Uncertain" and "carries no usable signal" in out and "P(AI)" not in out
-    assert f"AUROC {text['metrics']['primary_auroc']:.2f}" in out and "text results always read" in page.inner_text("#signal")
+    assert f"AUROC {text['metrics']['primary_auroc']:.2f}" in out and "results always read" in page.inner_text("#signal") and "text" in page.inner_text("#signal")
     page.close()

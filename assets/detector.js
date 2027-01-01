@@ -132,7 +132,7 @@ EVAL = await (await fetch(ROOT + 'data/detector_eval.json', { cache: 'no-cache' 
 $('#upd').textContent = `Accuracy figures from data/detector_eval.json, updated ${EVAL.updated}.`;
 $('#caveat').textContent = TEXT_CAVEAT;
 const measured = Object.entries(EVAL.modalities).filter(([, v]) => v.status === 'evaluated'), useless = measured.filter(([, v]) => !v.usable_signal).map(([k]) => k);
-$('#signal').textContent = useless.length ? `In our latest test the ${useless.join(' and ')} score could not tell AI from human work, so ${useless.join(' and ')} results always read "Uncertain".` : '';
+$('#signal').textContent = useless.length ? `In our latest test the ${useless.join(' and ')} score did not reliably tell AI from human work, so ${useless.join(' and ')} results always read "Uncertain".` : '';
 $('#signal').hidden = !useless.length;
 document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', setKind));
 $('#form').addEventListener('submit', run);
