@@ -1,7 +1,7 @@
 {
  "source": "lmarena_style_control",
  "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text_style_control/latest-00000-of-00001.parquet",
- "fetched": "2027-01-01T07:16:22Z",
+ "fetched": "2027-01-01T16:39:25Z",
  "n_rows": 437,
  "index_version": null,
  "row_drop_flag": null,

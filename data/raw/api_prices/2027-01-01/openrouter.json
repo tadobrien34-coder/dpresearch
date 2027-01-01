@@ -1,8 +1,17 @@
 {
  "source": "openrouter_models",
  "url": "https://openrouter.ai/api/v1/models",
- "fetched": "2027-01-01T07:16:22Z",
+ "fetched": "2027-01-01T16:39:25Z",
  "rows": [
+  {
+   "model_id": "river/river-1-base",
+   "model": "River: River-1 Base",
+   "lab": "river",
+   "price_in_usd_per_1m": 1.0,
+   "price_out_usd_per_1m": 5.0,
+   "context_length": 1048576,
+   "created": 1798811598
+  },
   {
    "model_id": "moonshotai/kimi-k3.2-flash",
    "model": "MoonshotAI: Kimi K3.2 Flash",
@@ -205,8 +214,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash-1214",
    "model": "DeepSeek: DeepSeek V4.1 Flash 1214",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.03,
-   "price_out_usd_per_1m": 0.12,
+   "price_in_usd_per_1m": 0.15,
+   "price_out_usd_per_1m": 0.6,
    "context_length": 1048576,
    "created": 1797250980
   },
@@ -925,8 +934,8 @@
    "model_id": "minimax/minimax-m3.1-flash",
    "model": "MiniMax: MiniMax M3.1 Flash",
    "lab": "minimax",
-   "price_in_usd_per_1m": 0.15,
-   "price_out_usd_per_1m": 0.6,
+   "price_in_usd_per_1m": 0.075,
+   "price_out_usd_per_1m": 0.3,
    "context_length": 1048576,
    "created": 1792379569
   },
@@ -1420,8 +1429,8 @@
    "model_id": "~deepseek/deepseek-flash-latest",
    "model": "DeepSeek: DeepSeek Flash Latest",
    "lab": "~deepseek",
-   "price_in_usd_per_1m": 0.03,
-   "price_out_usd_per_1m": 0.12,
+   "price_in_usd_per_1m": 0.15,
+   "price_out_usd_per_1m": 0.6,
    "context_length": 1048576,
    "created": 1789399150
   },
@@ -1510,8 +1519,8 @@
    "model_id": "deepseek/deepseek-v4.1-flash",
    "model": "DeepSeek: DeepSeek V4.1 Flash",
    "lab": "deepseek",
-   "price_in_usd_per_1m": 0.13,
-   "price_out_usd_per_1m": 0.59,
+   "price_in_usd_per_1m": 0.05,
+   "price_out_usd_per_1m": 0.24,
    "context_length": 1048576,
    "created": 1789021285
   },
@@ -1591,8 +1600,8 @@
    "model_id": "google/gemini-3.8-flash",
    "model": "Google: Gemini 3.8 Flash",
    "lab": "google",
-   "price_in_usd_per_1m": 0.825,
-   "price_out_usd_per_1m": 4.125,
+   "price_in_usd_per_1m": 1.65,
+   "price_out_usd_per_1m": 8.25,
    "context_length": 1048576,
    "created": 1788362056
   },
@@ -1600,8 +1609,8 @@
    "model_id": "google/gemini-3.8-flash:batch",
    "model": "Google: Gemini 3.8 Flash (batch)",
    "lab": "google",
-   "price_in_usd_per_1m": 0.375,
-   "price_out_usd_per_1m": 1.875,
+   "price_in_usd_per_1m": 0.75,
+   "price_out_usd_per_1m": 3.75,
    "context_length": 1048576,
    "created": 1788362056
   },
@@ -1816,8 +1825,8 @@
    "model_id": "google/gemini-3.7-flash",
    "model": "Google: Gemini 3.7 Flash",
    "lab": "google",
-   "price_in_usd_per_1m": 0.75,
-   "price_out_usd_per_1m": 3.75,
+   "price_in_usd_per_1m": 1.5,
+   "price_out_usd_per_1m": 7.5,
    "context_length": 1048576,
    "created": 1786640581
   },
@@ -1825,8 +1834,8 @@
    "model_id": "google/gemini-3.7-flash:batch",
    "model": "Google: Gemini 3.7 Flash (batch)",
    "lab": "google",
-   "price_in_usd_per_1m": 0.375,
-   "price_out_usd_per_1m": 1.875,
+   "price_in_usd_per_1m": 0.75,
+   "price_out_usd_per_1m": 3.75,
    "context_length": 1048576,
    "created": 1786640581
   },
@@ -2005,8 +2014,8 @@
    "model_id": "google/gemini-3.6-flash",
    "model": "Google: Gemini 3.6 Flash",
    "lab": "google",
-   "price_in_usd_per_1m": 0.75,
-   "price_out_usd_per_1m": 3.75,
+   "price_in_usd_per_1m": 1.5,
+   "price_out_usd_per_1m": 7.5,
    "context_length": 1048576,
    "created": 1784646733
   },
@@ -2014,8 +2023,8 @@
    "model_id": "google/gemini-3.6-flash:batch",
    "model": "Google: Gemini 3.6 Flash (batch)",
    "lab": "google",
-   "price_in_usd_per_1m": 0.375,
-   "price_out_usd_per_1m": 1.875,
+   "price_in_usd_per_1m": 0.75,
+   "price_out_usd_per_1m": 3.75,
    "context_length": 1048576,
    "created": 1784646733
   },
@@ -2734,8 +2743,8 @@
    "model_id": "google/gemma-4-26b-a4b-it",
    "model": "Google: Gemma 4 26B A4B ",
    "lab": "google",
-   "price_in_usd_per_1m": 0.032878,
-   "price_out_usd_per_1m": 0.120553,
+   "price_in_usd_per_1m": 0.0455,
+   "price_out_usd_per_1m": 0.221,
    "context_length": 262144,
    "created": 1775227989
   },
@@ -2761,8 +2770,8 @@
    "model_id": "google/gemma-4-31b-it",
    "model": "Google: Gemma 4 31B",
    "lab": "google",
-   "price_in_usd_per_1m": 0.079,
-   "price_out_usd_per_1m": 0.132,
+   "price_in_usd_per_1m": 0.041,
+   "price_out_usd_per_1m": 0.069,
    "context_length": 262144,
    "created": 1775148486
   },
@@ -4228,8 +4237,8 @@
    "model_id": "meta-llama/llama-3.1-8b-instruct",
    "model": "Meta: Llama 3.1 8B Instruct",
    "lab": "meta-llama",
-   "price_in_usd_per_1m": 0.05,
-   "price_out_usd_per_1m": 0.08,
+   "price_in_usd_per_1m": 0.02,
+   "price_out_usd_per_1m": 0.04,
    "context_length": 131072,
    "created": 1721692800
   },
