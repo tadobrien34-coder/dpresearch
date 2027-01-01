@@ -1,7 +1,7 @@
 {
  "source": "detector_eval_run",
- "url": "https://github.com/tadobrien34-coder/dpresearch/actions/runs/53104553021",
- "fetched": "2027-01-01T07:15:46Z",
+ "url": "https://github.com/tadobrien34-coder/dpresearch/actions/runs/53144624118",
+ "fetched": "2027-01-01T13:35:13Z",
  "models": {
   "image": "onnx-community/ai-image-detection-ONNX",
   "text_classifier": "onnx-community/roberta-base-openai-detector-ONNX",
