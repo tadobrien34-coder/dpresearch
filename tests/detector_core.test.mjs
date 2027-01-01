@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { scanBytes, textStats, calibrate, wilson, verdict, explain, splitSentences, TEXT_CAVEAT } from '../assets/detector-core.js';
+import { scanBytes, textStats, calibrate, wilson, verdict, explain, splitSentences, noSignalText, accuracyText, TEXT_CAVEAT } from '../assets/detector-core.js';
 
 function crc32(b) { let c, t = []; for (let n = 0; n < 256; n++) { c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; }
   let crc = ~0; for (const x of b) crc = (crc >>> 8) ^ t[(crc ^ x) & 0xFF]; return (~crc) >>> 0; }
@@ -38,7 +38,7 @@ test('uncalibrated modality is always uncertain with a [0,1] interval', () => {
 });
 
 test('calibrated bins: strong bin gives a verdict, weak bin is uncertain', () => {
-  const ev = { status: 'evaluated', calibration: { method: 'histogram', bins: [{ lo: 0, hi: 0.5, n: 400, n_ai: 20 }, { lo: 0.5, hi: 0.9, n: 12, n_ai: 9 }, { lo: 0.9, hi: 1, n: 300, n_ai: 291 }] } };
+  const ev = { status: 'evaluated', usable_signal: true, calibration: { method: 'histogram', bins: [{ lo: 0, hi: 0.5, n: 400, n_ai: 20 }, { lo: 0.5, hi: 0.9, n: 12, n_ai: 9 }, { lo: 0.9, hi: 1, n: 300, n_ai: 291 }] } };
   const hi = calibrate(0.95, ev); assert.equal(hi.uncertain, false); assert.equal(verdict(hi), 'Likely AI-generated'); assert.ok(hi.ci[0] < 0.97 && hi.ci[1] > 0.97);
   const lo = calibrate(0.1, ev); assert.equal(verdict(lo), 'Likely human-made');
   const mid = calibrate(0.7, ev); assert.equal(mid.uncertain, true); assert.match(mid.reason, /weak/);
@@ -62,4 +62,15 @@ test('sentence split drops fragments', () => {
 
 test('text caveat mentions false positives and non-native speakers', () => {
   assert.match(TEXT_CAVEAT, /false positives/); assert.match(TEXT_CAVEAT, /non-native/);
+});
+
+test('no usable signal: uncertain, no probability, and the explanation says so', () => {
+  const ev = { status: 'evaluated', usable_signal: false, calibration: { bins: [{ lo: 0, hi: 1, n: 400, n_ai: 390 }] } };
+  const c = calibrate(0.99, ev); assert.equal(c.uncertain, true); assert.equal(c.p, null); assert.equal(verdict(c), 'Uncertain');
+  assert.equal(calibrate(0.99, { ...ev, usable_signal: undefined }).noSignal, true);
+  assert.ok(explain({ kind: 'text', cal: c, classifier: { model: 'm', score: 0.99 } }).some(l => l.includes('No probability is given')));
+  const m = { primary_auroc: 0.21, primary_auroc_ci95: [0.09, 0.37], accuracy: 0.6, accuracy_ci95: [0.45, 0.74], false_positive_rate: 0, true_positive_rate: 0, n_ai: 16, n_human: 24, test_date: 'd' };
+  assert.match(noSignalText('text', m), /more AI-like/); assert.match(accuracyText(m), /60% of test items/); assert.match(accuracyText(m), /flagged 0% of AI/);
+  assert.match(noSignalText('text', { ...m, primary_auroc_ci95: [0.4, 0.6] }), /coin flip/);
+  assert.match(noSignalText('text', { ...m, primary_auroc_ci95: [0.6, 0.9] }), /too few items/);
 });

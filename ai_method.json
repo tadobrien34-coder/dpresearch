@@ -1,6 +1,6 @@
 {
-  "version": "1.0.0",
-  "updated": "2026-12-09",
+  "version": "1.1.0",
+  "updated": "2027-01-01",
   "change_rule": "Edited only in MONTHLY runs; every change is appended to change_log with date, field, old, new and reason.",
   "change_log": [
     {
@@ -23,6 +23,59 @@
       "old": null,
       "new": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
       "reason": "Official public dataset confirmed from the dataset page and HF file tree; fills a null source. Approved by Tad in chat (DAILY run, Dec 9 2026)."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "ranking.missing_input_percentile",
+      "old": null,
+      "new": 0.5,
+      "reason": "Shrinkage, fix (a) pre-registered 2026-12-21. Registered test (scripts/monthly_method_test.py, 11 snapshots 9-21 Dec): mean share of single-input rows in the top 20 fell from 0.827 to 0.277; hold-out 22-31 Dec 0.850 to 0.360. It measures coverage, not accuracy: hiding one input of two-input rows, the old average lands closer to the two-input score."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "ranking.carry_forward_days",
+      "old": null,
+      "new": 14,
+      "reason": "Carry-forward, fix (b) pre-registered 2026-12-21. Passed the registered rule by one cell of 220 (0.827 to 0.823 alone; 0.277 to 0.273 added to (a)) but did not help on the hold-out (0.850 to 0.850 alone; 0.360 to 0.405 added to (a)). Kept because the rule was fixed in advance. Removed in the next MONTHLY run if (a)+(b) does not beat (a) alone on the January snapshots."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "ranking.composite",
+      "old": "Weighted mean of the available normalized inputs; weights renormalized over available inputs.",
+      "new": "Weighted mean over the sources that have any data that day; a missing input counts as percentile 0.5.",
+      "reason": "Follows from missing_input_percentile."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "ranking.movement",
+      "old": null,
+      "new": "basis, movement_parts",
+      "reason": "Like with like: when the method or the reviewed aliases change, the previous ranks are recomputed from the same raw files under today's method (old files are not rewritten). Each rank change is split into scores (new values on rows present both days) and entries (rows entering, leaving or expiring)."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "sources.artificial_analysis.recorded",
+      "old": null,
+      "new": [
+        "index_version",
+        "n_rows",
+        "row_drop_flag"
+      ],
+      "reason": "On 18 Dec the feed fell from 189 to 88 rows and changed index version without a trace in our files. The feed's top-level intelligence_index_version (major.minor only) is now saved, and a fall of more than 20% in rows is flagged."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "data/lab_aliases.json",
+      "old": null,
+      "new": "12 lab spellings",
+      "reason": "Arena and Artificial Analysis name some labs differently (zai/Z.ai, moonshot/Kimi, thinky/Thinking Machines, xai/SpaceXAI, ant-group/InclusionAI); their models were split between two lab rows."
+    },
+    {
+      "date": "2027-01-01",
+      "field": "sources.lmarena_style_control",
+      "old": null,
+      "new": "text_style_control/latest",
+      "reason": "Collect, do not use. The ranking input stays Arena's file without style control; the sensitivity is published in the monthly paper."
     }
   ],
   "ranking": {
@@ -45,9 +98,9 @@
       }
     },
     "normalization": "Percentile rank among models that have the input (0 = worst, 1 = best), computed per snapshot.",
-    "composite": "Weighted mean of the available normalized inputs; weights renormalized over available inputs.",
+    "composite": "Weighted mean over the sources that have any data that day; a missing input counts as percentile 0.5 (missing_input_percentile).",
     "min_inputs_to_score": 1,
-    "coverage_flag": "Models scored on fewer than 2 inputs are flagged low_coverage and shown with a grey marker.",
+    "coverage_flag": "Models with fewer than 2 inputs measured that day (imputed and carried values do not count) are flagged low_coverage and shown with a grey marker.",
     "display_top": 100,
     "labs": {
       "rank_by": "Best composite_score among the lab's models (its flagship).",
@@ -57,8 +110,13 @@
       "up": "green ▲n",
       "down": "red ▼n",
       "same": "grey –",
-      "new": "blue NEW"
-    }
+      "new": "blue NEW",
+      "basis": "previous file, or that file's raw snapshots re-ranked under today's method and aliases when either changed (movement_basis)",
+      "parts": "movement_parts.scores + movement_parts.entries = prev_rank - rank"
+    },
+    "missing_input_percentile": 0.5,
+    "carry_forward_days": 14,
+    "carry_forward": "A model that leaves a source keeps its last value there for up to carry_forward_days, marked carried: true with the date it was measured. It is not re-scaled if the source changes its index version."
   },
   "sources": {
     "openrouter_models": {
@@ -81,7 +139,12 @@
         "aa_intelligence_index"
       ],
       "status": "Free-tier endpoint per https://artificialanalysis.ai/api-reference (header x-api-key; ?page=N, pagination.has_more). Previous path /api/v2/data/llms/models returned HTTP 410 on 2026-12-09. Attribution required: https://artificialanalysis.ai/. Parser fields from the docs' example response; confirmed by a live run only when _status.json says ok.",
-      "paginated": true
+      "paginated": true,
+      "recorded": [
+        "index_version",
+        "n_rows",
+        "row_drop_flag"
+      ]
     },
     "lmarena": {
       "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text/latest-00000-of-00001.parquet",
@@ -97,6 +160,14 @@
         "openrouter_token_share"
       ],
       "status": "Official endpoint GET https://openrouter.ai/api/v1/datasets/rankings-daily needs an OpenRouter API key (secret OPENROUTER_API_KEY, not yet set); CC BY 4.0, cite 'Source: OpenRouter (openrouter.ai/rankings)'. URL stays null until the key exists."
+    },
+    "lmarena_style_control": {
+      "url": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/resolve/main/text_style_control/latest-00000-of-00001.parquet",
+      "provides": [
+        "arena_elo"
+      ],
+      "format": "parquet",
+      "status": "Collected from January 2027 for the published sensitivity check only. Not a ranking input: Arena's public site shows this version, and using it would favour Anthropic's models, so the choice is Tad's. Path seen in the Hugging Face file list; no live run yet."
     }
   },
   "bpb": {

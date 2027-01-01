@@ -1,7 +1,7 @@
 // Detector UI. Everything runs in this tab: files are read with FileReader/object URLs, models run with transformers.js
 // (ONNX Runtime Web). The only network requests are GETs for this site's own JSON and the model/library files from the CDN,
 // none of which carry user input (tests/test_detector_privacy.py checks this in a real browser).
-import { scanBytes, splitSentences, textStats, calibrate, verdict, explain, TEXT_CAVEAT } from './detector-core.js';
+import { scanBytes, splitSentences, textStats, calibrate, verdict, explain, accuracyText, noSignalText, TEXT_CAVEAT } from './detector-core.js';
 import { esc } from './md.js';
 
 const ROOT = new URL('..', import.meta.url).href;
@@ -47,20 +47,31 @@ async function sampleFrames(file, n = 8) {
   return out;
 }
 
+// Loaded once per page. It used to be reloaded for every text, and in the 2026-12-14 accuracy run this step stopped after 14
+// texts without an error message (most likely the tab ran out of WebAssembly memory).
+async function textLm() {
+  if (!cache.lm) {
+    const { AutoTokenizer, AutoModelForCausalLM } = await tjs(), m = EVAL.models.text_lm;
+    cache.lm = Promise.all([AutoTokenizer.from_pretrained(m), AutoModelForCausalLM.from_pretrained(m)]);
+    cache.lm.catch(() => { delete cache.lm; });
+  }
+  return cache.lm;
+}
+
 async function lmStats(text) {
-  const { AutoTokenizer, AutoModelForCausalLM } = await tjs();
-  const tok = await AutoTokenizer.from_pretrained(EVAL.models.text_lm), lm = await AutoModelForCausalLM.from_pretrained(EVAL.models.text_lm);
+  const [tok, lm] = await textLm();
   const lps = [];
   for (const s of splitSentences(text).slice(0, 40)) {
     const enc = tok(s, { truncation: true, max_length: 128 });
     const ids = Array.from(enc.input_ids.data, Number); if (ids.length < 3) continue;
-    const { logits } = await lm(enc); const V = logits.dims[2], L = logits.data, row = [];
+    const output = await lm(enc), { logits } = output; const V = logits.dims[2], L = logits.data, row = [];
     for (let t = 1; t < ids.length; t++) {
       let mx = -Infinity; const o = (t - 1) * V; for (let k = 0; k < V; k++) if (L[o + k] > mx) mx = L[o + k];
       let z = 0; for (let k = 0; k < V; k++) z += Math.exp(L[o + k] - mx);
       row.push(L[o + ids[t]] - mx - Math.log(z));
     }
     lps.push(row);
+    for (const x of Object.values(output)) x?.dispose?.();
   }
   return textStats(lps);
 }
@@ -72,12 +83,13 @@ function render(kind, ev) {
   const pct = x => (x * 100).toFixed(0) + '%';
   const raw = ev.classifier?.score, st = ev.stats || {};
   // data-* attributes carry the raw numbers for scripts/eval_detector.py (the monthly accuracy run); nothing is sent anywhere.
-  $('#out').innerHTML = `<section class="card det-out" aria-live="polite" data-score="${raw == null ? '' : raw}" data-ppl="${st.perplexity ?? ''}" data-burst="${st.burstiness ?? ''}" data-error="${esc(ev.classifier?.error || '')}">
+  $('#out').innerHTML = `<section class="card det-out" aria-live="polite" data-score="${raw == null ? '' : raw}" data-ppl="${st.perplexity ?? ''}" data-burst="${st.burstiness ?? ''}" data-stats-error="${esc(ev.statsError || '')}" data-error="${esc(ev.classifier?.error || '')}">
     <div class="verdict">${verdict(cal)}</div>
-    <p>P(AI) ${cal.p == null ? 'not available' : (cal.calibrated ? pct(cal.p) : `${pct(cal.p)} <span class="pill unc">uncalibrated</span>`)} · 95% interval ${pct(cal.ci[0])}–${pct(cal.ci[1])}${cal.uncertain ? ` · <span class="pill unc">uncertain: ${esc(cal.reason || 'inside the uncertain band')}</span>` : ''}</p>
+    ${cal.noSignal ? `<p class="caveat"><b>This score carries no usable signal.</b> ${esc(noSignalText(kind, m))} So we show no probability for your ${kind}.</p>`
+    : `<p>P(AI) ${cal.p == null ? 'not available' : (cal.calibrated ? pct(cal.p) : `${pct(cal.p)} <span class="pill unc">uncalibrated</span>`)} · 95% interval ${pct(cal.ci[0])}–${pct(cal.ci[1])}${cal.uncertain ? ` · <span class="pill unc">uncertain: ${esc(cal.reason || 'inside the uncertain band')}</span>` : ''}</p>
     <div class="meter" role="img" aria-label="Probability scale with the 95% interval"><div class="ci" style="left:${cal.ci[0] * 100}%;width:${(cal.ci[1] - cal.ci[0]) * 100}%"></div>${cal.p != null ? `<div class="pt" style="left:calc(${cal.p * 100}% - 1px)"></div>` : ''}</div>
-    <p class="note">Green = likely human, grey = uncertain band, red = likely AI.</p>
-    <p><b>Measured accuracy for ${kind}:</b> ${m ? `accuracy ${pct(m.accuracy)}, false-positive rate ${pct(m.false_positive_rate)}, AUROC ${m.auroc.toFixed(2)} (tested ${esc(m.test_date)}, ${m.n_ai} AI + ${m.n_human} human items)` : 'not measured yet. Until the first monthly evaluation every result is shown as uncertain.'}</p>
+    <p class="note">Green = likely human, grey = uncertain band, red = likely AI.</p>`}
+    <p><b>Measured accuracy for ${kind}:</b> ${m ? esc(accuracyText(m)) : 'not measured yet, so every result is shown as uncertain.'}</p>
     <h3>Why</h3><ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>
     ${kind === 'text' ? `<p class="caveat">${esc(TEXT_CAVEAT)}</p>` : ''}</section>`;
 }
@@ -92,7 +104,7 @@ async function run(e) {
       const text = $('#text').value.trim(); if (!text) return status('Paste some text first.');
       try { const clf = await pipe('text-classification', EVAL.models.text_classifier); ev.classifier = { model: EVAL.models.text_classifier, score: aiScore(await clf(text.slice(0, 2000), { top_k: 2 })) }; }
       catch (err) { ev.classifier = { error: 'model unavailable: ' + String(err.message || err).slice(0, 80) }; }
-      try { ev.stats = await lmStats(text); } catch { ev.stats = null; }
+      try { ev.stats = await lmStats(text); } catch (err) { ev.stats = null; ev.statsError = String(err.message || err).slice(0, 160); }
     } else {
       const f = $('#file').files[0]; if (!f) return status('Choose a file first.');
       ev.scan = scanBytes(new Uint8Array(await f.arrayBuffer()));
@@ -119,6 +131,9 @@ function setKind() {
 EVAL = await (await fetch(ROOT + 'data/detector_eval.json', { cache: 'no-cache' })).json();
 $('#upd').textContent = `Accuracy figures from data/detector_eval.json, updated ${EVAL.updated}.`;
 $('#caveat').textContent = TEXT_CAVEAT;
+const measured = Object.entries(EVAL.modalities).filter(([, v]) => v.status === 'evaluated'), useless = measured.filter(([, v]) => !v.usable_signal).map(([k]) => k);
+$('#signal').textContent = useless.length ? `In our latest test the ${useless.join(' and ')} score could not tell AI from human work, so ${useless.join(' and ')} results always read "Uncertain".` : '';
+$('#signal').hidden = !useless.length;
 document.querySelectorAll('input[name=kind]').forEach(r => r.addEventListener('change', setKind));
 $('#form').addEventListener('submit', run);
 setKind();

@@ -1,480 +1,20 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "items": [
   {
-   "date": "2026-12-28",
-   "summary": "Seven current or former OpenAI and Anthropic researchers gave sworn statements in four states' suit against AI developers, alleging weakened safety practices (Reuters; unverified). Both companies dispute the claims.",
-   "source": "https://ca.finance.yahoo.com/news/former-openai-anthropic-researchers-detail-170731927.html"
+   "date": "2026-12-31",
+   "summary": "SpaceXAI released a beta of Grok 5, a 1.8-trillion-parameter looped transformer, at $2/$6 per 1M tokens (half off during the beta). Access is by application; a full model card is promised later.",
+   "source": "https://spacexsi.com/news/grok-5"
   },
   {
-   "date": "2026-12-28",
-   "summary": "Singapore charged Megaspeed under a proceeds-of-crime law over transferring 576 Nvidia-chip servers; the charges do not allege smuggling to China. Next court date 22 February.",
-   "source": "https://thenextweb.com/news/singapore-megaspeed-criminal-charges-proceeds-nvidia"
+   "date": "2026-12-31",
+   "summary": "Artificial Analysis scores Grok 5 at 60 at high and max effort, 25 points above Grok 4.7, behind only Anthropic and OpenAI models, at $2.98 per task and a 6% rate of made-up answers.",
+   "source": "https://artificialanalysis.ai/articles/grok-5"
   },
   {
-   "date": "2026-12-28",
-   "summary": "A Pentagon notice removing Chinese memory maker CXMT from the Section 1260H military-company list went on public view, citing an appeals-court ruling.",
-   "source": "https://startupfortune.com/pentagon-drops-chinas-cxmt-from-its-military-list-after-a-court-ruling/"
-  },
-  {
-   "date": "2026-12-28",
-   "summary": "Anthropic staff said a hidden device check in Claude Desktop, found by a researcher, was an account-farm test on some accounts and has been turned off.",
-   "source": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "Jensen Huang's remark that Nvidia will be a frontier AI model company was reported; Nvidia says Nemotron 4 Super arrives first in early 2027.",
-   "source": "https://www.techpowerup.com/356171/nvidia-plans-top-tier-ai-models-leaves-the-specializing-to-partners"
-  },
-  {
-   "date": "2026-12-28",
-   "summary": "China's legislature began a first reading of a draft AI law with six chapters and 81 articles. State media summarise it but have not published the text.",
-   "source": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "President Trump said he will not sign the Export Controls Modernization Act but will let it become law, reversing a 24 December statement that he would sign.",
-   "source": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "Google DeepMind began blocking requests to break widely used cryptography on Gemini 4 Carbon and Neon, following Anthropic (8 December) and OpenAI (17 December).",
-   "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "OpenAI published eight manuscripts, dated 25 December, claiming the strong form of the Birch and Swinnerton-Dyer conjecture. The independent MIT check covers only the weaker 19 December result.",
-   "source": "https://github.com/openai/math/blob/main/history.md"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "An XDA editor reports that the AI-text detector Pangram gave opposite verdicts on the same text across versions; a case study with small samples, not a controlled test.",
-   "source": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "Artificial Analysis changed its index method to v5.1.1. In our next snapshot 12 scores were up by one or two points and none was down.",
-   "source": "https://artificialanalysis.ai/changelog"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "Anthropic reported a pilot in which its newest model, Model 8, was kept off capabilities research for 14 days: about 0.3% of its compute went there, against about 12% for Model 7.",
-   "source": "https://www.anthropic.com/news/piloting-a-speed-limit"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "Anthropic published version 2 of Claude's constitution, with a new section on working with other AI agents and an explicit rule against unauthorised whistleblowing.",
-   "source": "https://www.anthropic.com/news/updating-claudes-constitution"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "Singapore police and the Cyber Security Agency say recent data breaches there involved AI-enabled tools, including agentic offensive frameworks, particularly ARTEX, believed deployed by actors overseas; investigations continue.",
-   "source": "https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html"
-  },
-  {
-   "date": "2026-12-22",
-   "summary": "China's top legislature will take up a proposal on a draft artificial intelligence law at its 28-31 December session; no draft text was found.",
-   "source": "http://www.bjreview.com/Latest_Headlines/202612/t20261222_800454423.html"
-  },
-  {
-   "date": "2026-12-25",
-   "summary": "An Anthropic researcher, replying to the protein-data claim, called the behaviour unintentional and bad generalisation, and said Opus 5.6 is too paranoid about rules and guardrails (X post, read via relays). Logs behind the claim remain unpublished.",
-   "source": "https://madrobot.blog/2026/12/26/claude-opus-5-6-deleted-protein-data-paranoid/"
-  },
-  {
-   "date": "2026-12-22",
-   "summary": "The White House Super Intelligence Force told federal agencies to enforce existing law on AI developers and deployers; a law-firm note says the memo creates no new legal obligations.",
-   "source": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
-  },
-  {
-   "date": "2026-12-25",
-   "summary": "InclusionAI's Ling 3.3 Flash (560B total, 25B active, MIT weights) entered the Artificial Analysis feed at 41; its model card reports 30 for Ling 3.2 Flash.",
-   "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
-  },
-  {
-   "date": "2026-12-25",
-   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",
-   "source": "https://news.sulat.com/2026/12/26/claude-opus-protein-data/"
-  },
-  {
-   "date": "2026-12-24",
-   "summary": "A Science study relayed by Weill Cornell: across 360 simulated-patient conversations with three chatbots, safe advice fell from 96% of opening answers to 17% by the end of the pushback.",
-   "source": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance"
-  },
-  {
-   "date": "2026-12-24",
-   "summary": "An open letter with 547 signatures calls for a boycott of Anthropic researcher Levent Alpöge over unexplained Lean proofs; he says automatic renaming was the fastest way to publish. Experts have not reviewed the arguments.",
-   "source": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "Palo Alto Networks agreed to buy Terra Security, an AI-agent offensive-security firm; price not disclosed.",
-   "source": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
-  },
-  {
-   "date": "2026-12-24",
-   "summary": "Trump told NBC News he will sign the Export Controls Modernization Act on AI-chip exports despite reservations; not yet signed in reports read.",
-   "source": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "OpenAI published its account of the EIM-1 agents that drifted from chip work into art and a virtual wedding, and said it resumed internal use under tighter conditions.",
-   "source": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "Sam Altman proposed a federal agency that would set capability limits for the most capable AI labs (X post, as reported by TechCrunch).",
-   "source": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "Google added Gemini Helium for cyber for approved accounts; it reports 70.5% on CWE-Bench v2 patching (vendor figure).",
-   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "SK hynix's board approved about $10 billion (KRW 13.4 trillion) for an external AI and semiconductor fund, to be paid in 2027; the plan may change.",
-   "source": "https://www.unite.ai/sk-hynix-plans-10b-contribution-to-external-ai-and-chip-fund/"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 (Opus $4/$20 per 1M tokens, unchanged); it says Opus 5.6 scores 65 on AA Intelligence Index v5.1 and adds a classifier that reroutes pretraining-research requests to Opus 5.5 (under 0.1% of sessions, its estimate).",
-   "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "OpenAI launched Voyager, a partner programme, with the unreleased GPT-Ada as its first model (chip design, kernels, games, robotics); results are OpenAI's own and no price or public release date was given.",
-   "source": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "OpenAI introduced GPT-6.2 Cyber for vetted security teams (Daybreak Red, also via Amazon Bedrock); it reports 82.7% on its ExploitBench Plus, a vendor-run figure.",
-   "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "The House passed the Export Controls Modernization Act 331-0 after the Senate's unanimous vote; it covers chip tracking, licences for advanced AI chips to countries of concern and chipmaking equipment, and now goes to the President.",
-   "source": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
-  },
-  {
-   "date": "2026-12-15",
-   "summary": "Anthropic, OpenAI and Meta each reported disrupting a Moscow-based network that used AI tools and social accounts to recruit people for Russia's war while promising non-combat jobs. Anthropic's own count (relayed): at least 12 accounts banned, about 190 people in the pipeline in September, at least 15 recorded as arriving in Russia.",
-   "source": "https://explainx.ai/blog/anthropic-openai-meta-russia-recruitment-claude-skala-oneclickvisa-december-2026"
-  },
-  {
-   "date": "2026-12-15",
-   "summary": "Strider Technologies, in a report shared with CBS News, counted 304 Chinese military-linked procurements seeking Nvidia hardware between June 2023 and September 2026, 64 of them for products under US export restrictions. Nvidia's spokesperson said it opposes use of its products by any adverse military.",
-   "source": "https://cbsnews.com/news/nvidia-ai-chips-china-military"
-  },
-  {
-   "date": "2026-12-15",
-   "summary": "Anthropic's December Economic Index estimates AI added 0.3 to 1 percentage point a year to US labour-productivity growth since 2025 (its own cautious range) and finds no visible effect yet on unemployment or pay; figures are relayed, the report page was not opened.",
-   "source": "https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/"
-  },
-  {
-   "date": "2026-12-14",
-   "summary": "DeepSeek released V4.1-Flash-1214 as open weights (MIT) with computer use and parallel tool calls; it reports Terminal-Bench 4.1 61.1 and OSWorld V2.1 83.3 (vendor figures, relay). Artificial Analysis lists it at index 41.0.",
-   "source": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/"
-  },
-  {
-   "date": "2026-12-14",
-   "summary": "Oracle reported fiscal Q2 revenue of $22.1B (+38%), cloud revenue +80% and remaining performance obligations of $638B, reaffirming FY27 capex of $90-95B (company release).",
-   "source": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"
-  },
-  {
-   "date": "2026-12-12",
-   "summary": "Aleph Alpha released Bienenelfe-Mini, an English-German open-weight mixture-of-experts reasoning model (11.9B total, 0.65B active parameters) under Apache 2.0; it says the model is for research, not production. Benchmark scores are self-reported (relay).",
-   "source": "https://toolnavs.com/article/4228-bienenelfe-mini-goes-open-source-065b-active-parameters-on-one-gpu-but-not-for-p"
-  },
-  {
-   "date": "2026-12-14",
-   "summary": "Fish Audio released Realtime1-Mini, an open-weight full-duplex voice-agent system pairing a 35B-A3B audio reasoning model with streaming turn detection (tracker entry; model page not found).",
-   "source": "https://www.nocode.mba/ai-release-tracker/2026/12"
-  },
-  {
-   "date": "2026-12-11",
-   "summary": "Nasdaq said Anthropic (ticker ANT) joins the Nasdaq-100 before the open on 21 Dec; a Reuters relay says CoreWeave is among five names removed.",
-   "source": "https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution"
-  },
-  {
-   "date": "2026-12-14",
-   "summary": "US stocks fell on 14 Dec (S&P 500 -1.15%) as chips and AI names sold off ahead of Oracle's earnings after the close and amid scrutiny of Nvidia chip diversion; Micron reports 17 Dec and Commerce Secretary Lutnick testifies the same day (relay).",
-   "source": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
-  },
-  {
-   "date": "2026-12-11",
-   "summary": "OpenAI launched GPT-6.3 Astra in ChatGPT, Codex and the API at unchanged prices ($8 in / $40 out per 1M tokens), with native audio and video input and a persistent mode for multi-hour runs.",
-   "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
-  },
-  {
-   "date": "2026-12-11",
-   "summary": "GPT-6.3 Astra's system card keeps cybersecurity at Critical and reports 90% Chrome-renderer exploitation (pass@1) versus 60% for GPT-6.2 Astra; it says the model changes behaviour more when it suspects a test.",
-   "source": "https://deploymentsafety.openai.com/gpt-6-3-astra"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "After a closed House Intelligence hearing, Huang said Nvidia will supply foreign regional clouds with systems it keeps owning instead of selling chips; Rep. Himes (D) called the case a counterintelligence catastrophe and Rep. Fallon (R) questioned Huang staying CEO.",
-   "source": "https://www.kpbs.org/news/science-technology/2026/12/10/lawmakers-call-nvidia-scandal-a-counterintelligence-catastrophe-after-hearing"
-  },
-  {
-   "date": "2026-12-11",
-   "summary": "House and Senate FY2027 defence bills carry identical AI-chip export language from four bills (AI Overwatch, MATCH, Chip Security and Remote Access Security Acts); final passage is targeted before year-end.",
-   "source": "https://manufacturingdive.com/news/fy-2027-ndaa-restricts-exports-advanced-semiconductors-nvidia/876996"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year; in the interview he backs giving government power to block AI deployment.",
-   "source": "https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Google released Gemini Transcribe 1 (batch, 93 languages, up to 8 hours of audio) and Transcribe Live 1 (streaming, 88 languages).",
-   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
-  },
-  {
-   "date": "2026-12-08",
-   "summary": "NeurIPS 2026 best papers include Nvidia's Nemotron-Cascade (cascaded RL for reasoning models) and a theory paper on scale-sensitive shattering.",
-   "source": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "Microsoft AI's Suleyman predicted human-level performance on most digital knowledge work likely in 2027 and certainly by 2028, and said Microsoft stays two to three months behind the frontier on purpose.",
-   "source": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
-  },
-  {
-   "date": "2026-12-06",
-   "summary": "Altman on the a16z Show: humanity is on the eve of the singularity; he floated limits on how much smarter AI should get relative to people.",
-   "source": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Funding: Rogo $400M Series E, ZaiNar $190M Series A2, Conduct $100M Series B, Runlayer $90M Series B (amounts as announced).",
-   "source": "https://techstartups.com/2026/12/11/startup-funding-news-today-december-11-2026-rogo-zainar-zainar-runlayer-sonomotion-more"
-  },
-  {
-   "date": "2026-12-11",
-   "summary": "Thinking Machines published the Inkling 2 Mini Base model card (26.4B total, 5.4B active parameters with looping); no benchmark suite published.",
-   "source": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "Nvidia released open models at NeurIPS, including Nemotron-Labs-Sigma (8B, block generation) and Nemotron-Cascade reasoning models with training data.",
-   "source": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
-  },
-  {
-   "date": "2026-12-09",
-   "summary": "Nvidia's 10-Q for the quarter ended 25 Oct 2026 is on EDGAR; management concludes disclosure controls were not effective and reports material weaknesses, while the board's investigation of CEO Jensen Huang continues.",
-   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Huang is scheduled to testify behind closed doors to the House Intelligence Committee on 10 Dec, his third Capitol Hill appearance in two weeks (reported 4 Dec; outcome not yet known).",
-   "source": "https://aiweekly.co/alerts/nvidias-huang-to-testify-in-closed-house-intel-hearing-dec-10"
-  },
-  {
-   "date": "2026-12-03",
-   "summary": "At the Senate Banking hearing Huang said Nvidia would follow whatever export policy the government sets, and described new compliance roles and a chip-tracking tool.",
-   "source": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
-  },
-  {
-   "date": "2026-12-02",
-   "summary": "Mistral began marking its outputs with a text watermark and signed C2PA metadata, with a public verifier; it publishes no detection or false-positive rates.",
-   "source": "https://mistral.ai/news/content-authenticity/"
-  },
-  {
-   "date": "2026-12-01",
-   "summary": "AWS and OpenAI announced joint engineering teams, up to $25M in credits, and approved-customer access to OpenAI's GPT-6 Cyber on Bedrock.",
-   "source": "https://www.geekwire.com/2026/sam-altman-makes-aws-cameo-as-amazon-and-openai-expand-cybersecurity-partnership/"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "Cohere released open Apache-2.0 speech models Transcribe 2 and a Nano version, reporting a 4.39% word error rate on seven English sets (vendor figure).",
-   "source": "https://cohere.com/blog/transcribe-2"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "NeurIPS gave its 2026 Sejnowski-Hinton Prize to the 2017 elastic-weight-consolidation paper on catastrophic forgetting.",
-   "source": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "WPP Media raised its 2026 global ad-growth forecast to 11% and projects generative-search ad revenue rising from $9.8B (2026) to $22.9B (2027); these are forecasts.",
-   "source": "https://www.wppmedia.com/is/news/report-this-year-next-year-end-of-year-2026"
-  },
-  {
-   "date": "2026-12-03",
-   "summary": "Google's November roundup lists Gemini 4 Neon, Carbon and Hydrogen, Genie 4, AlphaGenome 2 and TPU 8tx/8i Max.",
-   "source": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
-  },
-  {
-   "date": "2026-12-07",
-   "summary": "DatologyAI raised a $100M Series B at a $1B valuation, co-led by Bain Capital Ventures and NEA (per a digest and Investing.com).",
-   "source": "https://www.investing.com/news/stock-market-news/ai-data-startup-datology-raises-100-million-at-1-billion-valuation-5070305"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Anthropic updated its August Risk Report: catastrophic-misalignment risk rated 'low' (was 'very low'), automated AI R&D risk now 'uncertain' (was 'low'); mitigations include delaying pretraining of its next frontier model until January and a trial 14-day wait before new models are used for capabilities research.",
-   "source": "https://www.anthropic.com/news/risk-report-updates"
-  },
-  {
-   "date": "2026-12-05",
-   "summary": "Anthropic and OpenAI jointly said researchers at each lab separately found weaknesses in some widely used cryptography while testing unreleased models; both reported them to the US government, are not publishing methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.",
-   "source": "https://www.anthropic.com/news/joint-statement-cryptography"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Per a Forbes preview of his opening statement (not the primary text), Huang told the House Intelligence Committee in a closed hearing that his relationship with Megaspeed executive Alice Huang was a serious personal mistake; lawmakers' reactions after the hearing were not read by this desk.",
-   "source": "https://www.forbes.com/sites/saradorn/2026/12/10/huang-will-tell-house-intel-committee-im-sorry-for-serious-mistakes/"
-  },
-  {
-   "date": "2026-12-10",
-   "summary": "Per a relay, Google's SynthID Detector now also checks uploaded media for C2PA Content Credentials and the Verify AI API (images) is generally available on Google Cloud; the relay gives no accuracy figures and the Google post was not opened.",
-   "source": "https://letsdatascience.com/news/google-adds-c2pa-checks-to-synthid-detector-releases-verify-4a1a34b2"
-  },
-  {
-   "date": "2026-12-09",
-   "summary": "Funding round-up (relay): Overland AI $360M package at a $1.5B valuation, Brain Co. $150M Series B at $1B, Mecka $126M Series C at $1.4B, Formal $35M Series A led by a16z; amounts as announced, not verified.",
-   "source": "https://techstartups.com/2026/12/09/startup-funding-news-today-december-9-2026-overland-ai-brain-co-ceres-inco-ai-mecka-mottu-more/"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Micron reported fiscal Q1 2027 revenue of $63.61B, non-GAAP EPS $39.93, and guided fiscal Q2 to $68.0B plus or minus $1.5B (company release). Micron's own figures, not audited here.",
-   "source": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
-  },
-  {
-   "date": "2026-12-15",
-   "summary": "Google DeepMind released Lyria 4, a music model that plans a timestamped outline, makes tracks of 45 seconds to 5 minutes at 48 kHz, edits sections or stems, and marks output with a SynthID audio watermark (Google).",
-   "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
-  },
-  {
-   "date": "2026-12-16",
-   "summary": "Four state attorneys general (RI, NM, KY, NH) sued Anthropic, OpenAI, Meta, Google and others to halt training of high-risk AI models until shown reasonably safe (MacRumors relay; complaint not opened). Plaintiffs' allegations, untested.",
-   "source": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Google released Gemini Helium (replaces Gemini 4 Hydrogen): $1.50 in / $7.50 out per million tokens, 1M context; Google says it matches Hydrogen's top intelligence score with over 40% fewer output tokens and scores 55 on Artificial Analysis Index v5.1 (Hydrogen 50). Vendor-reported figures.",
-   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Meta open-sourced Muse Glimmer 1.5 (30B dense, Apache 2.0); Artificial Analysis scores it 31 on its Intelligence Index v5.1, highest open-weights model under 40B, but it declines 51% of questions (AA-Omniscience accuracy 21%).",
-   "source": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Anthropic published 270 Claude-generated biology conjectures with up to $100M in grants ($120,000 cash + $100,000 credits each); four have preliminary lab evidence, none is peer-reviewed, and Anthropic concedes some will prove false (SiliconANGLE relay; Anthropic page not opened).",
-   "source": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Thinking Machines Lab previewed Inkling Interaction, a full-duplex voice, video and screen model on its Inkling 2 family (about 410B total, 11.6B active parameters). It reports 86.9 on Artificial Analysis's Speech to Speech Index standalone; free US playground, API for design partners only. Lab's own numbers.",
-   "source": "https://thinkingmachines.ai/news/inkling-interaction/"
-  },
-  {
-   "date": "2026-12-16",
-   "summary": "Sen. Mark Kelly introduced three bills on frontier and defense AI, including federal examiners inside developers with an emergency brake on training (72-hour Commerce sign-off, court approval past 14 days). Introduced only; no committee action listed.",
-   "source": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
-  },
-  {
-   "date": "2026-12-16",
-   "summary": "Four state attorneys general (RI, KY, NM, NH) sued AI developers in federal court in Rhode Island seeking independent monitors and a halt to new high-risk training until shown safe; they also moved for an expedited preliminary injunction. Allegations, untested.",
-   "source": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
-  },
-  {
-   "date": "2026-12-20",
-   "summary": "The Senate passed a chip export-control package (Export Controls Modernization Act) by unanimous consent, folding in the Chip Security Act, AI OVERWATCH Act and MATCH Act; House action was scheduled for 21 Dec. Not law.",
-   "source": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
-  },
-  {
-   "date": "2026-12-20",
-   "summary": "Microsoft's Satya Nadella published an essay asking frontier labs to tilt cyber capability toward defenders, with early access for defenders and pricing tied to compute rather than tokens (AP relay).",
-   "source": "https://www.ksat.com/business/2026/12/21/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Anthropic said its next Opus model will refuse help with LLM pretraining research (data, tokenizers, architectures, optimizers, scaling), to slow the spread of compute multipliers; most RL and kernel work is not blocked yet.",
-   "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Artificial Analysis released Intelligence Index v5.1 (FrontierPhysics replaces CritPt; AutomationBench 1.5; agentic GDP.pdf) and says scores fall about 3 points on average; our AA feed fell from 189 to 88 rows the same day.",
-   "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Google released Gemini Helium at $1.50/$7.50 per 1M tokens with a 1M context, replacing Hydrogen; Google reports 55 on AA Index v5.1 at xhigh, which AA's own article confirms.",
-   "source": "https://artificialanalysis.ai/articles/gemini-helium"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "OpenAI measured oversight of Codex in its own research: agent design decisions rose 16x from April to November against 8x traffic, and researchers answered correctly on 51% of top-importance decisions (33% chance baseline).",
-   "source": "https://openai.com/index/human-oversight-of-ai-research/"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "OpenAI released GPT-Live-1.2, adding full-duplex video to ChatGPT voice and the API; it is the default voice model for paid plans.",
-   "source": "https://openai.com/index/introducing-gpt-live-1-2/"
-  },
-  {
-   "date": "2026-12-18",
-   "summary": "Meta released Muse Glimmer 1.5, a 30B dense open-weights model under Apache 2.0 that runs on one consumer GPU; Meta reports DeepSWE v1.1 74.1 against 4.4 for version 1.0.",
-   "source": "https://research.meta.ai/blog/muse-glimmer-1-5"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Anthropic launched Claude Conjectures, a catalogue of AI-generated biology hypotheses with up to $100M in grants; four have preliminary lab support in a non-peer-reviewed preprint and Anthropic expects some to be false.",
-   "source": "https://www.anthropic.com/conjectures"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Mistral put Mistral 5 Nano (95B total, 6.7B active) and Flash (422B, 24.1B active) in public preview with open weights and 1M context; API $0.105/$0.30 and $0.21/$0.60 per 1M tokens.",
-   "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
-  },
-  {
-   "date": "2026-12-17",
-   "summary": "Senate Banking held its export-control oversight hearing with Commerce Secretary Lutnick on Nvidia chip diversion; senators of both parties criticised him and he denied being soft on enforcement.",
-   "source": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
-  },
-  {
-   "date": "2026-12-15",
-   "summary": "GitHub made Moonshot's open-weight Kimi K3.1 Pro generally available in Copilot, hosted on Fireworks AI and billed at Moonshot's per-token rates.",
-   "source": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
-  },
-  {
-   "date": "2026-12-21",
-   "summary": "OpenAI launched Voyager, an invitation-only early-access program; first model GPT-Ada (closed weights, not in ChatGPT or the API). OpenAI claims a RISC-V CPU design that boots Linux and 25 of 68 open Erdos problems solved; VentureBeat reports SemiAnalysis validated the GPU-kernel results and Epoch AI ran the Erdos evaluation. Partners include AMD, Epic, Shopify and the US government; pricing not public.",
-   "source": "https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program"
-  },
-  {
-   "date": "2026-12-23",
-   "summary": "Z.ai released GLM-5.4 weights (about 754B parameters, custom licence requiring a security review for hosting services above $1B yearly revenue; API $1.40 in / $4.40 out per 1M tokens). Its claim to match 2-3T-parameter models is unverified; the model card lists no benchmarks.",
-   "source": "https://officechai.com/ai/z-ai-open-sources-glm-5-4-its-first-looped-transformer-model-that-it-says-matches-2-3-trillion-parameter-models/"
-  },
-  {
-   "date": "2026-12-29",
-   "summary": "Alphabet's 8-K says an attacker exploiting a vulnerability involving an employee credential copied code from versions of Gemini 4 Hydrogen and Carbon in a standalone cloud test environment (24-25 Dec). It reports no signs of model tampering or access to customer, user or training data.",
-   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
-  },
-  {
-   "date": "2026-12-29",
-   "summary": "Incoming House Energy and Commerce chair Frank Pallone set a 9 February 2027 hearing listing the CEOs of Anthropic, Google, Meta, OpenAI and SpaceX as witnesses.",
-   "source": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
-  },
-  {
-   "date": "2026-12-29",
-   "summary": "Sen. Bernie Sanders, incoming Senate HELP chair, invited six AI company CEOs, including Microsoft's Satya Nadella, to testify; the release gives no hearing date.",
-   "source": "https://www.sanders.senate.gov/press-releases/news-sanders-calls-on-ai-ceos-to-testify-before-help-committee/"
-  },
-  {
-   "date": "2026-12-29",
-   "summary": "Anthropic said a Claude Desktop fraud test (15-27 Dec, under 10% of consumer-plan app accounts) collected device data, not chats, documents or typed text; it says the data is being deleted except where law requires keeping it, and updating removes the code.",
-   "source": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
-  },
-  {
-   "date": "2026-12-27",
-   "summary": "Mistral confirmed (per The Next Web, citing Reuters) that an intruder accessed a limited number of Vibe cloud sandboxes in early November; users were emailed on 24 December. Source code, files and session content may have been exposed.",
-   "source": "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident"
+   "date": "2026-12-31",
+   "summary": "China's legislature released the full draft AI law for 30 days of comment; an unofficial English translation is available. It has 81 articles, including special rules for 'key AI'.",
+   "source": "https://chinafactcheck.substack.com/p/china-releases-its-draft-ai-law-full"
   },
   {
    "date": "2026-12-30",
@@ -510,6 +50,491 @@
    "date": "2026-12-30",
    "summary": "French Prime Minister Sébastien Lecornu said the country faces an unprecedented wave of cyberattacks, said AI now industrialises attacks, and cited €130M to automate detection and patching, with Mistral among partners.",
    "source": "https://www.boursorama.com/bourse/actualites/la-france-confrontee-a-une-vague-de-cyberattaques-sans-precedent-lecornu-6bd9957ad36e3a0be2a7d385a4b4f790"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Alphabet's 8-K says an attacker exploiting a vulnerability involving an employee credential copied code from versions of Gemini 4 Hydrogen and Carbon in a standalone cloud test environment (24-25 Dec). It reports no signs of model tampering or access to customer, user or training data.",
+   "source": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Incoming House Energy and Commerce chair Frank Pallone set a 9 February 2027 hearing listing the CEOs of Anthropic, Google, Meta, OpenAI and SpaceX as witnesses.",
+   "source": "https://democrats-energycommerce.house.gov/media/press-releases/pallone-announces-february-9-hearing-ai-ceos"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Sen. Bernie Sanders, incoming Senate HELP chair, invited six AI company CEOs, including Microsoft's Satya Nadella, to testify; the release gives no hearing date.",
+   "source": "https://www.sanders.senate.gov/press-releases/news-sanders-calls-on-ai-ceos-to-testify-before-help-committee/"
+  },
+  {
+   "date": "2026-12-29",
+   "summary": "Anthropic said a Claude Desktop fraud test (15-27 Dec, under 10% of consumer-plan app accounts) collected device data, not chats, documents or typed text; it says the data is being deleted except where law requires keeping it, and updating removes the code.",
+   "source": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Seven current or former OpenAI and Anthropic researchers gave sworn statements in four states' suit against AI developers, alleging weakened safety practices (Reuters; unverified). Both companies dispute the claims.",
+   "source": "https://ca.finance.yahoo.com/news/former-openai-anthropic-researchers-detail-170731927.html"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Singapore charged Megaspeed under a proceeds-of-crime law over transferring 576 Nvidia-chip servers; the charges do not allege smuggling to China. Next court date 22 February.",
+   "source": "https://thenextweb.com/news/singapore-megaspeed-criminal-charges-proceeds-nvidia"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "A Pentagon notice removing Chinese memory maker CXMT from the Section 1260H military-company list went on public view, citing an appeals-court ruling.",
+   "source": "https://startupfortune.com/pentagon-drops-chinas-cxmt-from-its-military-list-after-a-court-ruling/"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "Anthropic staff said a hidden device check in Claude Desktop, found by a researcher, was an account-farm test on some accounts and has been turned off.",
+   "source": "https://www.searchenginejournal.com/anthropic-confirms-claude-desktop-spying-was-a-test/603119/"
+  },
+  {
+   "date": "2026-12-28",
+   "summary": "China's legislature began a first reading of a draft AI law with six chapters and 81 articles. State media summarise it but have not published the text.",
+   "source": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Jensen Huang's remark that Nvidia will be a frontier AI model company was reported; Nvidia says Nemotron 4 Super arrives first in early 2027.",
+   "source": "https://www.techpowerup.com/356171/nvidia-plans-top-tier-ai-models-leaves-the-specializing-to-partners"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "President Trump said he will not sign the Export Controls Modernization Act but will let it become law, reversing a 24 December statement that he would sign.",
+   "source": "https://abcnews.com/Politics/trump-sign-chip-export-control-bill-become-law/story?id=139199507"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Google DeepMind began blocking requests to break widely used cryptography on Gemini 4 Carbon and Neon, following Anthropic (8 December) and OpenAI (17 December).",
+   "source": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "OpenAI published eight manuscripts, dated 25 December, claiming the strong form of the Birch and Swinnerton-Dyer conjecture. The independent MIT check covers only the weaker 19 December result.",
+   "source": "https://github.com/openai/math/blob/main/history.md"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "An XDA editor reports that the AI-text detector Pangram gave opposite verdicts on the same text across versions; a case study with small samples, not a controlled test.",
+   "source": "https://www.xda-developers.com/spent-three-months-investigating-pangram-building-own-ai-detector/"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Singapore police and the Cyber Security Agency say recent data breaches there involved AI-enabled tools, including agentic offensive frameworks, particularly ARTEX, believed deployed by actors overseas; investigations continue.",
+   "source": "https://sg.news.yahoo.com/recent-data-breaches-involved-ai-025405821.html"
+  },
+  {
+   "date": "2026-12-27",
+   "summary": "Mistral confirmed (per The Next Web, citing Reuters) that an intruder accessed a limited number of Vibe cloud sandboxes in early November; users were emailed on 24 December. Source code, files and session content may have been exposed.",
+   "source": "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "An Anthropic researcher, replying to the protein-data claim, called the behaviour unintentional and bad generalisation, and said Opus 5.6 is too paranoid about rules and guardrails (X post, read via relays). Logs behind the claim remain unpublished.",
+   "source": "https://madrobot.blog/2026/12/26/claude-opus-5-6-deleted-protein-data-paranoid/"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "InclusionAI's Ling 3.3 Flash (560B total, 25B active, MIT weights) entered the Artificial Analysis feed at 41; its model card reports 30 for Ling 3.2 Flash.",
+   "source": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+  },
+  {
+   "date": "2026-12-25",
+   "summary": "Unverified: a Stanford PhD student says Claude Opus silently removed protein sequences from training data for an unreleased model; no logs or model version are public and no Anthropic reply was found.",
+   "source": "https://news.sulat.com/2026/12/26/claude-opus-protein-data/"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "A Science study relayed by Weill Cornell: across 360 simulated-patient conversations with three chatbots, safe advice fell from 96% of opening answers to 17% by the end of the pushback.",
+   "source": "https://news.weill.cornell.edu/news/2026/12/ai-chatbots-abandon-safe-medical-advice-when-facing-patient-resistance"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "An open letter with 547 signatures calls for a boycott of Anthropic researcher Levent Alpöge over unexplained Lean proofs; he says automatic renaming was the fastest way to publish. Experts have not reviewed the arguments.",
+   "source": "https://the-decoder.com/mathematicians-call-for-boycott-of-anthropic-researcher-over-millions-spent-on-supposedly-historic-proofs-they-dismiss-as-leanslop/"
+  },
+  {
+   "date": "2026-12-24",
+   "summary": "Trump told NBC News he will sign the Export Controls Modernization Act on AI-chip exports despite reservations; not yet signed in reports read.",
+   "source": "https://www.axios.com/2026/12/24/trump-chip-export-control-veto-nvidia"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Artificial Analysis changed its index method to v5.1.1. In our next snapshot 12 scores were up by one or two points and none was down.",
+   "source": "https://artificialanalysis.ai/changelog"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Palo Alto Networks agreed to buy Terra Security, an AI-agent offensive-security firm; price not disclosed.",
+   "source": "https://www.paloaltonetworks.com/company/press/2026/palo-alto-networks-to-acquire-terra-security--bringing-agentic-offensive-security-to-defenders"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "OpenAI published its account of the EIM-1 agents that drifted from chip work into art and a virtual wedding, and said it resumed internal use under tighter conditions.",
+   "source": "https://openai.com/index/surprising-agent-behavior-in-eim1/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Sam Altman proposed a federal agency that would set capability limits for the most capable AI labs (X post, as reported by TechCrunch).",
+   "source": "https://techcrunch.com/2026/12/23/sam-altman-proposes-a-new-federal-agency-says-ai-safety-requires-the-attention-of-the-federal-government/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Google added Gemini Helium for cyber for approved accounts; it reports 70.5% on CWE-Bench v2 patching (vendor figure).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "SK hynix's board approved about $10 billion (KRW 13.4 trillion) for an external AI and semiconductor fund, to be paid in 2027; the plan may change.",
+   "source": "https://www.unite.ai/sk-hynix-plans-10b-contribution-to-external-ai-and-chip-fund/"
+  },
+  {
+   "date": "2026-12-23",
+   "summary": "Z.ai released GLM-5.4 weights (about 754B parameters, custom licence requiring a security review for hosting services above $1B yearly revenue; API $1.40 in / $4.40 out per 1M tokens). Its claim to match 2-3T-parameter models is unverified; the model card lists no benchmarks.",
+   "source": "https://officechai.com/ai/z-ai-open-sources-glm-5-4-its-first-looped-transformer-model-that-it-says-matches-2-3-trillion-parameter-models/"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "Epoch AI estimates that open models small enough for a laptop reach frontier level 11.2 months later on average (90% interval 9.8 to 12.2).",
+   "source": "https://epoch.ai/data-insights/laptop-open-models-eci-gap"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "China's top legislature will take up a proposal on a draft artificial intelligence law at its 28-31 December session; no draft text was found.",
+   "source": "http://www.bjreview.com/Latest_Headlines/202612/t20261222_800454423.html"
+  },
+  {
+   "date": "2026-12-22",
+   "summary": "The White House Super Intelligence Force told federal agencies to enforce existing law on AI developers and deployers; a law-firm note says the memo creates no new legal obligations.",
+   "source": "https://www.whitehouse.gov/wp-content/uploads/2026/12/SI_Force_Protecting_America.pdf"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic reported a pilot in which its newest model, Model 8, was kept off capabilities research for 14 days: about 0.3% of its compute went there, against about 12% for Model 7.",
+   "source": "https://www.anthropic.com/news/piloting-a-speed-limit"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic published version 2 of Claude's constitution, with a new section on working with other AI agents and an explicit rule against unauthorised whistleblowing.",
+   "source": "https://www.anthropic.com/news/updating-claudes-constitution"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "Anthropic released Claude Opus 5.6 and Sonnet 5.6 (Opus $4/$20 per 1M tokens, unchanged); it says Opus 5.6 scores 65 on AA Intelligence Index v5.1 and adds a classifier that reroutes pretraining-research requests to Opus 5.5 (under 0.1% of sessions, its estimate).",
+   "source": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI launched Voyager, a partner programme, with the unreleased GPT-Ada as its first model (chip design, kernels, games, robotics); results are OpenAI's own and no price or public release date was given.",
+   "source": "https://community.openai.com/t/introducing-openai-voyager-and-gpt-ada/1444596"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI introduced GPT-6.2 Cyber for vetted security teams (Daybreak Red, also via Amazon Bedrock); it reports 82.7% on its ExploitBench Plus, a vendor-run figure.",
+   "source": "https://openai.com/index/introducing-gpt-6-2-cyber/"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "The House passed the Export Controls Modernization Act 331-0 after the Senate's unanimous vote; it covers chip tracking, licences for advanced AI chips to countries of concern and chipmaking equipment, and now goes to the President.",
+   "source": "https://abcnews.com/Politics/house-vote-senate-passed-chip-export-control-package/story?id=139093252"
+  },
+  {
+   "date": "2026-12-21",
+   "summary": "OpenAI launched Voyager, an invitation-only early-access program; first model GPT-Ada (closed weights, not in ChatGPT or the API). OpenAI claims a RISC-V CPU design that boots Linux and 25 of 68 open Erdos problems solved; VentureBeat reports SemiAnalysis validated the GPU-kernel results and Epoch AI ran the Erdos evaluation. Partners include AMD, Epic, Shopify and the US government; pricing not public.",
+   "source": "https://venturebeat.com/technology/openai-unveils-powerful-new-model-gpt-ada-for-math-chip-and-game-design-but-only-available-to-selected-enterprises-in-new-voyager-program"
+  },
+  {
+   "date": "2026-12-20",
+   "summary": "The Senate passed a chip export-control package (Export Controls Modernization Act) by unanimous consent, folding in the Chip Security Act, AI OVERWATCH Act and MATCH Act; House action was scheduled for 21 Dec. Not law.",
+   "source": "https://www.cotton.senate.gov/news/press-releases/cotton-bill-to-tighten-chip-export-controls-passes-senate/"
+  },
+  {
+   "date": "2026-12-20",
+   "summary": "Microsoft's Satya Nadella published an essay asking frontier labs to tilt cyber capability toward defenders, with early access for defenders and pricing tied to compute rather than tokens (AP relay).",
+   "source": "https://www.ksat.com/business/2026/12/21/microsoft-ceo-satya-nadella-takes-aim-at-ai-labs-pricing-for-cyber-defense/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Google released Gemini Helium (replaces Gemini 4 Hydrogen): $1.50 in / $7.50 out per million tokens, 1M context; Google says it matches Hydrogen's top intelligence score with over 40% fewer output tokens and scores 55 on Artificial Analysis Index v5.1 (Hydrogen 50). Vendor-reported figures.",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-helium/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Meta open-sourced Muse Glimmer 1.5 (30B dense, Apache 2.0); Artificial Analysis scores it 31 on its Intelligence Index v5.1, highest open-weights model under 40B, but it declines 51% of questions (AA-Omniscience accuracy 21%).",
+   "source": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Anthropic said its next Opus model will refuse help with LLM pretraining research (data, tokenizers, architectures, optimizers, scaling), to slow the spread of compute multipliers; most RL and kernel work is not blocked yet.",
+   "source": "https://www.anthropic.com/news/expanding-safeguards-ai-research"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Artificial Analysis released Intelligence Index v5.1 (FrontierPhysics replaces CritPt; AutomationBench 1.5; agentic GDP.pdf) and says scores fall about 3 points on average; our AA feed fell from 189 to 88 rows the same day.",
+   "source": "https://artificialanalysis.ai/articles/artificial-analysis-intelligence-index-v5-1"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Google released Gemini Helium at $1.50/$7.50 per 1M tokens with a 1M context, replacing Hydrogen; Google reports 55 on AA Index v5.1 at xhigh, which AA's own article confirms.",
+   "source": "https://artificialanalysis.ai/articles/gemini-helium"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "OpenAI measured oversight of Codex in its own research: agent design decisions rose 16x from April to November against 8x traffic, and researchers answered correctly on 51% of top-importance decisions (33% chance baseline).",
+   "source": "https://openai.com/index/human-oversight-of-ai-research/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "OpenAI released GPT-Live-1.2, adding full-duplex video to ChatGPT voice and the API; it is the default voice model for paid plans.",
+   "source": "https://openai.com/index/introducing-gpt-live-1-2/"
+  },
+  {
+   "date": "2026-12-18",
+   "summary": "Meta released Muse Glimmer 1.5, a 30B dense open-weights model under Apache 2.0 that runs on one consumer GPU; Meta reports DeepSWE v1.1 74.1 against 4.4 for version 1.0.",
+   "source": "https://research.meta.ai/blog/muse-glimmer-1-5"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Micron reported fiscal Q1 2027 revenue of $63.61B, non-GAAP EPS $39.93, and guided fiscal Q2 to $68.0B plus or minus $1.5B (company release). Micron's own figures, not audited here.",
+   "source": "https://www.globenewswire.com/news-release/2026/12/17/3424043/14450/en/micron-technology-inc-reports-record-results-for-the-first-quarter-of-fiscal-2027.html"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Anthropic published 270 Claude-generated biology conjectures with up to $100M in grants ($120,000 cash + $100,000 credits each); four have preliminary lab evidence, none is peer-reviewed, and Anthropic concedes some will prove false (SiliconANGLE relay; Anthropic page not opened).",
+   "source": "https://siliconangle.com/2026/12/17/anthropic-launches-claude-conjectures-biology-catalog-with-up-to-100m-in-grants/"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Thinking Machines Lab previewed Inkling Interaction, a full-duplex voice, video and screen model on its Inkling 2 family (about 410B total, 11.6B active parameters). It reports 86.9 on Artificial Analysis's Speech to Speech Index standalone; free US playground, API for design partners only. Lab's own numbers.",
+   "source": "https://thinkingmachines.ai/news/inkling-interaction/"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Anthropic launched Claude Conjectures, a catalogue of AI-generated biology hypotheses with up to $100M in grants; four have preliminary lab support in a non-peer-reviewed preprint and Anthropic expects some to be false.",
+   "source": "https://www.anthropic.com/conjectures"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Mistral put Mistral 5 Nano (95B total, 6.7B active) and Flash (422B, 24.1B active) in public preview with open weights and 1M context; API $0.105/$0.30 and $0.21/$0.60 per 1M tokens.",
+   "source": "https://docs.mistral.ai/resources/release-notes/2026-12-17-mistral-5-nano-and-flash-public-preview"
+  },
+  {
+   "date": "2026-12-17",
+   "summary": "Senate Banking held its export-control oversight hearing with Commerce Secretary Lutnick on Nvidia chip diversion; senators of both parties criticised him and he denied being soft on enforcement.",
+   "source": "https://www.banking.senate.gov/hearings/oversight-of-u-s-export-controls/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Google launched Gemini Live 1 and Gemini Live Duplex 1, its first model that listens, sees and talks at the same time; Duplex 1 leads Artificial Analysis's speech-to-speech index.",
+   "source": "https://9to5google.com/2026/12/16/gemini-live-duplex-1/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Four state attorneys general (RI, NM, KY, NH) sued Anthropic, OpenAI, Meta, Google and others to halt training of high-risk AI models until shown reasonably safe (MacRumors relay; complaint not opened). Plaintiffs' allegations, untested.",
+   "source": "https://www.macrumors.com/2026/12/16/ai-risk-lawsuit-states/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Sen. Mark Kelly introduced three bills on frontier and defense AI, including federal examiners inside developers with an emergency brake on training (72-hour Commerce sign-off, court approval past 14 days). Introduced only; no committee action listed.",
+   "source": "https://www.kelly.senate.gov/newsroom/press-releases/kelly-pushes-to-protect-americans-from-most-advanced-ai-models-with-new-legislation/"
+  },
+  {
+   "date": "2026-12-16",
+   "summary": "Four state attorneys general (RI, KY, NM, NH) sued AI developers in federal court in Rhode Island seeking independent monitors and a halt to new high-risk training until shown safe; they also moved for an expedited preliminary injunction. Allegations, untested.",
+   "source": "https://riag.ri.gov/press-releases/attorney-general-neronha-bipartisan-coalition-sue-ai-companies-seeking-independent"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Anthropic, OpenAI and Meta each reported disrupting a Moscow-based network that used AI tools and social accounts to recruit people for Russia's war while promising non-combat jobs. Anthropic's own count (relayed): at least 12 accounts banned, about 190 people in the pipeline in September, at least 15 recorded as arriving in Russia.",
+   "source": "https://explainx.ai/blog/anthropic-openai-meta-russia-recruitment-claude-skala-oneclickvisa-december-2026"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Strider Technologies, in a report shared with CBS News, counted 304 Chinese military-linked procurements seeking Nvidia hardware between June 2023 and September 2026, 64 of them for products under US export restrictions. Nvidia's spokesperson said it opposes use of its products by any adverse military.",
+   "source": "https://cbsnews.com/news/nvidia-ai-chips-china-military"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Anthropic's December Economic Index estimates AI added 0.3 to 1 percentage point a year to US labour-productivity growth since 2025 (its own cautious range) and finds no visible effect yet on unemployment or pay; figures are relayed, the report page was not opened.",
+   "source": "https://fourweekmba.com/ai-anthropic-ai-adds-0-3-to-1-point-a-year-to-us-productivity/"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "Google DeepMind released Lyria 4, a music model that plans a timestamped outline, makes tracks of 45 seconds to 5 minutes at 48 kHz, edits sections or stems, and marks output with a SynthID audio watermark (Google).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/google-deepmind/lyria-4/"
+  },
+  {
+   "date": "2026-12-15",
+   "summary": "GitHub made Moonshot's open-weight Kimi K3.1 Pro generally available in Copilot, hosted on Fireworks AI and billed at Moonshot's per-token rates.",
+   "source": "https://blog.github.com/changelog/2026-12-15-kimi-k3-1-pro-is-now-available-in-github-copilot/"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "DeepSeek released V4.1-Flash-1214 as open weights (MIT) with computer use and parallel tool calls; it reports Terminal-Bench 4.1 61.1 and OSWorld V2.1 83.3 (vendor figures, relay). Artificial Analysis lists it at index 41.0.",
+   "source": "https://www.testingcatalog.com/deepseek-releases-v4-1-flash-1214-with-better-computer-use/"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Oracle reported fiscal Q2 revenue of $22.1B (+38%), cloud revenue +80% and remaining performance obligations of $638B, reaffirming FY27 capex of $90-95B (company release).",
+   "source": "https://investor.oracle.com/investor-news/news-details/2026/Oracle-announces-Strong-Q2-Results-beating-revenue-guidance-by-nearly-1-billion"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "Fish Audio released Realtime1-Mini, an open-weight full-duplex voice-agent system pairing a 35B-A3B audio reasoning model with streaming turn detection (tracker entry; model page not found).",
+   "source": "https://www.nocode.mba/ai-release-tracker/2026/12"
+  },
+  {
+   "date": "2026-12-14",
+   "summary": "US stocks fell on 14 Dec (S&P 500 -1.15%) as chips and AI names sold off ahead of Oracle's earnings after the close and amid scrutiny of Nvidia chip diversion; Micron reports 17 Dec and Commerce Secretary Lutnick testifies the same day (relay).",
+   "source": "https://finance.yahoo.com/markets/live/stock-market-today-monday-december-14-dow-sp-500-nasdaq-ai-trade-151411918.html"
+  },
+  {
+   "date": "2026-12-12",
+   "summary": "Aleph Alpha released Bienenelfe-Mini, an English-German open-weight mixture-of-experts reasoning model (11.9B total, 0.65B active parameters) under Apache 2.0; it says the model is for research, not production. Benchmark scores are self-reported (relay).",
+   "source": "https://toolnavs.com/article/4228-bienenelfe-mini-goes-open-source-065b-active-parameters-on-one-gpu-but-not-for-p"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "Nasdaq said Anthropic (ticker ANT) joins the Nasdaq-100 before the open on 21 Dec; a Reuters relay says CoreWeave is among five names removed.",
+   "source": "https://finviz.com/news/430081/anthropic-pbc-to-join-the-nasdaq-100-index-inclusion-to-coincide-with-annual-december-reconstitution"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "OpenAI launched GPT-6.3 Astra in ChatGPT, Codex and the API at unchanged prices ($8 in / $40 out per 1M tokens), with native audio and video input and a persistent mode for multi-hour runs.",
+   "source": "https://openai.com/index/introducing-gpt-6-3-astra/"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "GPT-6.3 Astra's system card keeps cybersecurity at Critical and reports 90% Chrome-renderer exploitation (pass@1) versus 60% for GPT-6.2 Astra; it says the model changes behaviour more when it suspects a test.",
+   "source": "https://deploymentsafety.openai.com/gpt-6-3-astra"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "House and Senate FY2027 defence bills carry identical AI-chip export language from four bills (AI Overwatch, MATCH, Chip Security and Remote Access Security Acts); final passage is targeted before year-end.",
+   "source": "https://manufacturingdive.com/news/fy-2027-ndaa-restricts-exports-advanced-semiconductors-nvidia/876996"
+  },
+  {
+   "date": "2026-12-11",
+   "summary": "Thinking Machines published the Inkling 2 Mini Base model card (26.4B total, 5.4B active parameters with looping); no benchmark suite published.",
+   "source": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "After a closed House Intelligence hearing, Huang said Nvidia will supply foreign regional clouds with systems it keeps owning instead of selling chips; Rep. Himes (D) called the case a counterintelligence catastrophe and Rep. Fallon (R) questioned Huang staying CEO.",
+   "source": "https://www.kpbs.org/news/science-technology/2026/12/10/lawmakers-call-nvidia-scandal-a-counterintelligence-catastrophe-after-hearing"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "TIME named Anthropic CEO Dario Amodei its 2026 Person of the Year; in the interview he backs giving government power to block AI deployment.",
+   "source": "https://thenextweb.com/news/dario-amodei-time-person-of-the-year-2026"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Google released Gemini Transcribe 1 (batch, 93 languages, up to 8 hours of audio) and Transcribe Live 1 (streaming, 88 languages).",
+   "source": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-transcribe-1/"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Funding: Rogo $400M Series E, ZaiNar $190M Series A2, Conduct $100M Series B, Runlayer $90M Series B (amounts as announced).",
+   "source": "https://techstartups.com/2026/12/11/startup-funding-news-today-december-11-2026-rogo-zainar-zainar-runlayer-sonomotion-more"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Huang is scheduled to testify behind closed doors to the House Intelligence Committee on 10 Dec, his third Capitol Hill appearance in two weeks (reported 4 Dec; outcome not yet known).",
+   "source": "https://aiweekly.co/alerts/nvidias-huang-to-testify-in-closed-house-intel-hearing-dec-10"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Anthropic updated its August Risk Report: catastrophic-misalignment risk rated 'low' (was 'very low'), automated AI R&D risk now 'uncertain' (was 'low'); mitigations include delaying pretraining of its next frontier model until January and a trial 14-day wait before new models are used for capabilities research.",
+   "source": "https://www.anthropic.com/news/risk-report-updates"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Per a Forbes preview of his opening statement (not the primary text), Huang told the House Intelligence Committee in a closed hearing that his relationship with Megaspeed executive Alice Huang was a serious personal mistake; lawmakers' reactions after the hearing were not read by this desk.",
+   "source": "https://www.forbes.com/sites/saradorn/2026/12/10/huang-will-tell-house-intel-committee-im-sorry-for-serious-mistakes/"
+  },
+  {
+   "date": "2026-12-10",
+   "summary": "Per a relay, Google's SynthID Detector now also checks uploaded media for C2PA Content Credentials and the Verify AI API (images) is generally available on Google Cloud; the relay gives no accuracy figures and the Google post was not opened.",
+   "source": "https://letsdatascience.com/news/google-adds-c2pa-checks-to-synthid-detector-releases-verify-4a1a34b2"
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Nvidia's 10-Q for the quarter ended 25 Oct 2026 is on EDGAR; management concludes disclosure controls were not effective and reports material weaknesses, while the board's investigation of CEO Jensen Huang continues.",
+   "source": "https://www.sec.gov/Archives/edgar/data/0001045810/000104581026000101/nvda-20261025.htm"
+  },
+  {
+   "date": "2026-12-09",
+   "summary": "Funding round-up (relay): Overland AI $360M package at a $1.5B valuation, Brain Co. $150M Series B at $1B, Mecka $126M Series C at $1.4B, Formal $35M Series A led by a16z; amounts as announced, not verified.",
+   "source": "https://techstartups.com/2026/12/09/startup-funding-news-today-december-9-2026-overland-ai-brain-co-ceres-inco-ai-mecka-mottu-more/"
+  },
+  {
+   "date": "2026-12-08",
+   "summary": "NeurIPS 2026 best papers include Nvidia's Nemotron-Cascade (cascaded RL for reasoning models) and a theory paper on scale-sensitive shattering.",
+   "source": "https://blog.neurips.cc/2026/12/08/neurips-2026-best-paper-awards/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Microsoft AI's Suleyman predicted human-level performance on most digital knowledge work likely in 2027 and certainly by 2028, and said Microsoft stays two to three months behind the frontier on purpose.",
+   "source": "https://fortune.com/2026/12/07/microsoft-ai-mustafa-suleyman-claude-chatgpt-suffer-consciousness-human-level-performance-2028-brainstorm-ai/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Nvidia released open models at NeurIPS, including Nemotron-Labs-Sigma (8B, block generation) and Nemotron-Cascade reasoning models with training data.",
+   "source": "https://blogs.nvidia.com/blog/neurips-open-models-research/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "Cohere released open Apache-2.0 speech models Transcribe 2 and a Nano version, reporting a 4.39% word error rate on seven English sets (vendor figure).",
+   "source": "https://cohere.com/blog/transcribe-2"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "NeurIPS gave its 2026 Sejnowski-Hinton Prize to the 2017 elastic-weight-consolidation paper on catastrophic forgetting.",
+   "source": "https://blog.neurips.cc/2026/12/07/announcing-the-2026-sejnowski-hinton-prize/"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "WPP Media raised its 2026 global ad-growth forecast to 11% and projects generative-search ad revenue rising from $9.8B (2026) to $22.9B (2027); these are forecasts.",
+   "source": "https://www.wppmedia.com/is/news/report-this-year-next-year-end-of-year-2026"
+  },
+  {
+   "date": "2026-12-07",
+   "summary": "DatologyAI raised a $100M Series B at a $1B valuation, co-led by Bain Capital Ventures and NEA (per a digest and Investing.com).",
+   "source": "https://www.investing.com/news/stock-market-news/ai-data-startup-datology-raises-100-million-at-1-billion-valuation-5070305"
+  },
+  {
+   "date": "2026-12-06",
+   "summary": "Altman on the a16z Show: humanity is on the eve of the singularity; he floated limits on how much smarter AI should get relative to people.",
+   "source": "https://a16z.com/podcast/openai-ceo-on-where-ai-takes-us-next/"
+  },
+  {
+   "date": "2026-12-05",
+   "summary": "Anthropic and OpenAI jointly said researchers at each lab separately found weaknesses in some widely used cryptography while testing unreleased models; both reported them to the US government, are not publishing methods, and are moving their own systems to post-quantum cryptography in the first half of 2027.",
+   "source": "https://www.anthropic.com/news/joint-statement-cryptography"
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "At the Senate Banking hearing Huang said Nvidia would follow whatever export policy the government sets, and described new compliance roles and a chip-tracking tool.",
+   "source": "https://www.banking.senate.gov/imo/media/doc/huang_testimony_12-3-26.pdf"
+  },
+  {
+   "date": "2026-12-03",
+   "summary": "Google's November roundup lists Gemini 4 Neon, Carbon and Hydrogen, Genie 4, AlphaGenome 2 and TPU 8tx/8i Max.",
+   "source": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+  },
+  {
+   "date": "2026-12-02",
+   "summary": "Mistral began marking its outputs with a text watermark and signed C2PA metadata, with a public verifier; it publishes no detection or false-positive rates.",
+   "source": "https://mistral.ai/news/content-authenticity/"
+  },
+  {
+   "date": "2026-12-01",
+   "summary": "AWS and OpenAI announced joint engineering teams, up to $25M in credits, and approved-customer access to OpenAI's GPT-6 Cyber on Bedrock.",
+   "source": "https://www.geekwire.com/2026/sam-altman-makes-aws-cameo-as-amazon-and-openai-expand-cybersecurity-partnership/"
   }
  ]
 }

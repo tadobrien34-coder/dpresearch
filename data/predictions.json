@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "predictions": [
   {
    "id": "ai-2026-12-14-01",
@@ -53,7 +53,9 @@
    "resolve_by": "2026-12-31",
    "criterion": "openai/gpt-6.3-astra row in the newest data/raw/api_prices snapshot on or before 2026-12-31.",
    "basis": "OpenAI kept GPT-6.2 prices at launch; judgement.",
-   "status": "open"
+   "status": "wrong",
+   "resolved": "2027-01-01",
+   "resolution_note": "data/raw/api_prices/2026-12-31/openrouter.json lists openai/gpt-6.3-astra at $8 in / $40 out, unchanged."
   },
   {
    "id": "ai-2026-12-21-01",
@@ -83,7 +85,9 @@
    "resolve_by": "2026-12-31",
    "criterion": "A row whose model name contains 'Grok 4.8' in any data/raw/leaderboards/<date>/{artificial_analysis,lmarena}.json dated on or before 2026-12-31.",
    "basis": "Musk wrote around 17 Dec that Grok 4.8 'releases next week' (relay); leaderboard listing usually lags release by days. Judgement.",
-   "status": "open"
+   "status": "wrong",
+   "resolved": "2027-01-01",
+   "resolution_note": "No row containing 'Grok 4.8' in any leaderboard snapshot dated 2026-12-09 to 2026-12-31. The model was released as Grok 5 on 31 December."
   },
   {
    "id": "ai-2026-12-21-04",
@@ -105,7 +109,9 @@
    "resolve_by": "2026-12-31",
    "criterion": "moonshotai/kimi-k3 row in the newest data/raw/api_prices snapshot on or before 2026-12-31.",
    "basis": "The price moved to $1.50/$7.50 between 9 and 13 Dec and back by 20 Dec; cause not published. Judgement.",
-   "status": "open"
+   "status": "wrong",
+   "resolved": "2027-01-01",
+   "resolution_note": "data/raw/api_prices/2026-12-31/openrouter.json lists moonshotai/kimi-k3 at $0.192 in / $15.90 out, unchanged."
   },
   {
    "id": "ai-2026-12-28-01",
@@ -155,6 +161,116 @@
    "resolve_by": "2027-01-15",
    "criterion": "scripts/weekly_decomposition.py group 'US closed labs', counted over consecutive snapshots dated 2026-12-27 to 2027-01-15, shows at most 2 changes.",
    "basis": "Two changes in 1,732 model-intervals since 9 Dec, both on one model; new launches could bring cuts. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-02",
+   "made": "2027-01-01",
+   "statement": "A model scores above 65 on the AA index in our file by 2027-01-31.",
+   "probability": 0.35,
+   "resolve_by": "2027-01-31",
+   "criterion": "Maximum aa_intelligence_index in any artificial_analysis.json dated 2027-01-02 to 2027-01-31 exceeds 65 under index v5.1.x; 'wrong' if the index moves to a new main version first.",
+   "basis": "Seven-week gap between the last two records (62 on 9 Nov, 65 on 21 Dec); the trend line alone would say likely, but Anthropic says its next pretraining starts in January at the earliest. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-03",
+   "made": "2027-01-01",
+   "statement": "GPT-6.3 Astra (Max) is first in data/rankings on 2027-01-31 (or the last file before it).",
+   "probability": 0.55,
+   "resolve_by": "2027-01-31",
+   "criterion": "rank 1 in the last data/rankings/2027-01-*.json with method 1.1.0 or a successor.",
+   "basis": "First in 10 of 10 hold-out snapshots under the new method, but a new Arena row for Opus 5.6 at Max or for Grok 5 could pass it. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-04",
+   "made": "2027-01-01",
+   "statement": "GPT-6.3 Astra (Max) still has the highest Arena score in our file on 2027-01-31.",
+   "probability": 0.7,
+   "resolve_by": "2027-01-31",
+   "criterion": "Highest arena_elo in the last lmarena.json dated on or before 2027-01-31.",
+   "basis": "Leads by about 9 points; only four models scored above 1520 at year end. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-05",
+   "made": "2027-01-01",
+   "statement": "On the January snapshots, adding the 14-day carry-forward to shrinkage does not lower the share of single-input rows in the top 20.",
+   "probability": 0.85,
+   "resolve_by": "2027-02-01",
+   "criterion": "scripts/monthly_method_test.py over snapshots 2027-01-01 to 2027-01-31: share for (a)+(b) is not below the share for (a) alone.",
+   "basis": "On the December hold-out it was higher, 0.405 against 0.360. Removal condition in ai_method.json.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-06",
+   "made": "2027-01-01",
+   "statement": "Alphabet or Google says publicly by 2027-01-31 that Gemini model weights were taken in the December intrusion.",
+   "probability": 0.07,
+   "resolve_by": "2027-01-31",
+   "criterion": "A statement on blog.google, deepmind.google, abc.xyz or an SEC filing that weights were copied.",
+   "basis": "Both the 8-K and the blog post speak of code only and do not mention weights. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-07",
+   "made": "2027-01-01",
+   "statement": "China's draft AI law is adopted by 2027-03-31.",
+   "probability": 0.05,
+   "resolve_by": "2027-03-31",
+   "criterion": "Adoption reported by Xinhua or npc.gov.cn.",
+   "basis": "First reading was 28 Dec and comments run to about 30 Jan; Chinese laws normally take two or three readings. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-08",
+   "made": "2027-01-01",
+   "statement": "At least one large frontier developer's critical safety incident report under New York's RAISE Act is made public by 2027-03-31.",
+   "probability": 0.1,
+   "resolve_by": "2027-03-31",
+   "criterion": "A notice on dfs.ny.gov or a company statement naming a report filed under the Act.",
+   "basis": "Reports go to the state within 72 hours; no publication duty was seen on the page read. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-09",
+   "made": "2027-01-01",
+   "statement": "The highest AA score in our file on 2027-03-31 is 68 or lower under index v5.1.x.",
+   "probability": 0.3,
+   "resolve_by": "2027-03-31",
+   "criterion": "Maximum aa_intelligence_index in the last artificial_analysis.json on or before 2027-03-31; 'wrong' if the index has moved to a new main version.",
+   "basis": "Scenario 1 (slowdown). Current best 65. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-10",
+   "made": "2027-01-01",
+   "statement": "The highest AA score in our file on 2027-03-31 is 76 or higher under index v5.1.x.",
+   "probability": 0.1,
+   "resolve_by": "2027-03-31",
+   "criterion": "Same file and rule as ai-2027-01-01-09, threshold 76.",
+   "basis": "Scenario 3 (jump). Record gains since 22 Sep average 3.3 points per 30 days, which points to about 75. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-11",
+   "made": "2027-01-01",
+   "statement": "OpenAI, Anthropic or Google publicly says by 2027-03-31 that it delayed or withheld a named model for safety or security reasons.",
+   "probability": 0.5,
+   "resolve_by": "2027-03-31",
+   "criterion": "A statement on the company's own site or in an SEC filing dated 2027-01-01 to 2027-03-31 that names the model (an internal label counts).",
+   "basis": "All three limited a model in the last quarter of 2026, but most statements did not name a delayed model. Judgement.",
+   "status": "open"
+  },
+  {
+   "id": "ai-2027-01-01-12",
+   "made": "2027-01-01",
+   "statement": "The US Commerce Department publishes a rule on remote access to advanced chips by 2027-03-31.",
+   "probability": 0.35,
+   "resolve_by": "2027-03-31",
+   "criterion": "A rule, interim or proposed, in the Federal Register that cites S. 6088's remote-access section.",
+   "basis": "The bill sets 60 days from enactment; agencies often miss such deadlines. Judgement.",
    "status": "open"
   }
  ]

@@ -1,6 +1,14 @@
 {
- "updated": "2026-12-31T09:57Z",
+ "updated": "2027-01-01T07:10Z",
  "papers": [
+  {
+   "date": "2027-01-01",
+   "tier": "MONTHLY",
+   "title": "AI paper, December 2026 (MONTHLY, 1 January 2027)",
+   "path": "papers/2027-01-01-monthly.md",
+   "words": 12698,
+   "incomplete": false
+  },
   {
    "date": "2026-12-31",
    "tier": "DAILY",

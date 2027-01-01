@@ -1,0 +1,18 @@
+{
+ "updated": "2027-01-01",
+ "note": "Published Pile-test values found in the January 2027 audit. None is used by the estimator: all are older than 182 days, and the nats-per-token rows lack a tokens-per-byte ratio from the same source. Read with the web-fetch tool.",
+ "bits_per_byte": [
+  {"model": "GLM-130B", "bpb": 0.634, "published": "2022-10-05", "source": "https://arxiv.org/pdf/2210.02414", "table": "Table 3"},
+  {"model": "Jurassic-1", "bpb": 0.650, "published": "2022-10-05", "source": "https://arxiv.org/pdf/2210.02414", "table": "Table 3"},
+  {"model": "GPT-3", "bpb": 0.742, "published": "2022-10-05", "source": "https://arxiv.org/pdf/2210.02414", "table": "Table 3"}
+ ],
+ "nats_per_token": {
+  "published": "2023-04-06",
+  "source": "https://arxiv.org/pdf/2304.03208",
+  "table": "Tables 3 and 8",
+  "families": {
+   "Cerebras-GPT": [[2.6e18, 2.608], [1.3e19, 2.349], [6.1e19, 2.181], [2.8e20, 1.997], [1.1e21, 1.834], [6.3e21, 1.704], [2.3e22, 1.572]],
+   "Pythia": [[1.6e20, 2.504], [4.1e20, 2.186], [1.1e21, 1.971], [2.2e21, 1.845], [3.2e21, 1.793], [6.1e21, 1.720], [1.4e22, 1.626], [2.4e22, 1.582]]
+  }
+ }
+}

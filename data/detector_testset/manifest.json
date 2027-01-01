@@ -1,21 +1,198 @@
 {
- "version": 1,
- "description": "Detector test set. AI items are generated with the prompt stated; human items come from sources fetched at run time (not stored here). Nothing in this file is copyrighted third-party media. Rebuilt and extended in MONTHLY runs (data/detector_eval.json change_log).",
- "human_sources": [
+ "version": 2,
+ "built": "2027-01-01",
+ "description": "Detector test set. AI texts written for this file carry their exact prompt; everything else is fetched at run time from an openly licensed public source and never stored here (run.json keeps ids, links, licences and scores). Rebuilt in MONTHLY runs (data/detector_eval.json change_log).",
+ "evaluation_rule": {
+  "written": "2027-01-01, before the run",
+  "primary_statistic": "Genre-stratified AUROC for text: AI and human items are compared only within the same genre, and genres are combined weighted by their number of AI-human pairs. Images: plain AUROC. 95% interval from 1,000 seeded bootstrap resamples within genre and label.",
+  "usable_signal": "A modality counts as carrying a usable signal only if it has at least 30 scored AI and 30 scored human items and the lower end of the primary statistic's 95% interval is above 0.5. Otherwise the page shows UNCERTAIN for every input and says the score carries no usable signal.",
+  "promotion": "The result is promoted to data/detector_eval.json whatever it shows. The score is never flipped, the model and the 0.5 threshold are never changed on this test set, and no item is dropped after its score is seen. Items may be dropped for a wrong label, licence or a visible real person, and every drop is listed.",
+  "secondary": "Reported, not used for the verdict: pooled AUROC, each genre's AUROC, false-positive rate on non-native English, and the AUROC of low perplexity (AI expected lower). The pooled text figure is not comparable with the 2026-12-14 run, which had one genre.",
+  "text_trimming": "Every text, AI and human, is cut to whole sentences of at most 150 words; items under 60 words are skipped."
+ },
+ "fetch_sources": [
   {
    "id": "arxiv_abstracts_2015_2018",
    "modality": "text",
+   "label": "human",
+   "genre": "ml_abstract",
    "kind": "arxiv_api",
    "n": 24,
    "query": "cat:cs.LG OR cat:cs.CL OR cat:cs.CV",
    "date_from": "201501010000",
    "date_to": "201812312359",
-   "seed": 20261214,
+   "seed": 20270101,
    "license": "arXiv metadata (titles, abstracts) is released under CC0 1.0",
-   "why": "written before modern LLMs, same genre as the AI abstracts below",
-   "stored": "id + link + score only, never the text"
+   "link": "https://info.arxiv.org/help/api/tou.html"
+  },
+  {
+   "id": "textsight_wikipedia_pre2022",
+   "modality": "text",
+   "label": "human",
+   "genre": "encyclopedic",
+   "kind": "jsonl",
+   "n": 40,
+   "seed": 20270101,
+   "urls": [
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/423b1768f0827675295fd6dc3cd255ad2f411183/data/human_wikipedia_pre2022.jsonl",
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/main/data/human_wikipedia_pre2022.jsonl"
+   ],
+   "license": "CC BY-SA 4.0",
+   "link": "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026",
+   "why": "Wikipedia revisions dated before 2022-01-01"
+  },
+  {
+   "id": "textsight_pmc_nonanglophone",
+   "modality": "text",
+   "label": "human",
+   "genre": "academic",
+   "kind": "jsonl",
+   "n": 40,
+   "seed": 20270101,
+   "urls": [
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/423b1768f0827675295fd6dc3cd255ad2f411183/data/human_pmc_ccby_nonanglophone.jsonl",
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/main/data/human_pmc_ccby_nonanglophone.jsonl"
+   ],
+   "license": "CC BY 4.0",
+   "link": "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026",
+   "non_native": "proxy",
+   "why": "open-access papers from 2015 to 2021 whose first authors are affiliated in non-Anglophone countries; probably copy-edited, so only a weak stand-in for non-native English"
+  },
+  {
+   "id": "liang_toefl_91",
+   "modality": "text",
+   "label": "human",
+   "genre": "essay",
+   "kind": "json_documents",
+   "n": 40,
+   "seed": 20270101,
+   "urls": [
+    "https://raw.githubusercontent.com/Weixin-Liang/ChatGPT-Detector-Bias/main/Data_and_Results/Human_Data/TOEFL_real_91/data.json"
+   ],
+   "license": "MIT (stated by a badge in the repository README; the repository has no licence file)",
+   "link": "https://github.com/Weixin-Liang/ChatGPT-Detector-Bias",
+   "non_native": "yes",
+   "why": "91 TOEFL essays by non-native writers, collected for Liang et al. 2023 (arXiv 2304.02819)"
+  },
+  {
+   "id": "textsight_ai_2026",
+   "modality": "text",
+   "label": "ai",
+   "kind": "jsonl",
+   "n": 56,
+   "seed": 20270101,
+   "urls": [
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/423b1768f0827675295fd6dc3cd255ad2f411183/data/ai_generated_2026-09-29.jsonl",
+    "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026/resolve/main/data/ai_generated_2026-09-29.jsonl"
+   ],
+   "genre_field": "genre",
+   "genres": [
+    "encyclopedic",
+    "academic"
+   ],
+   "generator_field": "source",
+   "license": "CC BY-SA 4.0",
+   "link": "https://huggingface.co/datasets/textsightai/ai-text-detection-benchmark-2026",
+   "why": "passages by Claude Opus 5, Claude Haiku 4.5, GPT-4.1, gpt-oss-120b and Qwen 3.8 27B, written to match the two human genres above; the publisher sells a detector, whose scores are not used here"
+  },
+  {
+   "id": "commons_midjourney",
+   "label": "ai",
+   "kind": "commons_titles",
+   "n": 40,
+   "generator": "Midjourney (version not stated)",
+   "titles": [
+    "1 Atlantis.png",
+    "1 Zaanse Schans, Amsterdam.png",
+    "2 Atlantis.png",
+    "'Greenwood Estates Vista City' by Midjourney.jpg",
+    "'Night 898' fantasy past city by Midjourney.jpg",
+    "'The Neighbourhood' scifi burough by AI.jpg",
+    "1 Dolphins leaping over the morning mist.jpg",
+    "A scifi city by Midjourney.jpg",
+    "Abandoned windmill field.png",
+    "AI-generated British Railways Steam Circa 1950's.jpg",
+    "AI-generated Steam Train in London Station.jpg",
+    "Alps - Flickr - Magdalena Roeseler.jpg",
+    "An Elegant palace.png",
+    "Cage - Flickr - Magdalena Roeseler.jpg",
+    "Chinese Landscape With Pink Plum Blossom Trees 1.tif",
+    "Christmas at Arc de Triomphe 2023.png",
+    "Colorful VR-AR-XR Headset.jpg",
+    "Dolphin surfing, where did the idea come from.jpg",
+    "Dolphins enjoying the day...prompt Sergio Valle Duarte.jpg",
+    "Fantasy village by AI; 'Along the Way'.jpg",
+    "Fortress with two hills or mountains background 1.png",
+    "Fortress with two hills or mountains background 2.png",
+    "Futuristic VR-AR-XR Headset.jpg",
+    "Generative AI can be used to create realistic images of food dishes.jpg",
+    "Green apple gen.png",
+    "How the camel got his hump - Flickr - quinet.jpg",
+    "Karibikinsel - Midjourney+Firefly+Photoshop.jpg",
+    "Lean House.jpg",
+    "Leuchtturm bei Nacht - Midjourney+Firefly+Photoshop.jpg",
+    "Lovely Springtime in Mordor.png",
+    "Midjourney - Dark Castle with Dragon.png",
+    "Midjourney - Futuristic Computer.png",
+    "Midjourney - Little Icebear.png",
+    "Midjourney - Old Castle Panorama.png",
+    "Midjourney - Oldtimer.png",
+    "MountainsByDesignermadsen-dfbupea.png",
+    "Pizza salami slices.jpg",
+    "Pizza salami.jpg",
+    "Raccon from Herson (Midjourney).png",
+    "Sandstone by Midjourney.webp"
+   ],
+   "require_category": "Midjourney|AI[- ]generated",
+   "modality": "image",
+   "license_allow": [
+    "Public domain",
+    "CC0",
+    "CC BY",
+    "CC BY-SA"
+   ],
+   "license": "checked per file at run time from the Commons file page data; recorded in run.json",
+   "stored": "file page link, licence and score only, never the image",
+   "link": "https://commons.wikimedia.org/wiki/Category:Images_generated_by_Midjourney",
+   "why": "titles chosen on 2027-01-01 from a mirror of the category page for having no person in the title"
+  },
+  {
+   "id": "commons_photos_pre2020",
+   "label": "human",
+   "kind": "commons_categories",
+   "n": 40,
+   "seed": 20270101,
+   "categories": [
+    "Category:Featured pictures of landscapes",
+    "Category:Featured pictures of buildings",
+    "Category:Quality images of landscapes",
+    "Category:Quality images of nature"
+   ],
+   "taken_before": 2020,
+   "modality": "image",
+   "license_allow": [
+    "Public domain",
+    "CC0",
+    "CC BY",
+    "CC BY-SA"
+   ],
+   "license": "checked per file at run time from the Commons file page data; recorded in run.json",
+   "stored": "file page link, licence and score only, never the image",
+   "link": "https://commons.wikimedia.org/wiki/Category:Featured_pictures_of_landscapes",
+   "why": "photographs of landscapes, buildings and nature with a capture year before 2020 on the file page"
   }
  ],
+ "image_preparation": "Both sides: Commons thumbnail 960 pixels wide, converted to JPEG quality 90, so file format cannot give the answer away.",
+ "person_exclusion": "Files whose title, description or categories mention people, portraits or named roles are skipped automatically (regex in scripts/eval_detector.py).",
+ "known_limits": [
+  "The fresh text comes from one model, Claude Opus 5.6, which also assembled this test set and is made by a ranked lab; the other 56 AI passages come from five other models, two of them also Claude models.",
+  "Essay genre: the human side is entirely non-native writers and the AI side is not, so this genre mixes authorship with language background.",
+  "Images: the AI side is Midjourney only and includes illustration-like pictures, while the human side is photographs, so a good score would partly measure style. No openly licensed, person-free set from late-2026 image generators was found.",
+  "Invented results in the biomedical AI texts are fiction written for the test."
+ ],
+ "not_evaluated": {
+  "video": "No openly licensed set of AI and human clips, free of real people, was found, so video is not evaluated."
+ },
  "items": [
   {
    "id": "ai-text-01",
@@ -25,7 +202,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: sparse attention for long-document summarization. Plain academic style, no title.",
    "text": "Long documents strain transformer summarizers because attention cost grows quadratically with length. We propose a block-sparse attention scheme that routes each query to a small set of learned anchor blocks plus a local window, reducing memory from quadratic to near-linear while preserving access to distant context. On three long-document summarization benchmarks, our model matches or exceeds dense-attention baselines in ROUGE while processing inputs four times longer on the same hardware. Ablations show that the learned anchors concentrate on section headings and discourse markers, suggesting that the model discovers document structure without supervision. We further analyze failure cases involving tables and lists, where anchor selection degrades. Code and trained checkpoints will be released to support reproducibility.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-02",
@@ -35,7 +213,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: label noise in medical image classification. Plain academic style, no title.",
    "text": "Annotation errors are common in medical imaging datasets, where labels often come from radiology reports rather than expert review. We study how label noise affects convolutional and transformer classifiers on chest X-ray tasks and introduce a co-teaching variant that exchanges confident samples between two networks while down-weighting examples whose loss trajectory oscillates. Across synthetic noise rates from 10 to 40 percent, the method recovers most of the accuracy lost to noise and outperforms existing robust-loss approaches. On a real-world dataset with an estimated 15 percent error rate, it improves AUROC by 2.1 points. We also release a cleaned validation subset, re-annotated by three radiologists, to enable more reliable evaluation in future work.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-03",
@@ -45,7 +224,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: graph neural networks for traffic forecasting. Plain academic style, no title.",
    "text": "Accurate traffic forecasting requires modeling both spatial dependencies across a road network and temporal patterns at each sensor. We present a spatio-temporal graph network that learns an adaptive adjacency matrix jointly with a gated temporal convolution, allowing it to capture relationships not encoded in the physical road graph. A lightweight attention module further weights the contribution of neighboring sensors depending on time of day. Experiments on two public highway datasets show reductions in mean absolute error of 6 to 9 percent over strong baselines at horizons up to one hour. The learned adjacency reveals long-range correlations between sensors on parallel routes, which we interpret as evidence of driver rerouting during congestion.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-04",
@@ -55,7 +235,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: reward hacking in reinforcement learning from human feedback. Plain academic style, no title.",
    "text": "Reinforcement learning from human feedback optimizes a language model against a learned reward model, which can be exploited when the policy finds outputs the reward model overrates. We characterize this reward hacking across several model scales and show that it emerges predictably once the policy drifts beyond a measurable divergence from its reference. Building on this observation, we propose an adaptive penalty that tightens the divergence constraint when reward-model uncertainty, estimated with a small ensemble, rises. Our method retains most of the preference gains of standard training while reducing judged degradations such as verbosity and sycophancy. We discuss implications for scalable oversight and the limits of ensemble-based uncertainty.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-05",
@@ -65,7 +246,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: federated learning with heterogeneous clients. Plain academic style, no title.",
    "text": "Federated learning trains a shared model across clients that keep their data local, but performance suffers when client data distributions differ substantially. We propose a personalization method that splits each model into a shared representation and a client-specific head, and that clusters clients by the similarity of their gradient updates to share heads within groups. The approach adds little communication overhead and requires no access to raw data. On image and text benchmarks with controlled heterogeneity, it improves average client accuracy by up to 8 points over federated averaging and narrows the gap between the best- and worst-served clients. We also provide a convergence analysis under bounded gradient dissimilarity.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-06",
@@ -75,7 +257,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: uncertainty estimation for depth prediction. Plain academic style, no title.",
    "text": "Monocular depth estimators are increasingly used in robotics, yet they rarely indicate when their predictions are unreliable. We introduce a method that produces per-pixel uncertainty for pretrained depth networks without retraining, by perturbing intermediate features and measuring the variance of the resulting predictions. The estimates correlate strongly with actual error on indoor and outdoor benchmarks and are well calibrated after a simple temperature adjustment. When used to filter unreliable pixels before 3D reconstruction, they reduce outlier points by nearly half. Our approach runs at a modest computational cost and is compatible with a range of encoder architectures, making it practical for deployed systems that cannot afford ensembles.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-07",
@@ -85,7 +268,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: efficient fine-tuning of large language models. Plain academic style, no title.",
    "text": "Full fine-tuning of large language models is expensive in memory and storage. We examine parameter-efficient alternatives and propose a method that inserts low-rank updates only into layers selected by a sensitivity score computed from a handful of gradient steps. This selection allows the adapter budget to be spent where it matters most for a given task. Across instruction-following, code, and mathematical reasoning benchmarks, our method matches full fine-tuning within one point while training fewer than 0.5 percent of parameters. We find that the selected layers differ systematically by task type, with reasoning tasks favoring middle layers, and we release an analysis toolkit for inspecting these patterns.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-08",
@@ -95,7 +279,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: data contamination in benchmark evaluation. Plain academic style, no title.",
    "text": "Benchmark scores for large language models may be inflated when test items appear in pretraining data. We develop a contamination detector that compares a model's likelihood of an item against paraphrased variants with the same meaning, flagging items the model has likely memorized. Applying it to eight popular benchmarks and twelve open models, we estimate contamination rates ranging from negligible to over 20 percent of items. Removing flagged items lowers reported accuracy by as much as 7 points for some models and changes their relative ranking. We argue that benchmark maintainers should publish contamination-resistant splits and that results should be reported alongside contamination estimates.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-09",
@@ -105,7 +290,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: speech recognition for low-resource languages. Plain academic style, no title.",
    "text": "Automatic speech recognition remains weak for languages with little transcribed audio. We investigate cross-lingual transfer from multilingual self-supervised models and propose a phoneme-level intermediate objective that aligns related languages during fine-tuning. With as little as one hour of labeled speech, our approach reduces word error rate by 18 percent relative to direct fine-tuning across ten low-resource languages. Gains are largest for languages that share phonological features with high-resource relatives. We additionally release new evaluation sets for three languages collected with community partners, and we discuss ethical considerations in data collection, including consent and fair compensation for speakers.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-10",
@@ -115,7 +301,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: robustness of vision transformers to distribution shift. Plain academic style, no title.",
    "text": "Vision transformers are often reported to be more robust than convolutional networks under distribution shift, but comparisons are confounded by differences in training data and augmentation. We conduct a controlled study that trains both architecture families under matched conditions and evaluates them on natural, synthetic, and adversarial shifts. Once training is equalized, the robustness advantage of transformers largely disappears for natural shifts, though it persists for certain texture-based corruptions. We trace the remaining difference to the patch embedding stage and show that a convolutional stem narrows the gap further. These findings suggest that robustness claims should be attributed to training recipes as much as to architecture.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-11",
@@ -125,7 +312,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: causal discovery from time series. Plain academic style, no title.",
    "text": "Identifying causal relationships from observational time series is central to fields from economics to neuroscience. We propose a scalable causal discovery algorithm that combines conditional independence testing with a neural estimator of lagged dependencies, allowing it to handle nonlinear relationships among hundreds of variables. Under standard assumptions of causal sufficiency and stationarity, we prove consistency of the recovered graph. On synthetic benchmarks, the method improves F1 scores over existing approaches, especially when relationships are nonlinear. An application to climate reanalysis data recovers known teleconnection patterns. We discuss sensitivity to hidden confounders and provide diagnostics for detecting violations of the stationarity assumption.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-12",
@@ -135,7 +323,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: energy-efficient inference on edge devices. Plain academic style, no title.",
    "text": "Running neural networks on battery-powered devices requires balancing accuracy against energy use. We present a dynamic inference framework in which a lightweight controller decides, for each input, how many layers to execute and at what numerical precision. The controller is trained with a reward that penalizes measured energy consumption rather than proxy metrics such as operation counts. On image classification and keyword spotting tasks deployed on two microcontroller platforms, our method reduces energy per inference by 35 to 50 percent with less than one point of accuracy loss. We show that proxy-based methods often misestimate energy because memory access, not arithmetic, dominates consumption on these devices.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-13",
@@ -145,7 +334,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: multi-agent cooperation in language models. Plain academic style, no title.",
    "text": "Language-model agents are increasingly deployed in groups, raising questions about how well they coordinate. We introduce a suite of cooperative tasks requiring division of labor, information sharing, and negotiation under partial observability, and evaluate several frontier and open models acting as teams. Performance varies widely: teams frequently duplicate work, fail to share critical information, or converge prematurely on suboptimal plans. Simple interventions such as structured message formats and an explicit coordinator role improve success rates substantially. We release the environment and a dataset of agent transcripts to support research on multi-agent reliability and on the failure modes that emerge when models interact with each other.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-14",
@@ -155,7 +345,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: protein structure prediction with limited homologs. Plain academic style, no title.",
    "text": "Protein structure predictors rely heavily on multiple sequence alignments, and their accuracy drops for proteins with few homologous sequences. We propose augmenting sparse alignments with sequences sampled from a protein language model conditioned on the target, then filtering them with a confidence model before structure prediction. On a benchmark of orphan and designed proteins, the approach improves mean structural accuracy substantially over single-sequence baselines and narrows the gap to targets with rich alignments. We analyze cases where generated sequences mislead the predictor and find they often contain plausible but incorrect co-evolutionary signals. The method requires no changes to existing structure prediction models.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-15",
@@ -165,7 +356,8 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: privacy attacks on synthetic data. Plain academic style, no title.",
    "text": "Synthetic data generators are promoted as a privacy-preserving way to share sensitive datasets, but their guarantees are often informal. We design membership inference attacks that exploit local density differences in synthetic records to determine whether an individual was in the training data. Against several popular tabular generators, our attacks achieve high precision on outlier records even when aggregate statistics suggest strong privacy. Generators trained with differential privacy resist the attacks as expected, but at a noticeable cost to downstream utility. We recommend that synthetic data releases include an empirical privacy audit and that outliers receive particular attention, since they bear most of the risk.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
   },
   {
    "id": "ai-text-16",
@@ -175,11 +367,628 @@
    "generated": "2026-12-14",
    "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: curriculum learning for mathematical reasoning. Plain academic style, no title.",
    "text": "Language models still struggle with multi-step mathematical reasoning. We study whether ordering training problems by difficulty improves learning and propose an adaptive curriculum that estimates difficulty from the model's own success rate and samples problems just beyond its current ability. Compared with random ordering, the curriculum improves accuracy on held-out competition problems by several points at equal compute and yields more consistent intermediate steps. Gains are concentrated in algebra and number theory, with smaller effects in geometry. We find that static difficulty labels provided by humans are a weaker signal than the model-derived estimates, suggesting that difficulty is better treated as a property of the learner-problem pair.",
-   "license": "generated by the research desk for this test set"
+   "license": "generated by the research desk for this test set",
+   "genre": "ml_abstract"
+  },
+  {
+   "id": "ai-2701-01",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do you prefer to live in a big city or a small town?\" No title.",
+   "text": "I would rather live in a small town than in a big city. Cities offer more jobs, more restaurants and more entertainment, but daily life in them can be exhausting. In a small town, I can walk to most places, and I spend less time sitting in traffic. I also find it easier to build real friendships there, because I see the same people at the bakery, the library and the park. Housing usually costs less as well, which means I could save money or work fewer hours. Of course, I would miss museums and concerts, but a train ride on the weekend can solve that problem. For me, a calm routine and a close community matter more than constant excitement."
+  },
+  {
+   "id": "ai-2701-02",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should university students be required to attend classes?\" No title.",
+   "text": "Some people argue that adults should decide for themselves whether to attend class, but I believe universities should require attendance, at least in small courses. First, learning is not only about receiving information. Students ask questions, challenge one another and discover gaps in their own understanding when they discuss ideas in person. Second, attendance builds habits that matter after graduation, since most employers expect people to show up prepared and on time. That said, a strict rule makes less sense for large lectures that are recorded and posted online. In those cases, students may learn more by watching at their own pace. A sensible policy would therefore require attendance where participation is essential and allow flexibility where it is not."
+  },
+  {
+   "id": "ai-2701-03",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it better to travel alone or with friends?\" No title.",
+   "text": "Traveling with friends has obvious advantages, yet I prefer to travel alone. When I am by myself, I can change my plans without negotiating with anyone. If a museum interests me, I can stay for three hours, and if it bores me, I can leave after ten minutes. Traveling alone also pushes me to talk to strangers. On a solo trip to a coastal town, I ended up having dinner with a family I met at a bus stop, and that evening remains my favorite memory of the journey. Safety and cost are real concerns, because there is nobody to share a room or watch my bags. Even so, the freedom and confidence I gain are worth the extra planning."
+  },
+  {
+   "id": "ai-2701-04",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do you agree that technology has made people less social?\" No title.",
+   "text": "I do not fully agree that technology has made people less social. It is true that families sometimes sit at the same table while everyone stares at a phone, and that kind of distraction can weaken relationships. However, technology also keeps people connected who would otherwise lose touch. My grandmother lives far away, and weekly video calls have brought us closer than occasional letters ever did. Online groups also help people find others who share unusual interests or difficult experiences. The real issue is how we use these tools, not the tools themselves. If we set simple limits, such as keeping phones away during meals, we can enjoy the benefits of technology without letting it replace conversation."
+  },
+  {
+   "id": "ai-2701-05",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should children be given household chores?\" No title.",
+   "text": "Children should have regular household chores, because small responsibilities teach lessons that school cannot. When a child sets the table or feeds a pet every day, he or she learns that other people depend on that effort. Chores also develop practical skills. Many young adults leave home without knowing how to cook a simple meal or wash their clothes, and this makes independence harder than it needs to be. Some parents worry that chores take time away from homework or play. I think this concern is reasonable, but fifteen or twenty minutes a day is unlikely to harm anyone's grades. As long as the tasks suit the child's age, chores build confidence and make family life fairer for everyone."
+  },
+  {
+   "id": "ai-2701-06",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it more important to have a job you love or a high salary?\" No title.",
+   "text": "Given the choice, I would take a job I love over one that pays more. Most adults spend a large part of their waking hours at work, so disliking that time affects everything else, including health and family life. People who care about what they do also tend to improve faster, which can lead to better pay in the long run. Still, I do not think money is unimportant. A salary that cannot cover rent and food creates stress that no amount of passion can erase. My rule would be simple: first make sure the basic needs are met, and then choose the more meaningful option. Beyond that point, extra income adds less happiness than satisfying work."
+  },
+  {
+   "id": "ai-2701-07",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should governments spend more on public transportation than on roads?\" No title.",
+   "text": "In my opinion, governments should give priority to public transportation. Building more roads seems like a natural answer to traffic, but new roads often attract more drivers, and congestion returns within a few years. A reliable bus or train network moves far more people in the same space. It also helps those who cannot drive, including teenagers, older people and families who cannot afford a car. There are environmental benefits too, since fewer vehicles mean cleaner air. Rural areas are an exception, because low population density makes frequent service expensive, and good roads remain essential there. In cities, however, the strongest investment a government can make is a system that people choose because it is faster and easier than driving."
+  },
+  {
+   "id": "ai-2701-08",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do you learn better from teachers or from your own experience?\" No title.",
+   "text": "Both teachers and experience have shaped me, but I have learned my most lasting lessons from experience. When I studied cooking from a book, I could repeat the steps without understanding them. Only after burning several pans did I learn how heat really works. Mistakes leave a strong impression because they have consequences. On the other hand, experience alone can be slow and even dangerous. Nobody should learn chemistry or driving purely by trial and error. A good teacher shortens the path by explaining why something happens and by warning students about common errors. I therefore see the two as partners. Teachers give me a map, and experience teaches me what the ground actually feels like."
+  },
+  {
+   "id": "ai-2701-09",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should zoos exist?\" No title.",
+   "text": "Zoos are controversial, and I understand why some people want to close them. Animals that roam wide territories in nature may suffer in small enclosures, and watching a restless tiger pace behind glass is uncomfortable. Nevertheless, I believe well-managed zoos should continue to exist. Many of them run breeding programs for endangered species and fund research in the wild. They also give city children a chance to see living animals, which can inspire concern for nature in a way that videos rarely do. The key condition is quality. Zoos that keep animals in poor conditions for entertainment should lose their licenses. If a zoo puts animal welfare and conservation first, its value to society outweighs its drawbacks."
+  },
+  {
+   "id": "ai-2701-10",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it better to read a book or watch the film version?\" No title.",
+   "text": "When a story exists as both a book and a film, I nearly always choose the book first. Reading lets me imagine the characters' faces, voices and surroundings, so the story becomes partly my own. Books also have room for thoughts and minor details that a two-hour film must cut. Films have strengths that I respect, of course. Music, acting and photography can create an emotional effect in seconds, and watching with friends is a pleasure that reading cannot offer. Still, if I see the film first, the actors' faces take over my imagination and I cannot get rid of them. Starting with the book protects that freedom, and the film then becomes an interesting second interpretation."
+  },
+  {
+   "id": "ai-2701-11",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should students work part-time while studying?\" No title.",
+   "text": "Working part-time during university can be a valuable experience, provided the hours are limited. A job teaches students how to manage time, handle difficult customers and cooperate with people of different ages. It also gives them some financial independence, and money that is earned tends to be spent more carefully. The danger is that work can take over. A student who finishes a late shift at midnight will struggle to concentrate in a morning lecture, and falling grades may cost more in the future than the wages are worth today. For this reason, I would recommend no more than about ten to fifteen hours a week, ideally on campus or in a field related to the student's studies."
+  },
+  {
+   "id": "ai-2701-12",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do you prefer to plan your free time or be spontaneous?\" No title.",
+   "text": "I like to plan my free time, though I leave some space for surprises. Without a plan, my weekends tend to disappear. I wake up late, look at my phone, and suddenly it is Sunday evening and I have done nothing I wanted to do. Writing down two or three activities helps me use those hours well, whether the activity is hiking, visiting a friend or finishing a book. Planning also makes it easier to include other people, since everyone has a busy schedule. At the same time, I avoid filling every hour. Some of my happiest afternoons started with an unexpected phone call. A light plan gives me direction while still allowing room for chance."
+  },
+  {
+   "id": "ai-2701-13",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should schools replace printed textbooks with tablets?\" No title.",
+   "text": "Replacing printed textbooks with tablets is attractive, but I think schools should do it gradually. Tablets are light, easy to update and able to include videos and interactive exercises. For a student who carries five heavy books each day, the difference is significant. However, tablets also bring distractions, because games and messages are only one tap away. Many readers also find it harder to remember long texts they read on a screen. Cost matters as well, since devices break and need replacing. A mixed approach would serve students best. Schools could use tablets for subjects such as science, where animation helps, and keep paper books for literature and other subjects that require long, concentrated reading."
+  },
+  {
+   "id": "ai-2701-14",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Describe a person who has influenced you and explain why.\" No title.",
+   "text": "The person who has influenced me most is my former music teacher. She was strict about practice, but she never made a student feel stupid for making a mistake. Instead, she would ask us to play the difficult passage slowly and listen for the exact place where it fell apart. That method changed the way I deal with problems outside music. When an assignment feels impossible, I no longer panic. I break it into pieces and look for the part that is actually causing trouble. She also showed me that patience is not the same as low expectations. She believed we could improve, and she was willing to wait for it. I hope to treat other people with the same combination of honesty and kindness."
+  },
+  {
+   "id": "ai-2701-15",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should people eat less meat?\" No title.",
+   "text": "I believe that most people in wealthy countries would benefit from eating less meat. Raising cattle requires large amounts of land and water, and it produces greenhouse gases that contribute to climate change. Eating smaller portions would reduce that pressure without forcing anyone to become vegetarian. There are health reasons too, because diets with plenty of vegetables, beans and whole grains are linked to lower rates of heart disease. I recognize that meat is important in many cultures and that some communities depend on animals for their income. For that reason, I prefer encouragement to strict laws. Schools and restaurants could simply offer better plant-based dishes. If the food is delicious, many people will change their habits willingly."
+  },
+  {
+   "id": "ai-2701-16",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is competition good for children?\" No title.",
+   "text": "Competition can be good for children when adults handle it wisely. Taking part in a race or a spelling contest teaches them to prepare, to control their nerves and to accept that someone else may do better. These are useful lessons, because adult life includes job interviews and other situations in which not everybody succeeds. Problems appear when winning becomes the only goal. A child who is praised only for first place may avoid new activities out of fear of failure. Parents and coaches should therefore celebrate effort and improvement as much as results. They should also give children chances to cooperate. In my view, a balance of competition and teamwork prepares young people better than either one alone."
+  },
+  {
+   "id": "ai-2701-17",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should smoking be banned in all public places?\" No title.",
+   "text": "Smoking should be banned in indoor public places and in crowded outdoor areas. The main reason is that secondhand smoke harms people who never chose to smoke, including children and workers who cannot easily leave. A restaurant employee should not have to risk his or her lungs to earn a living. Bans also make it easier for smokers to quit, because they remove many of the situations that trigger the habit. Opponents say such rules limit personal freedom. I agree that adults have the right to make unhealthy choices, but that right ends where another person's health begins. A fair compromise is to allow smoking in clearly marked open areas far from entrances, playgrounds and bus stops."
+  },
+  {
+   "id": "ai-2701-18",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Would you rather have one close friend or many casual friends?\" No title.",
+   "text": "If I had to choose, I would rather have one close friend than many casual ones. A close friend knows my history, notices when something is wrong and tells me the truth even when it is unpleasant. That kind of trust takes years to develop and cannot be replaced by a long list of contacts. Casual friends are still valuable. They introduce me to new activities and ideas, and they make parties and workplaces more enjoyable. However, when I faced a serious problem a few years ago, most of them disappeared, while one friend called me every evening. That experience convinced me that depth matters more than number. A single dependable person can make a hard time bearable."
+  },
+  {
+   "id": "ai-2701-19",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it important to learn a foreign language?\" No title.",
+   "text": "Learning a foreign language is one of the most useful things a person can do, even in an age of automatic translation. Translation software handles menus and simple emails well, but it cannot build the same trust as speaking to someone directly. People respond warmly when you make an effort, even if your grammar is poor. Studying another language also reveals assumptions hidden in your own. Some languages, for instance, require you to show respect through verb forms, which makes you think carefully about relationships. The process is slow and sometimes embarrassing, and not everyone has the time for it. Nevertheless, even a basic level opens doors to friendships, jobs and books that would otherwise remain closed."
+  },
+  {
+   "id": "ai-2701-20",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should old buildings be preserved or replaced?\" No title.",
+   "text": "Cities should preserve their most significant old buildings, but not every old building deserves protection. Historic architecture gives a place its identity and helps residents understand how earlier generations lived. Once such a building is demolished, it can never truly be recovered. Tourism is another benefit, since visitors rarely travel to see identical glass towers. On the other hand, preservation can be expensive, and strict rules sometimes prevent the construction of housing that people urgently need. I would suggest clear criteria based on historical importance, architectural quality and condition. Buildings that meet them could be adapted for new purposes, such as libraries or apartments. Those that do not could make way for modern structures that serve the community better."
+  },
+  {
+   "id": "ai-2701-21",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do advertisements influence people too much?\" No title.",
+   "text": "Advertisements influence people more than most of us like to admit. We may ignore a single commercial, but repeated messages slowly shape our idea of what is normal or desirable. This is especially true for children, who often cannot tell the difference between information and persuasion. Advertising also encourages people to replace things that still work, which wastes money and materials. However, it would be unfair to describe all advertising as harmful. It informs customers about new products, and it pays for many newspapers and websites that are free to read. I believe the best response is a combination of stricter rules for ads aimed at children and better education, so that people learn to question what they see."
+  },
+  {
+   "id": "ai-2701-22",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should university education be free?\" No title.",
+   "text": "I support free or very low-cost university education, although I know it is not a simple matter. When tuition is high, talented students from poor families may give up before they apply, and society loses their potential. Graduates also bring benefits to everyone, because they become teachers, nurses and engineers and usually pay more in taxes. The strongest argument against free tuition is that taxpayers who never attended university would help pay for those who did. This is a fair point. One solution is a system in which graduates repay a small share of their income only after they earn above a certain level. That approach keeps the door open to all students while sharing the cost reasonably."
+  },
+  {
+   "id": "ai-2701-23",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it better to live with family or alone after finishing school?\" No title.",
+   "text": "After finishing school, I think it is better for most young people to live on their own, if they can afford it. Paying bills, cooking and solving small emergencies teach responsibility very quickly. Living apart can even improve family relationships, because visits become something to look forward to instead of a source of daily arguments. However, independence has a price. Rent is high in many cities, and a young person who spends half a salary on housing cannot save for the future. In many cultures, living with parents is also a sign of mutual care, not of immaturity. I would therefore advise young adults to move out when they are financially ready, not merely because others expect it."
+  },
+  {
+   "id": "ai-2701-24",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should sports be a required subject at school?\" No title.",
+   "text": "Physical education should be a required subject at every level of school. Many children now spend most of the day sitting, first in class and then in front of a screen, and regular exercise protects both their bodies and their minds. I always found it easier to concentrate on mathematics after an hour of running outside. Team games also teach cooperation in a direct way. Some students dislike sports because they feel clumsy or are afraid of being judged, and I sympathize with them. The solution is not to remove the class but to offer more variety. Dancing, swimming, climbing and yoga are all good exercise. When students can choose an activity they enjoy, they are more likely to stay active as adults."
+  },
+  {
+   "id": "ai-2701-25",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Do you agree that failure is necessary for success?\" No title.",
+   "text": "I agree that failure usually plays an important part in success, though I would not call it necessary in every case. Failure provides information. When a plan does not work, we learn which of our assumptions were wrong, and we can try again with better knowledge. It also teaches humility, which makes us more willing to accept help. However, failure is useful only if we think about it afterward. Repeating the same error ten times does not make anyone wiser. It is also easier to recover from failure when you have money or family support, and we should remember that before telling others to take risks. Overall, I see failure as a demanding teacher whose lessons are valuable but not guaranteed."
+  },
+  {
+   "id": "ai-2701-26",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should shops be open on Sundays?\" No title.",
+   "text": "Whether shops should open on Sundays depends on how we balance convenience with rest. Customers clearly benefit from longer opening hours, especially those who work from Monday to Saturday. Shops can earn more, and students can find weekend jobs. Yet I am in favor of limits. A shared day off allows families and friends to spend time together, and that becomes difficult when parents are working at a supermarket on Sunday afternoon. Small family businesses also suffer, because they cannot hire extra staff as easily as large chains can. My preferred solution would be to allow essential shops, such as pharmacies and small food stores, to open, while larger stores close or operate for only a few hours."
+  },
+  {
+   "id": "ai-2701-27",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Is it better to make decisions quickly or after careful thought?\" No title.",
+   "text": "In most situations, I prefer to make decisions after careful thought. Important choices, such as selecting a university or signing a contract, have effects that last for years, and a few days of research can prevent serious regret. I like to write down the advantages and disadvantages, sleep on the question and then ask someone I trust. Still, too much thinking has its own cost. I once spent so long comparing apartments that the best one was rented to someone else. Small decisions, such as what to order for lunch, do not deserve that much attention. The skill, I believe, lies in recognizing which decisions can be reversed. If a choice is easy to undo, act quickly; if it is not, slow down."
+  },
+  {
+   "id": "ai-2701-28",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should people be allowed to keep wild animals as pets?\" No title.",
+   "text": "People should not be allowed to keep wild animals as pets. Dogs and cats have lived alongside humans for thousands of years, but a monkey or a large snake has needs that an ordinary home cannot meet. Such animals often become stressed, sick or aggressive, and their owners may abandon them when they grow too big. There is also a danger to the public, because wild animals can injure neighbors or spread disease. In addition, demand for exotic pets encourages illegal capture, which threatens species in their natural habitat. I can understand the fascination these creatures create. Anyone who loves them, however, can volunteer at a sanctuary or support conservation projects, which helps the animals far more than a cage does."
+  },
+  {
+   "id": "ai-2701-29",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Would you prefer to take classes online or in person?\" No title.",
+   "text": "I have tried both online and in-person classes, and I prefer learning in person. In a classroom, I can see the teacher's reactions, ask quick questions and talk with classmates during the break. Those short conversations often help me more than the lesson itself. Online classes are convenient, especially for people who work, live far away or have small children. Recorded lessons can also be paused and repeated, which is helpful for difficult topics. The problem is motivation. At home, my bed, my kitchen and my phone are all competing for my attention, and it is easy to fall behind without anyone noticing. If I could design the ideal course, it would combine recorded lectures with weekly discussions in a real classroom."
+  },
+  {
+   "id": "ai-2701-30",
+   "modality": "text",
+   "label": "ai",
+   "genre": "essay",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word essay answering this question: \"Should rich countries help poorer countries?\" No title.",
+   "text": "Rich countries should help poorer ones, both because it is right and because it serves everyone's interests. Diseases, conflicts and environmental damage do not stop at borders, so problems that are ignored in one place soon affect others. Helping another country train doctors or improve its farming can prevent much greater costs later. Critics point out that aid is sometimes wasted or stolen, and that it can make governments dependent. These concerns are serious, but they are arguments for better aid, not for none at all. Money should be tied to clear goals, results should be published, and local people should help design the projects. Fair trade matters too, since access to markets often does more good than donations."
+  },
+  {
+   "id": "ai-2701-31",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Lichen. No title.",
+   "text": "A lichen is a composite organism formed by a fungus living in close association with a photosynthetic partner, usually a green alga, a cyanobacterium, or both. The fungus provides structure and retains water and minerals, while the photosynthetic partner supplies carbohydrates. Lichens occur in a wide range of habitats, from tropical forests to polar deserts, and are often among the first organisms to colonize bare rock. Their growth forms are commonly described as crustose, foliose or fruticose. Most species grow slowly, often only a few millimetres per year or less. Because lichens absorb substances directly from the air and rain, many are sensitive to atmospheric pollution, and their presence or absence is widely used as an indicator of air quality."
+  },
+  {
+   "id": "ai-2701-32",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Suspension bridge. No title.",
+   "text": "A suspension bridge is a type of bridge in which the deck is hung below main cables on vertical suspenders. The cables pass over towers and are secured at each end by anchorages, which resist their horizontal pull. Loads on the deck are transferred through the suspenders to the cables, placing them in tension, while the towers carry the resulting vertical forces in compression. This arrangement allows suspension bridges to span greater distances than most other bridge types, which makes them suitable for deep valleys and wide waterways. Their relative flexibility also makes them vulnerable to wind. The collapse of the Tacoma Narrows Bridge in 1940 led engineers to study aerodynamic effects more closely and to design stiffer or more streamlined decks."
+  },
+  {
+   "id": "ai-2701-33",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Basalt. No title.",
+   "text": "Basalt is a fine-grained, dark-coloured volcanic rock formed by the rapid cooling of lava rich in magnesium and iron and relatively low in silica. It is the most common volcanic rock on Earth and makes up much of the upper oceanic crust. Its principal minerals are plagioclase feldspar and pyroxene, often accompanied by olivine. Basaltic lava has low viscosity and can therefore travel long distances before solidifying, producing broad shield volcanoes and extensive lava plateaus. As thick flows cool and contract, they may fracture into polygonal columns, such as those seen at the Giant's Causeway in Northern Ireland. Basalt is also widespread on the Moon, where it forms the dark plains known as maria, and is used commercially as crushed stone."
+  },
+  {
+   "id": "ai-2701-34",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Loom. No title.",
+   "text": "A loom is a device used to weave cloth by interlacing two sets of threads. Its basic function is to hold the lengthwise threads, called the warp, under tension so that the crosswise threads, called the weft, can be passed between them. In most looms, selected warp threads are raised by heddles to create an opening known as the shed, through which a shuttle carries the weft. A reed then presses each new weft thread into place. Looms range from simple backstrap devices to large computer-controlled machines. The introduction of power looms during the eighteenth and nineteenth centuries greatly increased textile production, and the Jacquard mechanism, demonstrated in the early 1800s, used punched cards to control complex patterns."
+  },
+  {
+   "id": "ai-2701-35",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Estuary. No title.",
+   "text": "An estuary is a partially enclosed coastal body of water in which fresh water from rivers mixes with salt water from the sea. Conditions within an estuary vary with tides, river flow and the shape of the basin, and salinity may change considerably over the course of a single day. Estuaries are classified by their geological origin, including drowned river valleys, fjords, bar-built estuaries and tectonic basins, as well as by their pattern of circulation. They receive nutrients from both land and sea and rank among the most biologically productive ecosystems. Many fish and shellfish spend part of their lives in estuarine waters, and migrating birds feed on exposed mudflats. Human settlement, dredging and pollution have altered many of the world's large estuaries."
+  },
+  {
+   "id": "ai-2701-36",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Sundial. No title.",
+   "text": "A sundial is an instrument that indicates the time of day by the position of a shadow cast by the Sun. It typically consists of a flat plate marked with hour lines and a projecting part, the gnomon, whose edge casts the shadow. For a horizontal dial to remain accurate throughout the year, the edge of the gnomon must be parallel to the Earth's axis of rotation, so its angle depends on the latitude of the location. Sundials show apparent solar time, which differs from clock time by up to about sixteen minutes because the Earth's orbit is elliptical and its axis is tilted. Shadow clocks were used in ancient Egypt, and sundials remained important for setting mechanical clocks until the nineteenth century."
+  },
+  {
+   "id": "ai-2701-37",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Sourdough. No title.",
+   "text": "Sourdough is bread made by fermenting dough with naturally occurring lactic acid bacteria and wild yeasts. The culture, usually called a starter, is a mixture of flour and water that is maintained by regular feeding. The yeasts produce carbon dioxide, which raises the dough, while the bacteria produce lactic and acetic acids that give the bread its characteristic sour flavour and improve its keeping qualities. Fermentation is generally slower than with commercial baker's yeast, and the results vary with temperature, hydration and the type of flour used. Sourdough was the usual method of leavening bread for much of recorded history. It was largely replaced in industrial baking by cultivated yeast in the nineteenth and twentieth centuries but has since regained popularity among artisan bakers."
+  },
+  {
+   "id": "ai-2701-38",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Glacier. No title.",
+   "text": "A glacier is a persistent body of dense ice that forms on land and moves under its own weight. Glaciers develop where the accumulation of snow exceeds its loss through melting and sublimation over many years, so that buried snow is gradually compressed into ice. They flow by internal deformation and, where the base is at the melting point, by sliding over the underlying ground. Moving ice erodes bedrock and transports debris, creating landforms such as cirques, U-shaped valleys and moraines. Glaciers are generally divided into alpine glaciers, which are confined by mountain topography, and continental ice sheets, which today cover most of Antarctica and Greenland. Together they store the majority of the planet's fresh water, and their retreat contributes to rising sea level."
+  },
+  {
+   "id": "ai-2701-39",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Typewriter. No title.",
+   "text": "A typewriter is a mechanical or electromechanical machine for producing characters similar to those made by printer's movable type. When a key is pressed, a raised character strikes an inked ribbon against paper held on a cylindrical platen, after which the carriage advances by one space. Although several inventors designed writing machines in the eighteenth and early nineteenth centuries, the first commercially successful model was introduced in the United States in the 1870s. It popularized the QWERTY keyboard arrangement, which remains standard for English-language computer keyboards. Typewriters became essential office equipment and helped create new clerical occupations, many of them filled by women. From the 1980s onward they were largely displaced by word processors and personal computers, though some remain in use where electricity is unreliable."
+  },
+  {
+   "id": "ai-2701-40",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Mangrove. No title.",
+   "text": "Mangroves are trees and shrubs that grow in saline or brackish water along tropical and subtropical coastlines. The term is also applied to the habitat they form. Mangrove species belong to several unrelated plant families that have independently developed adaptations to salt, flooding and oxygen-poor mud. Some exclude salt at the roots, while others excrete it through their leaves. Aerial roots, including stilt roots and upright pneumatophores, allow the plants to take in oxygen at low tide. Mangrove forests shelter young fish, crustaceans and birds, reduce coastal erosion and store large quantities of carbon in their soils. Extensive areas have been cleared for shrimp farming, agriculture and urban development, prompting restoration efforts in many countries."
+  },
+  {
+   "id": "ai-2701-41",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Hot air balloon. No title.",
+   "text": "A hot air balloon is a lighter-than-air aircraft consisting of a fabric envelope, a burner and a basket for passengers. The burner, usually fuelled by propane, heats the air inside the envelope, making it less dense than the cooler air outside and producing buoyancy. Pilots control altitude by operating the burner or by releasing hot air through a vent at the top, but they cannot steer directly and must instead use winds that blow in different directions at different heights. The first recorded untethered flight carrying people took place in Paris in 1783 in a balloon built by the Montgolfier brothers. Modern hot air ballooning developed in the United States during the 1950s and 1960s and is now practised mainly for recreation, competition and advertising."
+  },
+  {
+   "id": "ai-2701-42",
+   "modality": "text",
+   "label": "ai",
+   "genre": "encyclopedic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word opening paragraph for an encyclopedia article on: Copper. No title.",
+   "text": "Copper is a chemical element with the symbol Cu and atomic number 29. It is a soft, malleable and ductile metal with very high thermal and electrical conductivity, and a freshly exposed surface has a pinkish-orange colour. Copper is one of the few metals that occur in nature in a directly usable form, and people have worked it for thousands of years. Alloying it with tin produces bronze, while alloying it with zinc produces brass. The largest modern use of copper is in electrical wiring, followed by plumbing, roofing and industrial machinery. When exposed to air over long periods, it develops a green patina that protects the metal beneath. Copper is also an essential trace nutrient for all living organisms."
+  },
+  {
+   "id": "ai-2701-43",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: vitamin D status and falls in older adults. Invent plausible results. No title.",
+   "text": "A total of 412 participants completed the twelve-month follow-up, and 138 of them reported at least one fall. Participants with serum 25-hydroxyvitamin D concentrations below 30 nmol/L had a higher incidence of falls than those with concentrations above 50 nmol/L (41.2% versus 28.7%). This association was attenuated but remained significant after adjustment for age, sex, body mass index and use of sedative medication. Grip strength was positively correlated with vitamin D status, whereas gait speed was not. These findings are consistent with previous cohort studies suggesting that low vitamin D may contribute to muscle weakness. However, reverse causation cannot be excluded, because frail individuals spend less time outdoors. Randomized trials that enrol participants with confirmed deficiency are needed to determine whether supplementation reduces falls."
+  },
+  {
+   "id": "ai-2701-44",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: antibiotic resistance in Escherichia coli from urinary tract infections. Invent plausible results. No title.",
+   "text": "Of the 286 Escherichia coli isolates examined, 61.5% were resistant to ampicillin, 34.3% to trimethoprim-sulfamethoxazole and 22.0% to ciprofloxacin. Resistance to nitrofurantoin and fosfomycin was uncommon, occurring in fewer than 4% of isolates. Extended-spectrum beta-lactamase production was confirmed in 47 isolates, most of which carried the blaCTX-M-15 gene. Patients who had received antibiotics in the previous three months were more likely to harbour a multidrug-resistant strain. These results suggest that empirical treatment with fluoroquinolones may no longer be appropriate in this setting. The low level of resistance to nitrofurantoin supports its continued use as first-line therapy for uncomplicated cystitis. Our study was limited by its single-centre design, and the resistance rates may not reflect those in the wider community."
+  },
+  {
+   "id": "ai-2701-45",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: gut microbiota changes after a high-fibre diet. Invent plausible results. No title.",
+   "text": "Sequencing of faecal samples showed that the high-fibre intervention altered the composition of the gut microbiota within two weeks. The relative abundance of Bifidobacterium increased significantly compared with baseline, while that of Bacteroides showed a modest decline. Alpha diversity did not differ between the groups at any time point. Faecal butyrate concentrations rose in the intervention group and were positively correlated with the abundance of Faecalibacterium. Considerable variation was observed between individuals, and approximately one quarter of participants showed no measurable change in short-chain fatty acids. This heterogeneity may reflect differences in baseline microbiota or in adherence to the diet. Taken together, our results indicate that increased fibre intake can modify microbial metabolism, although the clinical relevance of these changes remains to be established."
+  },
+  {
+   "id": "ai-2701-46",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: sleep quality and burnout among hospital nurses. Invent plausible results. No title.",
+   "text": "Poor sleep quality, defined as a Pittsburgh Sleep Quality Index score above 5, was reported by 68.4% of the nurses surveyed. Those working rotating night shifts had significantly higher emotional exhaustion scores than those working fixed day shifts. In the multivariable model, sleep quality, weekly working hours and perceived supervisor support were independent predictors of burnout, together explaining 37% of the variance. No significant association was found between burnout and years of experience. These results agree with earlier reports from acute care settings and highlight sleep as a potentially modifiable factor. Because of the cross-sectional design, the direction of the relationship cannot be determined. Interventions that limit consecutive night shifts should be evaluated in longitudinal studies with objective measures of sleep."
+  },
+  {
+   "id": "ai-2701-47",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: wound healing with a chitosan hydrogel in rats. Invent plausible results. No title.",
+   "text": "Wounds treated with the chitosan hydrogel closed more rapidly than those in the untreated control group. On day 7, the mean wound area had decreased by 64% in treated animals and by 41% in controls. Histological examination revealed denser collagen deposition and a greater number of newly formed vessels in the hydrogel group. Expression of vascular endothelial growth factor was also elevated, whereas levels of tumour necrosis factor alpha were reduced. By day 14, differences in wound area were no longer statistically significant. These observations suggest that the hydrogel accelerates the early phases of repair, possibly by maintaining a moist environment and limiting inflammation. Further experiments in diabetic models are required, since impaired healing in these animals more closely resembles chronic wounds in patients."
+  },
+  {
+   "id": "ai-2701-48",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: genetic diversity of a wild rice population. Invent plausible results. No title.",
+   "text": "Analysis of 24 microsatellite loci identified a total of 187 alleles across the 96 accessions, with an average of 7.8 alleles per locus. Expected heterozygosity ranged from 0.42 to 0.86, indicating moderate to high genetic diversity. Cluster analysis separated the accessions into three groups that corresponded broadly to their geographic origin. Analysis of molecular variance showed that most of the variation occurred within populations instead of between them. The population from the northern river basin contained the largest number of private alleles and may therefore be a priority for conservation. Evidence of gene flow from cultivated rice was detected at two sites located close to paddy fields. These data provide a basis for selecting parental lines in breeding programmes aimed at improving drought tolerance."
+  },
+  {
+   "id": "ai-2701-49",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: air pollution and childhood asthma admissions. Invent plausible results. No title.",
+   "text": "During the study period, 3,214 asthma-related admissions were recorded among children aged 2 to 14 years. Each 10 µg/m3 increase in fine particulate matter was associated with a 2.9% increase in admissions at a lag of two days (95% confidence interval 1.1 to 4.7%). The association was stronger in the cold season and among children under six years of age. Nitrogen dioxide showed a similar pattern, but its effect was no longer significant in two-pollutant models. No association was observed for ozone. Our estimates are comparable to those reported in other urban areas with similar pollution levels. Exposure was assigned from fixed monitoring stations, which may have introduced measurement error and biased the estimates towards the null."
+  },
+  {
+   "id": "ai-2701-50",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: diagnostic accuracy of a rapid malaria test. Invent plausible results. No title.",
+   "text": "The rapid diagnostic test detected 211 of the 229 infections confirmed by polymerase chain reaction, giving a sensitivity of 92.1%. Specificity was 96.4%. Sensitivity declined markedly at parasite densities below 200 parasites per microlitre, where only 12 of 23 infections were identified. Most false-positive results occurred in patients who had received antimalarial treatment within the preceding four weeks, which is probably explained by the persistence of circulating antigen. Agreement between two independent readers was excellent (kappa = 0.94). These findings support the use of the test in primary care facilities without microscopy. Nevertheless, a negative result in a patient with persistent fever should be interpreted with caution, and repeat testing or referral should be considered when clinical suspicion remains high."
+  },
+  {
+   "id": "ai-2701-51",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: effect of exercise training on insulin sensitivity. Invent plausible results. No title.",
+   "text": "Twelve weeks of combined aerobic and resistance training improved insulin sensitivity in participants with impaired glucose tolerance. The homeostatic model assessment index decreased from 3.8 to 2.9 in the exercise group, while no change was observed in the control group. Body weight was reduced by only 1.6 kg on average, and the improvement in insulin sensitivity was not correlated with weight loss. Muscle biopsies showed increased expression of GLUT4 protein after training. These results suggest that the benefits of exercise are at least partly independent of changes in body mass. The strengths of this study include supervised training sessions and high adherence. Its main limitations are the small sample size and the absence of dietary monitoring, which may have influenced the metabolic outcomes."
+  },
+  {
+   "id": "ai-2701-52",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: heavy metals in farmed fish. Invent plausible results. No title.",
+   "text": "Mean concentrations of cadmium, lead and mercury in muscle tissue were below the maximum levels permitted by European regulations in all sampled species. The highest mercury concentration was measured in carp collected from the site nearest to the industrial area. Concentrations in liver were between three and eleven times higher than those in muscle, which is consistent with the role of this organ in detoxification. A significant positive correlation was found between body length and mercury content. Estimated weekly intakes for an average adult consumer did not exceed the tolerable limits. Regular consumption of fish muscle from these farms is therefore unlikely to pose a health risk. Consumption of liver should, however, be avoided, and monitoring should continue as industrial activity in the region expands."
+  },
+  {
+   "id": "ai-2701-53",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: anxiety among university students during examinations. Invent plausible results. No title.",
+   "text": "The prevalence of moderate to severe anxiety rose from 21.3% at the beginning of the semester to 38.9% during the examination period. Female students and those in their first year reported higher scores on the Generalized Anxiety Disorder scale. Regular physical activity was associated with lower anxiety at both time points, whereas caffeine consumption was associated with higher anxiety only during examinations. Academic performance was weakly and negatively correlated with anxiety scores. The increase observed in this study is similar to that described in medical students elsewhere. It should be noted that participation was voluntary, and students with greater distress may have been either more or less likely to respond. Universities should consider offering short stress-management programmes before examination periods, when demand for support is greatest."
+  },
+  {
+   "id": "ai-2701-54",
+   "modality": "text",
+   "label": "ai",
+   "genre": "academic",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word results-and-discussion paragraph for a biomedical paper on: expression of a microRNA in gastric cancer tissue. Invent plausible results. No title.",
+   "text": "Expression of miR-148a was significantly lower in gastric cancer tissue than in adjacent non-tumour tissue in 58 of the 74 paired samples. Low expression was associated with lymph node metastasis and advanced stage, but not with age, sex or tumour location. In cultured cells, restoring miR-148a expression reduced migration and invasion without affecting proliferation. A luciferase reporter assay confirmed direct binding to the 3' untranslated region of the predicted target gene. Patients with low expression had shorter overall survival in univariate analysis, although this effect did not remain significant after adjustment for stage. These data support a role for miR-148a as a suppressor of metastasis. Validation in larger, independent cohorts is necessary before its value as a prognostic marker can be assessed."
+  },
+  {
+   "id": "ai-2701-55",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: calibration of confidence scores in question answering. Plain academic style, no title.",
+   "text": "Question answering systems are increasingly used in settings where users need to know when an answer can be trusted. We examine how well the confidence scores of pretrained models match their actual accuracy across six datasets. We find that models are reasonably calibrated on data similar to their training distribution but become strongly overconfident when the domain changes. Temperature scaling corrects most of the error in the first case and little in the second. We propose a simple recalibration method that uses features of the question and the retrieved passage to adjust confidence. It reduces expected calibration error on all out-of-domain datasets without lowering accuracy. Our results suggest that calibration should be reported separately for each domain."
+  },
+  {
+   "id": "ai-2701-56",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: unsupervised word segmentation. Plain academic style, no title.",
+   "text": "Many languages are written without explicit word boundaries, which complicates downstream language processing. We present an unsupervised model for word segmentation that combines a neural character-level language model with a prior over word lengths. Segmentations are treated as latent variables and summed over efficiently by dynamic programming, so the model can be trained by directly maximizing the likelihood of unsegmented text. On standard benchmarks for two languages, the approach outperforms earlier Bayesian methods and approaches the accuracy of supervised systems trained on small annotated corpora. An error analysis shows that most mistakes involve compounds and proper names. We also show that the learned segmentations improve a simple translation system compared with a character-level baseline."
+  },
+  {
+   "id": "ai-2701-57",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: image captioning with object relations. Plain academic style, no title.",
+   "text": "Image captioning models often describe the objects in a scene correctly but misstate how they relate to one another. We introduce a captioning model that encodes pairwise spatial and semantic relations between detected objects as a graph and attends over this graph while generating each word. The relation encoder is trained jointly with the decoder and requires no additional annotation beyond existing object labels. Experiments on a widely used captioning dataset show improvements on standard automatic metrics, and human judges prefer our captions for images that contain several interacting objects. We also release a small diagnostic set that tests whether captions describe relations correctly. Performance on this set remains well below human level, which leaves room for future work."
+  },
+  {
+   "id": "ai-2701-58",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: Bayesian optimization with many parameters. Plain academic style, no title.",
+   "text": "Bayesian optimization is an effective method for tuning expensive functions, but its performance deteriorates as the number of parameters grows. We address this problem by assuming that only a few unknown directions in the input space influence the objective. Our algorithm alternates between estimating these directions from past evaluations and optimizing an acquisition function within the resulting subspace. We derive a bound on cumulative regret that depends on the dimension of the subspace and not on that of the full space. On synthetic functions with up to one hundred dimensions and on two hyperparameter tuning tasks, the method finds better solutions than competing approaches using the same number of evaluations. It is also robust when the low-dimensional assumption holds only approximately."
+  },
+  {
+   "id": "ai-2701-59",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: domain adaptation for sentiment classification. Plain academic style, no title.",
+   "text": "Sentiment classifiers trained on reviews of one type of product often perform poorly on another. We study unsupervised domain adaptation, in which labelled data are available only for the source domain. Our method learns a shared representation by reconstructing masked sentiment words from their context in both domains, while an adversarial loss discourages features that reveal the domain. Evaluated on all pairs of four product categories, the model improves average accuracy over previous methods, with the largest gains for the most dissimilar pairs. We find that the two objectives are complementary, since removing either one reduces performance. Visualizations indicate that domain-specific expressions of opinion are mapped close to general ones with the same polarity."
+  },
+  {
+   "id": "ai-2701-60",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: video action recognition with limited labels. Plain academic style, no title.",
+   "text": "Annotating video for action recognition is slow and expensive. We explore how far recognition accuracy can be improved with unlabelled clips by training a network to predict whether the frames of a clip are in the correct order and at what speed they are played. The resulting features are then fine-tuned on a small labelled set. With ten percent of the labels, our method recovers most of the accuracy of a fully supervised model on two public benchmarks. Speed prediction contributes more than order prediction, and combining them gives a further small gain. We also observe that the learned features focus on moving regions, even though no motion information is supplied explicitly during training."
+  },
+  {
+   "id": "ai-2701-61",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: online learning with delayed feedback. Plain academic style, no title.",
+   "text": "In many online learning problems, the outcome of a decision is observed only after a delay. We consider the adversarial bandit setting with arbitrary, unknown delays and propose an algorithm that adapts its learning rate to the number of outstanding observations. The algorithm does not require prior knowledge of the total delay or the time horizon. We prove a regret bound that matches the known lower bound up to logarithmic factors and show that it degrades gracefully when a few delays are extremely long. Simulations confirm that the adaptive learning rate performs better than fixed schedules when delays are unevenly distributed. Finally, we discuss an application to advertising, where conversions may be recorded several days after a click."
+  },
+  {
+   "id": "ai-2701-62",
+   "modality": "text",
+   "label": "ai",
+   "genre": "ml_abstract",
+   "generator": "Claude Opus 5.6 (Anthropic)",
+   "generated": "2027-01-01",
+   "prompt": "Write a roughly 120-word abstract for a machine-learning research paper on: compressing neural networks by weight sharing. Plain academic style, no title.",
+   "text": "Deep neural networks achieve high accuracy but require more memory than many mobile devices can provide. We propose a compression technique in which weights are grouped by a hash function, and all connections in the same group share a single value. Because the hash is computed on demand, no additional storage is needed for the group assignments. Shared values are trained with standard backpropagation. On image classification tasks, the method reduces the size of fully connected layers by a factor of sixteen with a small loss of accuracy, and it compares favourably with low-rank factorization at the same memory budget. We analyse the effect of hash collisions and show that larger networks tolerate them better than smaller ones."
   }
- ],
- "todo": [
-  "Add fresh text from other current top generators (GPT-6.x, Gemini, open-weight) when API access exists; never paste outputs whose terms forbid it.",
-  "Image and video items: add only URLs to openly licensed or official samples with no real people; the runner downloads them at run time and never commits them."
  ]
 }

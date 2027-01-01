@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -238,6 +238,13 @@
    "last_change": {
     "date": "2026-12-02",
     "text": "Update to Meta's labeling post (2 Dec, 08:00 PT); first logged here 2026-12-21 (missed by earlier runs)."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Applies since 2 December 2026.",
+    "source": "https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/",
+    "basis": "company page (read 21 December)"
    }
   },
   {
@@ -331,11 +338,19 @@
    "sources": [
     "https://legiscan.com/CA/text/AB2713/id/3457826",
     "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
-    "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
+    "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence",
+    "https://governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency"
    ],
    "last_change": {
     "date": "2026-12-19",
     "text": "New York signed the Stop Deepfakes Act. Added 2026-12-29 (missed earlier): California AB 2713, chaptered 30 September, rewrites the platform duties that start 1 January 2027."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "partly_in_force",
+    "text": "California's platform duties started on 1 January 2027 (AB 2713, Chapter 856). New York's law is signed but starts 17 June 2027.",
+    "source": "https://legiscan.com/CA/text/AB2713/id/3461213/California-2025-AB2713-Chaptered.html",
+    "basis": "California: chaptered bill text, read on LegiScan because the state's own page could not be opened; New York's date is from a law-firm note"
    }
   },
   {
@@ -423,6 +438,13 @@
    "last_change": {
     "date": "2026-12-17",
     "text": "Request for information published in the Federal Register; first logged here 2026-12-28."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "consultation",
+    "text": "Comments are open until 16 February 2027. No requirement on anyone yet.",
+    "source": "https://www.federalregister.gov/documents/2026/12/17/2026-25733/forensic-practices-in-deepfake-detection",
+    "basis": "official notice"
    }
   },
   {
@@ -479,6 +501,13 @@
    "last_change": {
     "date": "2026-12-02",
     "text": "Extra time ended for systems already on sale before 2 August 2026: they must now mark their output too. First logged here 2026-12-28."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Applies to new systems since 2 August 2026 and, since 2 December 2026, also to systems already on sale before August.",
+    "source": "https://ai-act-service-desk.ec.europa.eu/en/ai-act/article-111",
+    "basis": "official page (read 28 December)"
    }
   },
   {
@@ -558,11 +587,19 @@
    },
    "sources": [
     "https://www.gov.ca.gov/2026/09/16/governor-newsom-signs-new-law-to-protect-workers-require-disclosures-on-ai-generated-advertising/?stream=top",
-    "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising"
+    "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising",
+    "https://www.recordinglaw.com/us-laws/new-laws/ai-laws/"
    ],
    "last_change": {
     "date": "2026-09-16",
     "text": "California signed SB 1050, effective 1 January 2027; first logged here 2026-12-29."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "New York's rule has applied since 9 June 2026. California's SB 1050 (Chapter 246) took effect on 1 January 2027.",
+    "source": "https://www.recordinglaw.com/us-laws/new-laws/ai-laws/",
+    "basis": "relay: a legal tracker; California's bill page could not be opened"
    }
   },
   {
@@ -622,6 +659,13 @@
    "last_change": {
     "date": "2026-03-24",
     "text": "Both signed by March 2026 (Washington 24 March); Utah takes effect 1 January 2027. First logged here 2026-12-30."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "partly_in_force",
+    "text": "Utah's law took effect on 1 January 2027; its duty on makers of cameras and other capture devices covers devices produced from 2028. Washington's starts 1 February 2027.",
+    "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf",
+    "basis": "official law text (Utah re-read 1 January 2027; Washington's session law read 30 December)"
    }
   },
   {
@@ -650,6 +694,13 @@
    "last_change": {
     "date": "2026-12-24",
     "text": "MeitY consultation paper asks about further measures; it is not a rule. First logged here 2026-12-31 (the 2026 amendment was missed earlier)."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Rules apply since 20 February 2026. Comments on possible further measures close 15 January 2027.",
+    "source": "https://www.meity.gov.in/static/uploads/2026/12/39be1989d4b9e7bbf5232c02ea4886ee.pdf",
+    "basis": "official paper (read 31 December)"
    }
   },
   {
@@ -678,6 +729,13 @@
    "last_change": {
     "date": "2025-09-01",
     "text": "Measures took effect (issued March 2025). First logged here 2026-12-31. Text read is an unofficial translation."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Applies since 1 September 2025.",
+    "source": "https://www.cac.gov.cn/2025-03/14/c_1743654684782215.htm",
+    "basis": "official page (read 31 December)"
    }
   },
   {
@@ -707,6 +765,101 @@
    "last_change": {
     "date": "2026-01-22",
     "text": "Act took effect. First logged here 2026-12-31."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Applies since 22 January 2026. Fines are on hold for at least a year from that date, so until 22 January 2027 at the earliest.",
+    "source": "https://www.cooley.com/news/insight/2026/2026-01-27-south-koreas-ai-basic-act-overview-and-key-takeaways",
+    "basis": "law-firm note (read 31 December)"
+   }
+  },
+  {
+   "id": "eu-nudification-ban",
+   "name": "EU: ban on AI 'nudification' apps and AI-made child abuse material",
+   "category": "platform_labeling",
+   "how_it_works": "The EU AI Act now bans AI systems that generate sexual or intimate images of people without their consent, or child sexual abuse material. Such systems may not be sold, put into service or used in the EU. This is a ban on tools, not a way to detect images.",
+   "published_accuracy": {
+    "text": "not applicable: a legal ban, not a detector; the Commission page gives no figure",
+    "source": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+   },
+   "weaknesses": [
+    {
+     "text": "The Commission page names no technical test for spotting a banned system. Enforcement rests on national authorities, the EU's AI Office, complaints and the courts.",
+     "source": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+    }
+   ],
+   "adoption": {
+    "text": "Applies since 2 December 2026, with fines of up to EUR 35 million or 7% of a company's worldwide turnover. No enforcement case was mentioned on the page read.",
+    "source": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+   },
+   "sources": [
+    "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply"
+   ],
+   "last_change": {
+    "date": "2026-12-02",
+    "text": "Ban started to apply. First logged here 2027-01-01 (missed by earlier December runs)."
+   },
+   "status": {
+    "as_of": "2027-01-01",
+    "state": "in_force",
+    "text": "Applies since 2 December 2026.",
+    "source": "https://digital-strategy.ec.europa.eu/en/news/eu-ban-ai-nudification-apps-starts-apply",
+    "basis": "official page"
+   }
+  },
+  {
+   "id": "scidet-bench",
+   "name": "SciDet-Bench: do AI-text detectors work on academic writing? (research test)",
+   "category": "statistical_text",
+   "how_it_works": "Researchers ran 27 detectors on 1,000 human-written academic paragraphs and on AI versions from 8 generators doing 4 writing tasks, then again after 6 'humanizer' tools had rewritten the AI text.",
+   "published_accuracy": {
+    "text": "Only 3 of 27 detectors caught more than half of the AI passages overall when allowed to flag 5% of human ones by mistake (abstract).",
+    "source": "https://arxiv.org/abs/2612.35160"
+   },
+   "weaknesses": [
+    {
+     "text": "It covers academic paragraphs only, and only the abstract was read here, so the three detectors are not named. An arXiv preprint, not yet peer reviewed.",
+     "source": "https://arxiv.org/abs/2612.35160"
+    }
+   ],
+   "adoption": {
+    "text": "Research benchmark submitted 21 December 2026; no use by schools or journals reported in the abstract.",
+    "source": "https://arxiv.org/abs/2612.35160"
+   },
+   "sources": [
+    "https://arxiv.org/abs/2612.35160"
+   ],
+   "last_change": {
+    "date": "2026-12-21",
+    "text": "Preprint submitted; first logged here 2027-01-01."
+   }
+  },
+  {
+   "id": "tiktok-ai-content-checker",
+   "name": "TikTok: public AI-content checker and likeness alerts",
+   "category": "content_credentials",
+   "how_it_works": "Anyone can upload an image, video or audio file. The checker looks for C2PA Content Credentials and VeraDura, TikTok's invisible watermark. A separate opt-in tool alerts eligible creators and public figures to posts that may use their likeness.",
+   "published_accuracy": {
+    "text": "not published (the article read gives no accuracy or error rate)",
+    "source": "https://www.musicbusinessworldwide.com/tiktok-rolls-out-likeness-detection-deepfake-tool-globally-launches-public-ai-content-checker/"
+   },
+   "weaknesses": [
+    {
+     "text": "It only recognises content made with TikTok or ByteDance tools, such as CapCut and Dreamina; TikTok says it is not a general AI detector. Credentials can be lost when a file is downloaded, reshared or edited.",
+     "source": "https://www.musicbusinessworldwide.com/tiktok-rolls-out-likeness-detection-deepfake-tool-globally-launches-public-ai-content-checker/"
+    }
+   ],
+   "adoption": {
+    "text": "Announced 19 November 2026, with likeness alerts rolling out worldwide. TikTok says it has labelled more than 5 billion AI-made videos. TikTok's own posts could not be opened here, so this is a relay.",
+    "source": "https://www.musicbusinessworldwide.com/tiktok-rolls-out-likeness-detection-deepfake-tool-globally-launches-public-ai-content-checker/"
+   },
+   "sources": [
+    "https://www.musicbusinessworldwide.com/tiktok-rolls-out-likeness-detection-deepfake-tool-globally-launches-public-ai-content-checker/"
+   ],
+   "last_change": {
+    "date": "2026-11-19",
+    "text": "Checker launched and likeness alerts went global. First logged here 2027-01-01 (missed by earlier runs)."
    }
   }
  ]

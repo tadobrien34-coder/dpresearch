@@ -89,6 +89,8 @@ export function calibrate(score, ev, rule = { band: [0.35, 0.65] }) {
   if (score == null || Number.isNaN(score)) return { p: null, ci: [0, 1], calibrated: false, uncertain: true, reason: 'no classifier score (model unavailable)' };
   if (!ev || ev.status !== 'evaluated' || !ev.calibration?.bins?.length)
     return { p: score, ci: [0, 1], calibrated: false, uncertain: true, reason: 'this modality has not been evaluated yet, so the score is uncalibrated' };
+  if (ev.usable_signal !== true)
+    return { p: null, ci: [0, 1], calibrated: false, uncertain: true, noSignal: true, reason: 'the score carries no usable signal: in our latest test it did not separate AI from human items' };
   const bin = ev.calibration.bins.find(b => score >= b.lo && (score < b.hi || (b.hi >= 1 && score <= 1)));
   if (!bin || !bin.n) return { p: score, ci: [0, 1], calibrated: false, uncertain: true, reason: 'no test examples scored in this range' };
   const p = bin.n_ai / bin.n, ci = wilson(bin.n_ai, bin.n);
@@ -119,8 +121,21 @@ export function explain({ kind, scan, cal, classifier, stats, frames, statsFaile
   else if (classifier) out.push(`The open-weight ${kind} classifier (${classifier.model}) gave a raw score of ${classifier.score.toFixed(2)}${frames ? ` averaged over ${frames} sampled frames (range ${classifier.min.toFixed(2)}–${classifier.max.toFixed(2)})` : ''}.`);
   if (stats) out.push(`Text statistics from a small language model: perplexity ${stats.perplexity.toFixed(1)} over ${stats.tokens} tokens${stats.burstiness != null ? `, burstiness ${stats.burstiness.toFixed(2)} across ${stats.sentences} sentences` : ''}. Low perplexity and low burstiness are typical of model text, but also of formulaic or edited human writing.`);
   else if (statsFailed) out.push('The perplexity and burstiness step could not run (the small language model did not load, or the text had too few sentences), so no text statistics are shown.');
-  if (cal) out.push(cal.calibrated ? `Calibrated on our test set: ${(cal.p * 100).toFixed(0)}% of test items scored in this range were AI-made (95% interval ${(cal.ci[0] * 100).toFixed(0)}–${(cal.ci[1] * 100).toFixed(0)}%, n = ${cal.n}).` : `Not calibrated: ${cal.reason}.`);
+  if (cal) out.push(cal.calibrated ? `Calibrated on our test set: ${(cal.p * 100).toFixed(0)}% of test items scored in this range were AI-made (95% interval ${(cal.ci[0] * 100).toFixed(0)}–${(cal.ci[1] * 100).toFixed(0)}%, n = ${cal.n}).` : cal.noSignal ? 'No probability is given, because the raw score above did not separate AI from human items in our test.' : `Not calibrated: ${cal.reason}.`);
   return out;
+}
+
+const pc = x => (x * 100).toFixed(0) + '%', range = ci => ci ? ` (95% interval ${pc(ci[0])} to ${pc(ci[1])})` : '';
+// Both sentences use only numbers from data/detector_eval.json.
+export function accuracyText(m) {
+  const a = m.primary_auroc ?? m.auroc, ci = m.primary_auroc_ci95 ?? m.auroc_ci95;
+  return `${pc(m.accuracy)} of test items on the right side of the 50% line${range(m.accuracy_ci95)}. It flagged ${m.true_positive_rate == null ? 'an unknown share' : pc(m.true_positive_rate)} of AI items and wrongly flagged ${pc(m.false_positive_rate)} of human items${range(m.false_positive_rate_ci95)}. `
+    + `AUROC ${a.toFixed(2)}${ci ? ` (95% interval ${ci[0].toFixed(2)} to ${ci[1].toFixed(2)})` : ''}; 0.50 is a coin flip, 1.00 is perfect. Tested ${m.test_date} on ${m.n_ai} AI and ${m.n_human} human items.`;
+}
+export function noSignalText(kind, m) {
+  const a = m.primary_auroc ?? m.auroc, ci = m.primary_auroc_ci95 ?? m.auroc_ci95;
+  const how = !ci || (ci[0] <= 0.5 && ci[1] >= 0.5) ? 'ranked AI and human items no better than a coin flip would, as far as this test can show' : ci[1] < 0.5 ? 'ranked human items as more AI-like than the AI items' : 'did better than a coin flip, but on too few items to rely on';
+  return `In our latest test the ${kind} classifier ${how} (AUROC ${a.toFixed(2)}).`;
 }
 
 export const TEXT_CAVEAT = 'AI-text detectors produce false positives, including on writing by non-native English speakers. Never treat this result as proof that someone used AI.';

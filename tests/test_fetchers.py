@@ -45,3 +45,18 @@ def test_paged_fetch_follows_has_more(monkeypatch):
     pages = {1: {"data": [{"name": "a"}], "pagination": {"has_more": True}}, 2: {"data": [{"name": "b"}], "pagination": {"has_more": False}}}
     monkeypatch.setattr(lb, "get_json", lambda url, h=None, **k: pages[int(url.rsplit("=", 1)[1])])
     assert lb.get_paged("https://x/y", {})["data"] == [{"name": "a"}, {"name": "b"}]
+
+
+def test_row_drop_over_a_fifth_is_flagged(tmp_path):
+    import json
+    p = tmp_path / "data/raw/leaderboards/2026-12-17/artificial_analysis.json"
+    p.parent.mkdir(parents=True)
+    p.write_text(json.dumps({"rows": [{}] * 100}))
+    assert lb.row_drop("artificial_analysis", 80, "2026-12-18", tmp_path) is None
+    assert lb.row_drop("artificial_analysis", 79, "2026-12-18", tmp_path) == "rows 100 (2026-12-17) -> 79"
+    assert lb.row_drop("lmarena", 1, "2026-12-18", tmp_path) is None
+
+
+def test_paged_fetch_keeps_the_index_version(monkeypatch):
+    monkeypatch.setattr(lb, "get_json", lambda url, h=None, **k: {"tier": "free", "intelligence_index_version": 5.1, "data": [{"name": "a"}]})
+    assert lb.get_paged("https://x/y", {})["intelligence_index_version"] == 5.1

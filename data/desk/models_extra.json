@@ -1,12 +1,12 @@
 {
- "updated": "2026-12-28",
- "note": "Every field sourced: recent.link is the source; release_date from the Artificial Analysis raw snapshot; prices, index values and Elo cited in text are read by script from data/raw (2026-12-27 for rows refreshed on 2026-12-28).",
+ "updated": "2027-01-01",
+ "note": "Every field sourced: recent.link is the source; release_date from the Artificial Analysis raw snapshot; prices, index values and Elo cited in text are read by script from data/raw.",
  "models": {
   "GPT-6.3 Astra (Max)": {
    "lab": "OpenAI",
    "modality": "multimodal",
    "recent": {
-    "text": "Highest Arena Elo in our file (1548) and the best model with both inputs; $8/$40 per 1M, unchanged since launch.",
+    "text": "Highest Arena score in our file; Arena 1547, AA index 61 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    },
    "release_date": "2026-12-11"
@@ -95,7 +95,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1502 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1502 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -103,7 +103,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1502 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1502 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -111,7 +111,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1497 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1496 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -119,7 +119,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1492 (24 Dec); OpenRouter $10/$50 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1492 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -127,7 +127,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1490 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1490 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -135,7 +135,7 @@
    "lab": "Anthropic",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1483 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1483 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -143,8 +143,8 @@
    "lab": "Google",
    "modality": "multimodal",
    "recent": {
-    "text": "Listed in Google's November roundup (3 Dec) with Neon and Hydrogen; OpenRouter $4/$20 per 1M tokens (13 Dec).",
-    "link": "https://blog.google/innovation-and-ai/technology/ai/google-ai-updates-november-2026/"
+    "text": "Google said on 29 Dec that code from a version of this model was copied in an intrusion; weights are not mentioned.",
+    "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    },
    "release_date": "2026-10-28"
   },
@@ -170,7 +170,7 @@
    "lab": "Google",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1490 (24 Dec); OpenRouter $0.75/$3.75 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1490 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -178,7 +178,7 @@
    "lab": "Google",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1483 (24 Dec); OpenRouter $1.5/$9 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1483 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -194,7 +194,7 @@
    "lab": "Alibaba",
    "modality": null,
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1487. Alibaba's newer Qwen4 Max scores 39 on AA.",
+    "text": "No dated news for this model found in late December; Arena 1487 (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -227,21 +227,21 @@
   "Gemini 4 Argon (High)": {
    "lab": "Google",
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1531 (24 Dec); OpenRouter $4/$20 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1532, AA index 51 carried from 17 Dec (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
   "Claude Fable 5.1 (Max)": {
    "lab": "Anthropic",
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1511 (24 Dec); OpenRouter $10/$50 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1510, AA index 49 carried from 17 Dec (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
   "Claude Opus 5 (Max)": {
    "lab": "Anthropic",
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1506 (24 Dec); OpenRouter $5/$25 per 1M.",
+    "text": "No dated news for this model found in late December; Arena 1506, AA index 44 carried from 17 Dec (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
@@ -310,8 +310,8 @@
    "modality": "multimodal",
    "release_date": "2026-12-21",
    "recent": {
-    "text": "Raw Arena Elo 1458, AA index 49. Two rows joined on 28 Dec, which lowered its rank from 52 to 101.",
-    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    "text": "Released 21 Dec at $2/$10 per 1M; Arena 1459, AA index 49 at this setting (31 Dec files).",
+    "link": "https://artificialanalysis.ai/articles/claude-opus-5-6-and-sonnet-5-6"
    }
   },
   "Claude Sonnet 5.6 (Max, Default Fallback)": {
@@ -326,12 +326,12 @@
   "Muse Spark 1.3 (Max)": {
    "lab": "Meta",
    "recent": {
-    "text": "No model-specific news 21-27 Dec; ranked on Arena alone, raw Elo 1492 (24 Dec).",
+    "text": "No dated news for this model found in late December; Arena 1493, AA index 37 carried from 17 Dec (31 Dec files).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
   "Kimi K3.2 Flash (Max)": {
-   "lab": "moonshot",
+   "lab": "Moonshot",
    "modality": "multimodal",
    "release_date": "2026-12-21",
    "recent": {
@@ -345,6 +345,83 @@
    "recent": {
     "text": "Open weights (MIT), 560B total and 25B active; AA index 41, up from 30 for Ling 3.2 Flash.",
     "link": "https://huggingface.co/inclusionAI/Ling-3.3-flash"
+   }
+  },
+  "Gemini 4 Hydrogen (xHigh)": {
+   "lab": "Google",
+   "recent": {
+    "text": "Google said on 29 Dec that code from a version of this model was copied in an intrusion; weights are not mentioned.",
+    "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+   }
+  },
+  "GPT-6 Astra (Max)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1443, AA index 57 carried from 17 Dec (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "GPT-6.1 Sol (Max)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1446, AA index 55 carried from 17 Dec (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Claude Sonnet 5.5 (xHigh)": {
+   "lab": "Anthropic",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1469, AA index 46 (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Muse Wonder (Max)": {
+   "lab": "Meta",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1505, AA index 40 (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "GPT-6.2 Astra (Max)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1403, AA index 62 carried from 17 Dec (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Kimi K3.1 Pro (Max)": {
+   "lab": "Moonshot",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1457, AA index 43 (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "GPT-6.2 Sol (Max)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1413, AA index 54 (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "GPT-6.1 Terra (Max)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1424, AA index 47 (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "Muse Ember 1.0 (Max)": {
+   "lab": "Meta",
+   "recent": {
+    "text": "No dated news for this model found in late December; Arena 1464, AA index 36 carried from 17 Dec (31 Dec files).",
+    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+   }
+  },
+  "GPT-6.2 Astra (High)": {
+   "lab": "OpenAI",
+   "recent": {
+    "text": "No dated news for this model found in late December; AA index 60 carried from 17 Dec (31 Dec files).",
+    "link": "https://artificialanalysis.ai/api/v2/language/models/free"
    }
   }
  }

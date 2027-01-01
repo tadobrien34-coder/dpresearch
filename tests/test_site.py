@@ -62,3 +62,52 @@ def test_price_capability_chart_matches_raw_feeds(site_url, browser):
     assert {key(r[0]) for r in rows if r[5] == "yes"} == front
     top = max(pts.values(), key=lambda t: (t[1], -t[0]))
     assert f"scores {top[1]:g} at $" in page.inner_text("#pareto h2")
+
+
+def test_latest_top_matches_the_newest_snapshot(tmp_path):
+    """The Overview reads data/latest_top.json; scripts/build_index.py must be run after scripts/build_rankings.py."""
+    import build_index
+    have = json.loads((ROOT / "data/latest_top.json").read_text())
+    want = build_index.latest_top(out=tmp_path / "top.json")
+    assert {k: v for k, v in have.items() if k != "built"} == {k: v for k, v in want.items() if k != "built"}, "run scripts/build_index.py"
+    assert len(have["models"]) == 10 and all(m["prev_rank"] != m["rank"] for m in have["movers"])
+
+
+def test_overview_loads_the_small_file_only(site_url, browser):
+    page = browser.new_page(); seen = []
+    page.on("request", lambda r: seen.append(r.url))
+    page.goto(f"{site_url}#overview"); page.wait_for_selector("#main ol li")
+    assert any(u.endswith("data/latest_top.json") for u in seen)
+    assert not any("data/rankings/20" in u for u in seen)
+    page.close()
+
+
+def test_statement_timeline_matches_the_file_and_works_by_keyboard(site_url, browser):
+    sts = json.loads((ROOT / "data/statements.json").read_text())["statements"]
+    page = browser.new_page(viewport={"width": 375, "height": 800})
+    page.goto(f"{site_url}#leaders"); page.wait_for_selector("#stmt-timeline svg")
+    for b in page.query_selector_all("#stmt-timeline [data-t]"):
+        b.click(); t = b.get_attribute("data-t")
+        want = [s for s in sts if s.get("position", {}).get(t)]
+        assert page.locator("#stmt-timeline .x-pt").count() == len(want) == page.locator("#stl-table tbody tr").count()
+    page.click("#stmt-timeline [data-t=safety]")
+    page.focus("#stmt-timeline .x-pt[tabindex='0']"); a = page.inner_text("#stl-read")
+    page.keyboard.press("ArrowRight")
+    assert page.inner_text("#stl-read") != a and page.locator("#stmt-timeline .x-pt[tabindex='0']").count() == 1
+    page.close()
+
+
+def test_detector_tab_shows_the_numbers_in_the_file(site_url, browser):
+    ev = json.loads((ROOT / "data/detector_eval.json").read_text())
+    page = browser.new_page()
+    page.goto(f"{site_url}#detector"); page.wait_for_selector(".x-scores svg")
+    txt = page.inner_text("#main")
+    for mod, v in ev["modalities"].items():
+        if v["status"] != "evaluated":
+            continue
+        m = v["metrics"]
+        run = json.loads((ROOT / v["run"]).read_text())
+        assert f"AUROC {m['primary_auroc']:.2f} (95% interval {m['primary_auroc_ci95'][0]:.2f} to {m['primary_auroc_ci95'][1]:.2f})" in txt
+        assert page.locator(f"#scores-{mod} .x-pt").count() == m["n_ai"] + m["n_human"] <= len(run["rows"])
+        assert ("no usable signal" in txt) or v["usable_signal"]
+    page.close()

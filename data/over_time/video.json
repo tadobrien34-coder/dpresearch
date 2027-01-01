@@ -1,7 +1,7 @@
 {
  "modality": "video",
  "question": "How far has AI video generation moved since the first notable public release, and what drove each jump?",
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "points": [
   {
    "id": "video-2022-09-29-make-a-video",
@@ -145,6 +145,30 @@
    "what_changed": {
     "text": "Combines several reference images, clips and audio in one request and generates video with sound, aimed at keeping faces and products consistent across shots. The page states no watermark or content credential.",
     "source": "https://bfl.ai/blog/flux-3-1-video"
+   }
+  },
+  {
+   "id": "video-2026-12-14-kling-4-5-preview",
+   "date": "2026-12-14",
+   "model": "Kling 4.5 Preview",
+   "lab": "Kuaishou (Kling AI)",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access",
+    "credit": "Kling AI launch post with the company's own clips; not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis text-to-video with audio, Elo (blind comparisons)",
+    "value": "1270 ± 14, first of the models listed",
+    "unit": "(4,963 comparisons; Muse Video 2 has 1262 ± 13, so the two ranges overlap. Arena's separate vote had Muse Video 2 first on 16 December: see that point)",
+    "source": "https://artificialanalysis.ai/video/leaderboard/text-to-video",
+    "date": "2026-12-31"
+   },
+   "what_changed": {
+    "text": "One generation now runs up to 45 seconds with sound, up from 30 seconds in Kling 4.0, from prompts of up to 16,000 tokens. Kling claims better fast motion, camera moves and physical cause and effect, and adds a cheap 480p draft before the 1080p final. It is a preview, and Kling gives no technical cause.",
+    "source": "https://www.cined.com/kling-4-5-preview-released-45-second-generations-480p-draft-mode-18-new-dialogue-languages/"
    }
   },
   {

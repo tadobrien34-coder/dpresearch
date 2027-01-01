@@ -11,6 +11,9 @@ import sys
 from fetchlib import ROOT, UA, get_json, now, record_status, secret, write_snapshot
 
 
+MAX_ROW_DROP = 0.20
+
+
 def _first(d: dict, *keys):
     for k in keys:
         cur = d
@@ -75,14 +78,26 @@ def get_bytes(url: str, tries: int = 3, timeout: int = 120) -> bytes:
 
 def get_paged(url: str, headers: dict, max_pages: int = 20):
     """Follow ?page=N while pagination.has_more; returns {'data': [...all items...]}."""
-    items, page = [], 1
+    items, page, meta = [], 1, {}
     while page <= max_pages:
         raw = get_json(f"{url}?page={page}", headers)
         items += raw.get("data", []) if isinstance(raw, dict) else raw
+        if page == 1 and isinstance(raw, dict):
+            meta = {k: v for k, v in raw.items() if k not in ("data", "pagination")}
         if not (isinstance(raw, dict) and (raw.get("pagination") or {}).get("has_more")):
             break
         page += 1
-    return {"data": items}
+    return {**meta, "data": items}
+
+
+def row_drop(name: str, n: int, today: str, root=None) -> str | None:
+    """A note when a source has lost more than 20% of its rows since the last earlier snapshot (18 Dec 2026: 189 -> 88, unnoticed)."""
+    base = (root or ROOT) / "data/raw/leaderboards"
+    days = sorted(d.name for d in base.iterdir() if d.name < today and (d / f"{name}.json").exists()) if base.exists() else []
+    if not days:
+        return None
+    was = len(json.loads((base / days[-1] / f"{name}.json").read_text())["rows"])
+    return f"rows {was} ({days[-1]}) -> {n}" if n < (1 - MAX_ROW_DROP) * was else None
 
 
 def parse_generic(raw, metric: str) -> list[dict]:
@@ -100,6 +115,7 @@ def parse_generic(raw, metric: str) -> list[dict]:
 PARSERS = {
     "artificial_analysis": parse_artificial_analysis,
     "lmarena": lambda raw: parse_generic(raw, "arena_elo"),  # parquet path handled in main()
+    "lmarena_style_control": lambda raw: parse_generic(raw, "arena_elo"),  # sensitivity check only, not a ranking input
     "openrouter_rankings": lambda raw: parse_generic(raw, "openrouter_token_share"),
 }
 
@@ -119,16 +135,23 @@ def main() -> int:
                 record_status(f"leaderboards/{name}", False, f"missing secret {src['auth']['secret']}")
                 continue
             headers[src["auth"]["header"]] = key
+        version = None
         try:
             if src.get("format") == "parquet":
                 rows = parse_lmarena_parquet(get_bytes(src["url"]))
             else:
                 raw = get_paged(src["url"], headers) if src.get("paginated") else get_json(src["url"], headers)
                 rows = parse(raw)
+                version = raw.get("intelligence_index_version") if isinstance(raw, dict) else None
             if not rows:
                 raise RuntimeError("parsed 0 rows (schema changed?)")
-            write_snapshot("leaderboards", name, {"source": name, "url": src["url"], "fetched": now(), "rows": rows})
-            record_status(f"leaderboards/{name}", True, f"{len(rows)} rows")
+            fetched = now()
+            drop = row_drop(name, len(rows), fetched[:10])
+            write_snapshot("leaderboards", name, {"source": name, "url": src["url"], "fetched": fetched, "n_rows": len(rows),
+                                                  "index_version": str(version) if version is not None else None,
+                                                  "row_drop_flag": drop, "rows": rows})
+            record_status(f"leaderboards/{name}", True, f"{len(rows)} rows" + (f", index v{version}" if version is not None else "")
+                          + (f"; ROW DROP >20%: {drop}" if drop else ""))
             ok_any = True
         except Exception as e:
             record_status(f"leaderboards/{name}", False, str(e))

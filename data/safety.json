@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -226,6 +226,13 @@
    "version": "from Opus 5.6 launch",
    "date": "2026-12-21",
    "link": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers"
+  },
+  {
+   "lab": "SpaceXAI",
+   "name": "Grok 5 beta: launch page reports refusal and jailbreak results, all its own; the full model card is promised with a later release",
+   "version": "beta launch page",
+   "date": "2026-12-31",
+   "link": "https://spacexsi.com/news/grok-5"
   }
  ],
  "legislation": [
@@ -295,8 +302,8 @@
   {
    "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented 21 Dec. Trump said 27 Dec he will not sign but will let it become law; AP puts that at 1 Jan. Official bill-status record (stored copy, updated 28 Dec) still ends at presentment with no public law number. Checked 31 Dec: not shown as law.",
-   "status_date": "2026-12-31",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented 21 Dec. Trump said 27 Dec he will not sign but will let it become law; the ten-day period (Sundays excluded) ends 1 Jan. Official bill-status record, updated 30 Dec, still ends at presentment with no public law number. Checked 1 Jan: not shown as law.",
+   "status_date": "2027-01-01",
    "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
@@ -309,8 +316,8 @@
   {
    "name": "Draft Artificial Intelligence Law",
    "jurisdiction": "China",
-   "status": "Submitted for first reading on 28 Dec at the NPC Standing Committee session running to 31 Dec: six chapters, 81 articles (Xinhua, RTHK). Text not published. Not law.",
-   "status_date": "2026-12-28",
+   "status": "First reading 28-31 Dec. Full draft text (81 articles) released 31 Dec for 30 days of public comment; read here in an unofficial English translation (chinafactcheck.substack.com). Not law; no adoption date published.",
+   "status_date": "2026-12-31",
    "official_link": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
   },
   {
@@ -347,6 +354,20 @@
    "status": "Enacted (effective date 14 May 2026); developer documentation duties start 1 Jan 2027. A relay says the Attorney General will not enforce for the first three months.",
    "status_date": "2027-01-01",
    "official_link": "https://leg.colorado.gov/bills/SB26-189"
+  },
+  {
+   "name": "Utah HB 276 (digital content provenance)",
+   "jurisdiction": "United States (Utah)",
+   "status": "Enacted; duties from 1 Jan 2027: large platforms detect and show provenance data, and large generative-AI providers embed it in images, video and audio where technically feasible.",
+   "status_date": "2027-01-01",
+   "official_link": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf"
+  },
+  {
+   "name": "California AB 2713 (platform provenance duties)",
+   "jurisdiction": "United States (California)",
+   "status": "Chaptered 30 Sep 2026; from 1 Jan 2027 large platforms must detect, show and let users inspect provenance data, and not knowingly strip it where feasible.",
+   "status_date": "2027-01-01",
+   "official_link": "https://legiscan.com/CA/text/AB2713/id/3457826"
   }
  ]
 }

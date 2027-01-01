@@ -1,10 +1,10 @@
 {
- "updated": "2026-12-28",
+ "updated": "2027-01-01",
  "labs": {
   "OpenAI": {
    "recent": {
-    "text": "21 Dec: invitation-only GPT-Ada; 23 Dec: Altman says OpenAI slowed its progress; 27 Dec: claims a strong BSD proof, not independently checked.",
-    "link": "https://openai.com/index/voyager/"
+    "text": "December: GPT-6.3 Astra, invitation-only GPT-Ada, and 41 research pauses reported for September to November.",
+    "link": "https://openai.com/index/openai-safety-cases-update"
    },
    "reported_users": {
     "value": "more than 1.2B weekly users of OpenAI products (as of October 2026)",
@@ -15,7 +15,7 @@
   },
   "Anthropic": {
    "recent": {
-    "text": "21 Dec: Opus 5.6 and Sonnet 5.6 at unchanged prices; reported a 14-day pilot keeping its newest model off capabilities research.",
+    "text": "December: Opus 5.6 and Sonnet 5.6, higher self-rated risk, and a 14-day hold on its newest model.",
     "link": "https://www.anthropic.com/news/piloting-a-speed-limit"
    },
    "reported_users": {
@@ -27,8 +27,8 @@
   },
   "Google": {
    "recent": {
-    "text": "27 Dec: blocks on breaking cryptography for Gemini 4 Carbon and Neon; 23 Dec: Helium opened for cyber work to approved accounts.",
-    "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/"
+    "text": "29 Dec: disclosed theft of Gemini 4 Hydrogen and Carbon code from a test environment; weights are not mentioned.",
+    "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
    },
    "reported_users": {
     "value": "Gemini app 1B+ monthly active users",
@@ -39,25 +39,25 @@
   },
   "Alibaba": {
    "recent": {
-    "text": "HappyShrimp 2.0 music model imitates a singer from up to three recordings (26 Dec report); no new Qwen text model found 21-27 Dec.",
-    "link": "https://the-decoder.com/alibaba-says-its-new-ai-music-model-happyshrimp-2-0-can-copy-a-singers-voice-accent-and-all/"
+    "text": "Qwen-Image-3.5, a hosted image model without open weights (30 Dec report); no new flagship text model found in December.",
+    "link": "https://emergent.sh/news/qwen-image-3-5-long-edit-chains"
    },
    "specialty": "open-weight and API language models (Qwen)"
   },
   "Meta": {
    "recent": {
-    "text": "21 Dec: Muse Network lets personal agents coordinate with those of people you trust, over an encrypted channel.",
-    "link": "https://about.fb.com/news/2026/12/muse-network-connect-your-muses-and-get-more-done-together/"
+    "text": "December: Muse Video 2 and Muse Image 2 (16 Dec) and open-weight Muse Glimmer 1.5 (18 Dec).",
+    "link": "https://artificialanalysis.ai/articles/meta-muse-glimmer-1-5"
    },
    "specialty": "Muse model family for Meta AI"
   },
-  "moonshot": {
+  "Moonshot": {
    "recent": {
     "text": "Kimi K3.2 Flash launched at $0.30/$1.20 per 1M with a 1M-token context; weights promised in the coming weeks.",
     "link": "https://www.kimi.com/en/blog/kimi-k3-2-flash"
    }
   },
-  "zai": {
+  "Z.ai": {
    "recent": {
     "text": "23 Dec: GLM-5.4 weights published, 754B parameters; the model card lists no benchmark scores for general ability. AA scores it 37 at Max.",
     "link": "https://huggingface.co/zai-org/GLM-5.4"
@@ -82,10 +82,10 @@
    },
    "specialty": "open-weight language models"
   },
-  "xai": {
+  "SpaceXAI": {
    "recent": {
-    "text": "Latest flagship Grok 4.7 launched 21 Sep; LMArena labels the lab 'xai', AA labels it 'SpaceXAI'.",
-    "link": "https://siliconangle.com/2026/09/21/spacex-launches-grok-4-7-with-long-horizon-processing-safety-upgrades/"
+    "text": "31 Dec: Grok 5 beta, by application, at $2/$6 per 1M; Artificial Analysis scores it 60, not yet in our file.",
+    "link": "https://artificialanalysis.ai/articles/grok-5"
    }
   },
   "Amazon": {
@@ -94,10 +94,10 @@
     "link": "https://tech-insider.org/new-ai-models-december-qwen4-35b-a3b-glm-5-4-minimax-m4-weights/"
    }
   },
-  "bytedance": {
+  "ByteDance": {
    "recent": {
-    "text": "No dated news found this week; Dola Seed 2.0 Pro has Arena Elo 1449 (Arena data of 22 Nov).",
-    "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
+    "text": "16 Dec: Seedance 2.6 video model, second on Arena's text-to-video board at 1583.",
+    "link": "https://arena.ai/leaderboard/video/text-to-video"
    }
   },
   "NVIDIA": {
@@ -107,7 +107,7 @@
    },
    "specialty": "GPUs and open models"
   },
-  "thinky": {
+  "Thinking Machines": {
    "recent": {
     "text": "Thinking Machines released the Inkling 2 Mini Base model card on 11 Dec (26.4B total, 5.4B active); no benchmarks published.",
     "link": "https://thinkingmachines.ai/model-card/inkling-2-mini-base/"
@@ -125,16 +125,10 @@
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
    }
   },
-  "meituan": {
+  "Meituan": {
    "recent": {
     "text": "No dated news found this week; LongCat-Flash-Chat Exp (2602) has Arena Elo 1426 (Arena data of 22 Nov).",
     "link": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset"
-   }
-  },
-  "Kimi": {
-   "recent": {
-    "text": "Kimi K3.1 Pro scores 47 on the AA index (13 Dec); same company as 'moonshot', which LMArena uses as the lab name.",
-    "link": "https://artificialanalysis.ai/"
    }
   },
   "MiniMax": {

@@ -1,0 +1,409 @@
+{
+ "publish_date": "2026-12-20",
+ "read": "2027-01-01",
+ "retrieved_copy": "2026-12-23T21:22Z",
+ "source": "https://huggingface.co/datasets/lmarena-ai/leaderboard-dataset/viewer/text_style_control/latest",
+ "note": "First 100 rows of Arena's style-controlled text board, read with the web-fetch tool. Used only for the sensitivity check; not a ranking input.",
+ "rows": [
+  {
+   "model": "GPT-6.3 Astra (Max)",
+   "arena_elo_style_control": 1551.540497
+  },
+  {
+   "model": "Gemini 4 Carbon (High)",
+   "arena_elo_style_control": 1528.30657
+  },
+  {
+   "model": "Gemini 4 Argon (High)",
+   "arena_elo_style_control": 1523.023061
+  },
+  {
+   "model": "Gemini 4 Neon (xHigh)",
+   "arena_elo_style_control": 1514.028857
+  },
+  {
+   "model": "Muse Wonder (Max)",
+   "arena_elo_style_control": 1513.815117
+  },
+  {
+   "model": "Claude Fable 5.2 (Max)",
+   "arena_elo_style_control": 1505.922259
+  },
+  {
+   "model": "Claude Fable 5 (High)",
+   "arena_elo_style_control": 1504.104819
+  },
+  {
+   "model": "Claude Opus 5.5 (High)",
+   "arena_elo_style_control": 1503.376318
+  },
+  {
+   "model": "Claude Opus 4.6 (High)",
+   "arena_elo_style_control": 1502.739782
+  },
+  {
+   "model": "Claude Fable 5.1 (Max)",
+   "arena_elo_style_control": 1501.336177
+  },
+  {
+   "model": "Claude Opus 4.7 (High)",
+   "arena_elo_style_control": 1501.321582
+  },
+  {
+   "model": "Muse Spark 1.3 (Max)",
+   "arena_elo_style_control": 1497.761102
+  },
+  {
+   "model": "Gemini 3.8 Flash (High)",
+   "arena_elo_style_control": 1497.017808
+  },
+  {
+   "model": "Gemini Helium (xHigh)",
+   "arena_elo_style_control": 1496.607683
+  },
+  {
+   "model": "Claude Opus 4.6",
+   "arena_elo_style_control": 1496.284806
+  },
+  {
+   "model": "Gemini 4 Hydrogen (xHigh)",
+   "arena_elo_style_control": 1495.108483
+  },
+  {
+   "model": "Claude Opus 4.7",
+   "arena_elo_style_control": 1494.106134
+  },
+  {
+   "model": "Muse Spark 1.2 (xHigh)",
+   "arena_elo_style_control": 1493.426556
+  },
+  {
+   "model": "Muse Spark 1.1",
+   "arena_elo_style_control": 1491.482748
+  },
+  {
+   "model": "Gemini 3.7 Flash (High)",
+   "arena_elo_style_control": 1490.265895
+  },
+  {
+   "model": "Claude Opus 5 (High)",
+   "arena_elo_style_control": 1489.687107
+  },
+  {
+   "model": "Muse Spark",
+   "arena_elo_style_control": 1489.679717
+  },
+  {
+   "model": "Claude Opus 5 (Max)",
+   "arena_elo_style_control": 1488.648311
+  },
+  {
+   "model": "Kimi K3 (Max)",
+   "arena_elo_style_control": 1487.456563
+  },
+  {
+   "model": "Gemini 3.1 Pro Preview",
+   "arena_elo_style_control": 1487.049366
+  },
+  {
+   "model": "Gemini 3 Pro",
+   "arena_elo_style_control": 1485.691248
+  },
+  {
+   "model": "GPT-5.6 Sol (xHigh)",
+   "arena_elo_style_control": 1485.286052
+  },
+  {
+   "model": "Kimi K3.1 Pro (Max)",
+   "arena_elo_style_control": 1484.815324
+  },
+  {
+   "model": "Qwen3.8-Max",
+   "arena_elo_style_control": 1484.058747
+  },
+  {
+   "model": "GLM-5.3 (Max)",
+   "arena_elo_style_control": 1482.699162
+  },
+  {
+   "model": "Gemini 3.6 Flash (High)",
+   "arena_elo_style_control": 1482.461222
+  },
+  {
+   "model": "GPT-6.1 Sol (Max)",
+   "arena_elo_style_control": 1482.066216
+  },
+  {
+   "model": "Claude Opus 4.8 (High)",
+   "arena_elo_style_control": 1482.054246
+  },
+  {
+   "model": "GPT-5.5 (High)",
+   "arena_elo_style_control": 1481.449468
+  },
+  {
+   "model": "MiMo-V2.6-Pro",
+   "arena_elo_style_control": 1480.517742
+  },
+  {
+   "model": "Gemini 3.5 Flash (High)",
+   "arena_elo_style_control": 1478.413283
+  },
+  {
+   "model": "GPT-6 Astra (Max)",
+   "arena_elo_style_control": 1477.711704
+  },
+  {
+   "model": "GPT-5.5",
+   "arena_elo_style_control": 1476.130588
+  },
+  {
+   "model": "Gemini 3.5 Flash (Medium)",
+   "arena_elo_style_control": 1476.048458
+  },
+  {
+   "model": "Muse Ember 1.0 (Max)",
+   "arena_elo_style_control": 1475.825516
+  },
+  {
+   "model": "GPT-6.1 Terra (Max)",
+   "arena_elo_style_control": 1475.487711
+  },
+  {
+   "model": "GLM-5.2 (Max)",
+   "arena_elo_style_control": 1475.31199
+  },
+  {
+   "model": "GPT-5.2 Chat (20260210)",
+   "arena_elo_style_control": 1475.245163
+  },
+  {
+   "model": "Grok 4.20 Beta 1",
+   "arena_elo_style_control": 1474.996193
+  },
+  {
+   "model": "GPT-5.4 (High)",
+   "arena_elo_style_control": 1474.936368
+  },
+  {
+   "model": "GLM-5.3-Flash",
+   "arena_elo_style_control": 1474.096006
+  },
+  {
+   "model": "Claude Opus 4.8",
+   "arena_elo_style_control": 1473.736962
+  },
+  {
+   "model": "Qwen3.7-Max-Preview",
+   "arena_elo_style_control": 1473.555328
+  },
+  {
+   "model": "Claude Opus 4.5 (High, 32K, 20251101)",
+   "arena_elo_style_control": 1473.519345
+  },
+  {
+   "model": "Claude Sonnet 5.5 (xHigh)",
+   "arena_elo_style_control": 1473.485978
+  },
+  {
+   "model": "GPT-5.5 Instant",
+   "arena_elo_style_control": 1473.414695
+  },
+  {
+   "model": "Gemini 3 Flash",
+   "arena_elo_style_control": 1473.097672
+  },
+  {
+   "model": "Grok 4.20 Beta (Reasoning, 0309)",
+   "arena_elo_style_control": 1472.285603
+  },
+  {
+   "model": "Claude Sonnet 4.6",
+   "arena_elo_style_control": 1472.084633
+  },
+  {
+   "model": "Grok 4.20 Multi-Agent Beta (0309)",
+   "arena_elo_style_control": 1471.422495
+  },
+  {
+   "model": "Claude Opus 4.5 (20251101)",
+   "arena_elo_style_control": 1469.465594
+  },
+  {
+   "model": "GPT-5.6 Terra (xHigh)",
+   "arena_elo_style_control": 1468.286944
+  },
+  {
+   "model": "ERNIE 5.1",
+   "arena_elo_style_control": 1467.118187
+  },
+  {
+   "model": "MiMo-V2.5-Pro",
+   "arena_elo_style_control": 1466.198216
+  },
+  {
+   "model": "GPT-6.2 Sol (Max)",
+   "arena_elo_style_control": 1466.02445
+  },
+  {
+   "model": "Grok 4.1 (Thinking)",
+   "arena_elo_style_control": 1465.468675
+  },
+  {
+   "model": "Grok 4.5",
+   "arena_elo_style_control": 1465.441277
+  },
+  {
+   "model": "Qwen3.5-Max-Preview",
+   "arena_elo_style_control": 1465.228942
+  },
+  {
+   "model": "GLM-5.1",
+   "arena_elo_style_control": 1465.099143
+  },
+  {
+   "model": "GPT-5.4",
+   "arena_elo_style_control": 1464.980971
+  },
+  {
+   "model": "DeepSeek-V4-Pro (High, 20260813)",
+   "arena_elo_style_control": 1463.842524
+  },
+  {
+   "model": "Kimi K2.6",
+   "arena_elo_style_control": 1461.581483
+  },
+  {
+   "model": "Claude Sonnet 5 (High)",
+   "arena_elo_style_control": 1460.965258
+  },
+  {
+   "model": "Qwen3.6-Max-Preview",
+   "arena_elo_style_control": 1459.915362
+  },
+  {
+   "model": "GPT-6 Sol (Max)",
+   "arena_elo_style_control": 1459.818234
+  },
+  {
+   "model": "Grok 4.1",
+   "arena_elo_style_control": 1459.357719
+  },
+  {
+   "model": "GPT-6.2 Astra (Max)",
+   "arena_elo_style_control": 1458.999757
+  },
+  {
+   "model": "MiniMax-M4",
+   "arena_elo_style_control": 1458.557797
+  },
+  {
+   "model": "DeepSeek-V4-Pro",
+   "arena_elo_style_control": 1458.54695
+  },
+  {
+   "model": "Gemini 3 Flash (Minimal)",
+   "arena_elo_style_control": 1458.296905
+  },
+  {
+   "model": "GLM-5",
+   "arena_elo_style_control": 1457.411344
+  },
+  {
+   "model": "Dola Seed 2.0 Pro",
+   "arena_elo_style_control": 1456.93834
+  },
+  {
+   "model": "Hy3",
+   "arena_elo_style_control": 1456.695591
+  },
+  {
+   "model": "Grok 4.6 (High)",
+   "arena_elo_style_control": 1456.6474
+  },
+  {
+   "model": "Claude Sonnet 4.5 (High, 32K, 20250929)",
+   "arena_elo_style_control": 1455.910194
+  },
+  {
+   "model": "GPT-5.1 (High)",
+   "arena_elo_style_control": 1455.394161
+  },
+  {
+   "model": "Gemini 3.5 Flash-Lite",
+   "arena_elo_style_control": 1455.307403
+  },
+  {
+   "model": "Qwen3.7-Plus",
+   "arena_elo_style_control": 1455.168862
+  },
+  {
+   "model": "DeepSeek-V4-Pro Preview (High)",
+   "arena_elo_style_control": 1454.84382
+  },
+  {
+   "model": "Claude Sonnet 4.5 (20250929)",
+   "arena_elo_style_control": 1454.728186
+  },
+  {
+   "model": "GPT-5.6 Luna (xHigh)",
+   "arena_elo_style_control": 1453.417952
+  },
+  {
+   "model": "Gemma 4 31B",
+   "arena_elo_style_control": 1452.640479
+  },
+  {
+   "model": "GPT-5.3 Chat",
+   "arena_elo_style_control": 1450.444833
+  },
+  {
+   "model": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+   "arena_elo_style_control": 1449.817755
+  },
+  {
+   "model": "MiMo-V2.6-Flash",
+   "arena_elo_style_control": 1449.739364
+  },
+  {
+   "model": "Kimi K2.5 (Thinking)",
+   "arena_elo_style_control": 1449.295507
+  },
+  {
+   "model": "ERNIE-5.0-Preview (1203)",
+   "arena_elo_style_control": 1448.723257
+  },
+  {
+   "model": "Step 5 Preview",
+   "arena_elo_style_control": 1448.185165
+  },
+  {
+   "model": "MiMo-V2-Pro",
+   "arena_elo_style_control": 1448.024739
+  },
+  {
+   "model": "Claude Opus 4.1 (20250805)",
+   "arena_elo_style_control": 1447.843206
+  },
+  {
+   "model": "GPT-5.4 mini (High)",
+   "arena_elo_style_control": 1447.47987
+  },
+  {
+   "model": "ERNIE 5.0 (0110)",
+   "arena_elo_style_control": 1445.779081
+  },
+  {
+   "model": "Gemini 2.5 Pro",
+   "arena_elo_style_control": 1445.338443
+  },
+  {
+   "model": "GPT-4.5 Preview (2025-02-27)",
+   "arena_elo_style_control": 1444.569479
+  },
+  {
+   "model": "Mistral 5 Flash (max)",
+   "arena_elo_style_control": 1443.166038
+  }
+ ]
+}

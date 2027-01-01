@@ -1,6 +1,24 @@
 {
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "statements": [
+  {
+   "date": "2026-12-30",
+   "speaker": "Mustafa Suleyman",
+   "role": "CEO, Microsoft AI",
+   "setting": "Fifteen predictions for 2027 posted on X (read through Gizmodo and the South China Morning Post; X not opened)",
+   "kind": "paraphrase",
+   "text": "Predicts a serious loss-of-control incident in 2027 alongside medical breakthroughs, calls the race to self-improving AI \"really dangerous\", and urges \"regulation and a coordinated slow down now\".",
+   "topics": [
+    "timelines",
+    "safety",
+    "regulation"
+   ],
+   "position": {
+    "safety": "expects a serious loss-of-control incident in 2027 (7 Dec: containment first)",
+    "regulation": "asks for regulation and a coordinated slowdown now (new emphasis)"
+   },
+   "link": "https://gizmodo.com/microsofts-ai-chief-just-outlined-his-2027-predictions-theyre-pretty-bleak-2000858875"
+  },
   {
    "date": "2026-12-30",
    "speaker": "Dario Amodei",

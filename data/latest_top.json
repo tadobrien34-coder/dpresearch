@@ -1,0 +1,229 @@
+{
+ "snapshot": "2027-01-01",
+ "date": "2027-01-01",
+ "built": "2027-01-01T07:04:08Z",
+ "method_version": "1.1.0",
+ "movement_basis": "recomputed: method 1.0.0 -> 1.1.0",
+ "previous": "2026-12-31",
+ "n_scored": 612,
+ "models": [
+  {
+   "rank": 1,
+   "prev_rank": 1,
+   "movement": "–",
+   "model": "GPT-6.3 Astra (Max)",
+   "lab": "OpenAI",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 2,
+   "prev_rank": 2,
+   "movement": "–",
+   "model": "Gemini 4 Neon (xHigh)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 3,
+   "prev_rank": 3,
+   "movement": "–",
+   "model": "Claude Fable 5.2 (Max, Default Fallback)",
+   "lab": "Anthropic",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 4,
+   "prev_rank": 4,
+   "movement": "–",
+   "model": "Gemini 4 Carbon (High)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 5,
+   "prev_rank": 5,
+   "movement": "–",
+   "model": "Gemini Helium (xHigh)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 6,
+   "prev_rank": 6,
+   "movement": "–",
+   "model": "Claude Opus 5.6 (Medium)",
+   "lab": "Anthropic",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 7,
+   "prev_rank": 7,
+   "movement": "–",
+   "model": "Gemini 4 Argon (High)",
+   "lab": "Google",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 8,
+   "prev_rank": 8,
+   "movement": "–",
+   "model": "Gemini 4 Hydrogen (xHigh)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 9,
+   "prev_rank": 9,
+   "movement": "–",
+   "model": "Claude Fable 5.1 (Max)",
+   "lab": "Anthropic",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  },
+  {
+   "rank": 10,
+   "prev_rank": 10,
+   "movement": "–",
+   "model": "Claude Opus 5.5 (High)",
+   "lab": "Anthropic",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 0
+   }
+  }
+ ],
+ "movers": [
+  {
+   "rank": 283,
+   "prev_rank": 277,
+   "movement": "▼6",
+   "model": "o1 (2024-12-17)",
+   "lab": "OpenAI",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -6
+   }
+  },
+  {
+   "rank": 153,
+   "prev_rank": 148,
+   "movement": "▼5",
+   "model": "Step 5 Preview",
+   "lab": "StepFun",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -5
+   }
+  },
+  {
+   "rank": 177,
+   "prev_rank": 172,
+   "movement": "▼5",
+   "model": "Claude Opus 4.1 (Thinking 16K, 20250805)",
+   "lab": "Anthropic",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -5
+   }
+  },
+  {
+   "rank": 216,
+   "prev_rank": 211,
+   "movement": "▼5",
+   "model": "Grok 4 Fast (Non-Reasoning)",
+   "lab": "SpaceXAI",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -5
+   }
+  },
+  {
+   "rank": 422,
+   "prev_rank": 427,
+   "movement": "▲5",
+   "model": "GPT-4 Turbo Preview (0125)",
+   "lab": "OpenAI",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 5
+   }
+  },
+  {
+   "rank": 194,
+   "prev_rank": 190,
+   "movement": "▼4",
+   "model": "Gemini 3.1 Flash-Lite Preview",
+   "lab": "Google",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -4
+   }
+  },
+  {
+   "rank": 385,
+   "prev_rank": 389,
+   "movement": "▲4",
+   "model": "GPT-4.1 nano (2025-04-14)",
+   "lab": "OpenAI",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 4
+   }
+  },
+  {
+   "rank": 122,
+   "prev_rank": 119,
+   "movement": "▼3",
+   "model": "GLM-4.6",
+   "lab": "Z.ai",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -3
+   }
+  }
+ ]
+}
