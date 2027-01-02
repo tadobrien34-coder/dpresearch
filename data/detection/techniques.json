@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "techniques": [
   {
    "id": "synthid-c2pa-google-images",
@@ -316,7 +316,7 @@
    "id": "state-provenance-laws-ca-ny",
    "name": "US state provenance-data laws (California AI Transparency Act; New York Stop Deepfakes Act)",
    "category": "platform_labeling",
-   "how_it_works": "AI output carries embedded provenance data (New York names C2PA as an example). From 1 January 2027 California's large online platforms must detect it, indicate what it shows about AI generation or device capture, let users inspect it, and not knowingly strip it where technically feasible (AB 2713, Chapter 856). New York also bars large platforms from stripping it.",
+   "how_it_works": "AI output carries embedded provenance data (New York names C2PA as an example). From 1 January 2027 California's large online platforms must detect it, indicate what it shows about AI generation or device capture, let users inspect it, and not knowingly strip it where technically feasible (AB 2713, Chapter 856). New York also bars large platforms from stripping it. Also from that date, AI model hosting platforms may not knowingly offer a system that does not place the required disclosures.",
    "published_accuracy": {
     "text": "not applicable: these are legal duties, not a detector; neither source gives an accuracy figure",
     "source": "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence"
@@ -339,18 +339,19 @@
     "https://legiscan.com/CA/text/AB2713/id/3457826",
     "https://www.morganlewis.com/pubs/2026/08/new-california-ai-disclosure-rules-become-operative",
     "https://www.mayerbrown.com/en/insights/publications/2026/12/new-york-enacts-laws-applicable-to-developers-of-artificial-intelligence",
-    "https://governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency"
+    "https://governor.ny.gov/news/ai-safety-governor-hochul-signs-legislation-help-identify-deepfakes-and-increase-transparency",
+    "https://rits.shanghai.nyu.edu/ai/californias-ai-transparency-act-turns-to-model-hosts-on-january-1/"
    ],
    "last_change": {
-    "date": "2026-12-19",
-    "text": "New York signed the Stop Deepfakes Act. Added 2026-12-29 (missed earlier): California AB 2713, chaptered 30 September, rewrites the platform duties that start 1 January 2027."
+    "date": "2027-01-01",
+    "text": "California's platform duties took effect. The hosting-platform duty (Business and Professions Code 22757.3.2) was added here on 2027-01-02; it was missing before."
    },
    "status": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "state": "partly_in_force",
-    "text": "California's platform duties started on 1 January 2027 (AB 2713, Chapter 856). New York's law is signed but starts 17 June 2027.",
+    "text": "California's platform duties, including the one on AI model hosting platforms (AB 853), started on 1 January 2027. New York's law is signed but starts 17 June 2027.",
     "source": "https://legiscan.com/CA/text/AB2713/id/3461213/California-2025-AB2713-Chaptered.html",
-    "basis": "California: chaptered bill text, read on LegiScan because the state's own page could not be opened; New York's date is from a law-firm note"
+    "basis": "California: chaptered bill text on LegiScan (re-read 2 January); hosting-platform duty from a university explainer; New York's date from a law-firm note"
    }
   },
   {
@@ -588,18 +589,20 @@
    "sources": [
     "https://www.gov.ca.gov/2026/09/16/governor-newsom-signs-new-law-to-protect-workers-require-disclosures-on-ai-generated-advertising/?stream=top",
     "https://www.manatt.com/insights/newsletters/client-alert/california-joins-new-york-in-requiring-disclosure-of-synthetic-performers-in-advertising",
-    "https://www.recordinglaw.com/us-laws/new-laws/ai-laws/"
+    "https://www.recordinglaw.com/us-laws/new-laws/ai-laws/",
+    "https://legiscan.com/CA/text/SB1050",
+    "https://www.morganlewis.com/pubs/2026/10/california-requires-disclosures-for-ai-generated-performers-in-advertising"
    ],
    "last_change": {
     "date": "2026-09-16",
     "text": "California signed SB 1050, effective 1 January 2027; first logged here 2026-12-29."
    },
    "status": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "state": "in_force",
-    "text": "New York's rule has applied since 9 June 2026. California's SB 1050 (Chapter 246) took effect on 1 January 2027.",
-    "source": "https://www.recordinglaw.com/us-laws/new-laws/ai-laws/",
-    "basis": "relay: a legal tracker; California's bill page could not be opened"
+    "text": "New York's rule has applied since 9 June 2026. California's SB 1050 (Chapter 246) took effect on 1 January 2027; advertising platforms must also remove a non-compliant ad once served with a court order.",
+    "source": "https://legiscan.com/CA/text/SB1050",
+    "basis": "chaptered bill text on LegiScan (chapter and duties); effective date from a law-firm note of 29 October 2026"
    }
   },
   {
@@ -654,18 +657,19 @@
    },
    "sources": [
     "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf",
-    "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/1170-S2.SL.htm"
+    "https://lawfilesext.leg.wa.gov/biennium/2025-26/Htm/Bills/Session%20Laws/House/1170-S2.SL.htm",
+    "https://le.utah.gov/xcode/Title13/Chapter72C/C13-72c-S201_2026050620270101.html"
    ],
    "last_change": {
     "date": "2026-03-24",
     "text": "Both signed by March 2026 (Washington 24 March); Utah takes effect 1 January 2027. First logged here 2026-12-30."
    },
    "status": {
-    "as_of": "2027-01-01",
+    "as_of": "2027-01-02",
     "state": "partly_in_force",
     "text": "Utah's law took effect on 1 January 2027; its duty on makers of cameras and other capture devices covers devices produced from 2028. Washington's starts 1 February 2027.",
     "source": "https://le.utah.gov/Session/2026/bills/enrolled/HB0276.pdf",
-    "basis": "official law text (Utah re-read 1 January 2027; Washington's session law read 30 December)"
+    "basis": "official Utah Code page, section 13-72c-201 (read 2 January 2027); Washington's session law read 30 December"
    }
   },
   {
@@ -860,6 +864,63 @@
    "last_change": {
     "date": "2026-11-19",
     "text": "Checker launched and likeness alerts went global. First logged here 2027-01-01 (missed by earlier runs)."
+   }
+  },
+  {
+   "id": "aasist4-speech-deepfake-detector",
+   "name": "AASIST4: open speech-deepfake (cloned voice) detector (research)",
+   "category": "image_video_forensics",
+   "how_it_works": "A model that listens to a speech clip and scores whether it is real or machine-made. It joins a multilingual speech encoder (W2V-BERT 2.0) to a deeper version of the AASIST classifier, trained on about 26,000 hours of audio from 42 collections in more than 40 languages.",
+   "published_accuracy": {
+    "text": "Authors' own test: 4.05% pooled equal error rate (the point where false alarms and misses are equally frequent) over 15 public benchmarks, against 16.3% for the best released detector scored on all 15.",
+    "source": "https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189"
+   },
+   "weaknesses": [
+    {
+     "text": "The authors say unseen generator families, adversarial filtering, unit-selection speech and commercial voices remain hard. Self-reported preprint; read here through a news summary, not the paper itself.",
+     "source": "https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189"
+    }
+   ],
+   "adoption": {
+    "text": "The authors say they release the model, code and data. No use by platforms or institutions reported.",
+    "source": "https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189"
+   },
+   "sources": [
+    "https://letsdatascience.com/news/aasist4-speech-deepfake-detector-cuts-pooled-error-fourfold-afee6189",
+    "https://hyper.ai/en/papers/2612.23279",
+    "https://arxiv.org/abs/2612.23279v1"
+   ],
+   "last_change": {
+    "date": "2026-12-14",
+    "text": "Preprint posted to arXiv (2612.23279); first logged here 2027-01-02 (missed earlier)."
+   }
+  },
+  {
+   "id": "google-cloud-fraud-defense-recaptcha",
+   "name": "Google Cloud Fraud Defense (the successor to reCAPTCHA)",
+   "category": "captcha_bot_detection",
+   "how_it_works": "Sites score humans, bots and AI agents and allow or block them by risk, automation type and agent identity, using standards such as Web Bot Auth. Suspicious visitors can be asked to scan a QR code with a phone to show a person is present.",
+   "published_accuracy": {
+    "text": "not published (Google's launch post gives no detection or false-positive rate; it reports an average 51% fall in account takeovers, a company figure)",
+    "source": "https://cloud.google.com/blog/products/identity-security/introducing-google-cloud-fraud-defense-the-next-evolution-of-recaptcha"
+   },
+   "weaknesses": [
+    {
+     "text": "The launch post states no limits. Our reading: the QR step needs a second device with a camera, and it shows that someone scanned the code, not who or why.",
+     "source": "https://cloud.google.com/blog/products/identity-security/introducing-google-cloud-fraud-defense-the-next-evolution-of-recaptcha"
+    }
+   ],
+   "adoption": {
+    "text": "Announced 22 April 2026. Existing reCAPTCHA customers became Fraud Defense customers automatically; Google says it protects over 14 million domains.",
+    "source": "https://cloud.google.com/blog/products/identity-security/introducing-google-cloud-fraud-defense-the-next-evolution-of-recaptcha"
+   },
+   "sources": [
+    "https://cloud.google.com/blog/products/identity-security/introducing-google-cloud-fraud-defense-the-next-evolution-of-recaptcha",
+    "https://heise.de/-11273871"
+   ],
+   "last_change": {
+    "date": "2026-04-22",
+    "text": "Launched at Google Cloud Next; first logged here 2027-01-02 (missed earlier)."
    }
   }
  ]

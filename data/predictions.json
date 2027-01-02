@@ -161,7 +161,9 @@
    "resolve_by": "2027-01-15",
    "criterion": "scripts/weekly_decomposition.py group 'US closed labs', counted over consecutive snapshots dated 2026-12-27 to 2027-01-15, shows at most 2 changes.",
    "basis": "Two changes in 1,732 model-intervals since 9 Dec, both on one model; new launches could bring cuts. Judgement.",
-   "status": "open"
+   "status": "wrong",
+   "resolved": "2027-01-02",
+   "resolution_note": "Already over the limit: scripts/weekly_decomposition.py on snapshots to 2027-01-01 counts three changes since 2026-12-27, Gemini 3.6, 3.7 and 3.8 Flash, all between the 31 December and 1 January snapshots. Later snapshots can only add to the count."
   },
   {
    "id": "ai-2027-01-01-02",

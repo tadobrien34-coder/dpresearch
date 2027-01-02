@@ -15,8 +15,8 @@
   },
   "Anthropic": {
    "recent": {
-    "text": "December: Opus 5.6 and Sonnet 5.6, higher self-rated risk, and a 14-day hold on its newest model.",
-    "link": "https://www.anthropic.com/news/piloting-a-speed-limit"
+    "text": "1 Jan: says chat titles and some location data went to fraud vendor Sift by mistake; apologised.",
+    "link": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
    },
    "reported_users": {
     "value": "users not published; more than 11,900 customers with at least $100k trailing revenue (30 Sep 2026)",
@@ -27,8 +27,8 @@
   },
   "Google": {
    "recent": {
-    "text": "29 Dec: disclosed theft of Gemini 4 Hydrogen and Carbon code from a test environment; weights are not mentioned.",
-    "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/"
+    "text": "1 Jan: Gemini 3.8 and 3.6 Flash list prices doubled, as scheduled at launch.",
+    "link": "https://ai.google.dev/gemini-api/docs/pricing?authuser=9"
    },
    "reported_users": {
     "value": "Gemini app 1B+ monthly active users",
@@ -84,7 +84,7 @@
   },
   "SpaceXAI": {
    "recent": {
-    "text": "31 Dec: Grok 5 beta, by application, at $2/$6 per 1M; Artificial Analysis scores it 60, not yet in our file.",
+    "text": "31 Dec: Grok 5 beta at $2/$6 per 1M tokens; Artificial Analysis scores it 60 at high and max effort.",
     "link": "https://artificialanalysis.ai/articles/grok-5"
    }
   },

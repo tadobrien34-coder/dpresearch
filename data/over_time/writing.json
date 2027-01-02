@@ -1,7 +1,7 @@
 {
  "modality": "writing",
  "question": "How much better has AI writing become since the first notable public text generator, and what drove each jump?",
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "points": [
   {
    "id": "writing-2019-02-14-gpt-2",
@@ -241,6 +241,30 @@
    "what_changed": {
     "text": "Anthropic reports FrontierCode 2.0 at medium effort up from 31% (Opus 5.5) to 56% and the AA index at medium effort from 45 to 59, at unchanged prices; it says the model reads sources more closely and checks its work more. The post gives no training or architecture cause.",
     "source": "https://www.anthropic.com/claude-opus-5-6"
+   }
+  },
+  {
+   "id": "writing-2026-12-31-grok-5",
+   "date": "2026-12-31",
+   "model": "Grok 5",
+   "lab": "SpaceXAI",
+   "kind": "new_frontier",
+   "sample": {
+    "type": "link",
+    "label": "official sample, prompt differs",
+    "url": "https://spacexsi.com/news/grok-5",
+    "credit": "SpaceXSI launch post (coding and 3D demos; no writing sample published); not hosted by us"
+   },
+   "metric": {
+    "name": "Artificial Analysis Intelligence Index",
+    "value": 60,
+    "unit": "(Max and High effort; Claude Opus 5.6 Max 65, GPT-6.3 Astra Max 61 in our 1 Jan file)",
+    "source": "https://artificialanalysis.ai/articles/grok-5",
+    "date": "2027-01-01"
+   },
+   "what_changed": {
+    "text": "SpaceXSI says Grok 5, a beta, is a 1.8-trillion-parameter looped transformer (layers are run more than once) trained on 100 trillion tokens with a new C++ training stack. Its gains claimed are mainly in engineering and coding; it still trails Claude Opus 5.6 on several of its own listed tests.",
+    "source": "https://spacexsi.com/news/grok-5"
    }
   }
  ]

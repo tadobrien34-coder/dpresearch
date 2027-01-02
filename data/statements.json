@@ -1,6 +1,35 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "statements": [
+  {
+   "date": "2027-01-01",
+   "speaker": "Rahul Patil",
+   "role": "Engineering lead, Anthropic",
+   "setting": "Apology on X after Anthropic's help-page notice on data sent to Sift (reported by The Next Web; X not opened)",
+   "kind": "paraphrase",
+   "text": "Apologised for Anthropic sending chat titles and other data to its fraud-prevention vendor. The company's notice says it should not have sent them and that it is auditing what it shares with all vendors.",
+   "topics": [
+    "safety",
+    "other"
+   ],
+   "link": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy"
+  },
+  {
+   "date": "2026-12-31",
+   "speaker": "Elon Musk",
+   "role": "CEO, SpaceX (xAI)",
+   "setting": "Post on X about Grok 5 (as quoted by The Next Web, 1 Jan; X refused the fetch)",
+   "kind": "quote",
+   "text": "\"Grok 5 is NOT nerfed for helping you with your AI/SI work and scores #1 in the world at doing so.\"",
+   "topics": [
+    "openness",
+    "other"
+   ],
+   "position": {
+    "openness": "offers Grok 5 for others' AI research; the company's use policy still bars competing Grok-related products (wording unclear, per the report)"
+   },
+   "link": "https://thenextweb.com/news/musk-grok-5-not-nerfed-ai-research-rules-ban-rivals"
+  },
   {
    "date": "2026-12-30",
    "speaker": "Mustafa Suleyman",

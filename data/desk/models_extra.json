@@ -423,6 +423,38 @@
     "text": "No dated news for this model found in late December; AA index 60 carried from 17 Dec (31 Dec files).",
     "link": "https://artificialanalysis.ai/api/v2/language/models/free"
    }
+  },
+  "Grok 5 (High)": {
+   "lab": "SpaceXAI",
+   "release_date": "2026-12-31",
+   "recent": {
+    "text": "Beta by application, released 31 Dec at $2/$6 per 1M tokens; safety model card promised later.",
+    "link": "https://spacexsi.com/news/grok-5"
+   }
+  },
+  "Grok 5 (Max)": {
+   "lab": "SpaceXAI",
+   "release_date": "2026-12-31",
+   "recent": {
+    "text": "Beta by application, released 31 Dec at $2/$6 per 1M tokens; safety model card promised later.",
+    "link": "https://spacexsi.com/news/grok-5"
+   }
+  },
+  "Grok 5 (Medium)": {
+   "lab": "SpaceXAI",
+   "release_date": "2026-12-31",
+   "recent": {
+    "text": "Beta by application, released 31 Dec at $2/$6 per 1M tokens; safety model card promised later.",
+    "link": "https://spacexsi.com/news/grok-5"
+   }
+  },
+  "Grok 5 (Low)": {
+   "lab": "SpaceXAI",
+   "release_date": "2026-12-31",
+   "recent": {
+    "text": "Beta by application, released 31 Dec at $2/$6 per 1M tokens; safety model card promised later.",
+    "link": "https://spacexsi.com/news/grok-5"
+   }
   }
  }
 }

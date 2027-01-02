@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "incidents": [
   {
    "date": "2026-08-04",
@@ -105,6 +105,16 @@
    "date": "2026-12-30",
    "summary": "Proposed class action Boswell v. Anthropic alleges the Claude Desktop Umber Finch check inspected computers without users' consent. Allegations only.",
    "source": "https://www.hallattorneys.com/dockets/anthropic"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "Anthropic disabled a second undisclosed desktop-app component, Glistening Summit, which Axios reports checked graphics hardware and signs of automation and could serve as a device fingerprint (via StockAnalysis).",
+   "source": "https://stockanalysis.com/news/anthropic-claude-second-hidden-tracking-tool/"
+  },
+  {
+   "date": "2027-01-01",
+   "summary": "Anthropic reports that chat, project and artifact titles, some page addresses and some mobile location data went to its fraud vendor Sift unintentionally (titles June 2024 to December 2026 on web and desktop; location from app versions of September 2025 to July 2026). Number of users not published. Sift says it did not train on the titles and is helping delete the data.",
+   "source": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
   }
  ],
  "frameworks": [
@@ -302,8 +312,8 @@
   {
    "name": "Export Controls Modernization Act of 2026 (S. 6088): Chip Security Act, AI OVERWATCH Act, MATCH Act and two more chip-export bills in one package",
    "jurisdiction": "United States (Congress)",
-   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented 21 Dec. Trump said 27 Dec he will not sign but will let it become law; the ten-day period (Sundays excluded) ends 1 Jan. Official bill-status record, updated 30 Dec, still ends at presentment with no public law number. Checked 1 Jan: not shown as law.",
-   "status_date": "2027-01-01",
+   "status": "Passed Senate 20 Dec and House 331-0 on 21 Dec; presented 21 Dec. Trump said 27 Dec he will not sign but will let it become law; the ten-day period (Sundays excluded) ends 1 Jan. Official bill-status record, updated 30 Dec, still ends at presentment with no public law number. Checked 1 Jan: not shown as law. 2 Jan: period has run out by count and relays report enactment on 1 Jan; the official record (same 30 Dec update) still shows no law number.",
+   "status_date": "2027-01-02",
    "official_link": "https://www.govinfo.gov/bulkdata/BILLSTATUS/119/s/BILLSTATUS-119s6088.xml"
   },
   {
@@ -316,8 +326,8 @@
   {
    "name": "Draft Artificial Intelligence Law",
    "jurisdiction": "China",
-   "status": "First reading 28-31 Dec. Full draft text (81 articles) released 31 Dec for 30 days of public comment; read here in an unofficial English translation (chinafactcheck.substack.com). Not law; no adoption date published.",
-   "status_date": "2026-12-31",
+   "status": "First reading 28-31 Dec. Full draft text (81 articles) released 31 Dec for 30 days of public comment; read here in an unofficial English translation (chinafactcheck.substack.com). Not law; no adoption date published. Comments close 29 Jan; top fine 10 million yuan (The Next Web, 1 Jan).",
+   "status_date": "2027-01-01",
    "official_link": "https://english.news.cn/20261228/3cfad8b03c9b404b8c425c72d2aae513/c.html"
   },
   {
@@ -368,6 +378,13 @@
    "status": "Chaptered 30 Sep 2026; from 1 Jan 2027 large platforms must detect, show and let users inspect provenance data, and not knowingly strip it where feasible.",
    "status_date": "2027-01-01",
    "official_link": "https://legiscan.com/CA/text/AB2713/id/3457826"
+  },
+  {
+   "name": "Colorado HB 26-1263 (conversational AI services)",
+   "jurisdiction": "United States (Colorado)",
+   "status": "Became law 29 May 2026. Bill summary says duties start 1 Jan 2027 (the session-law table lists 12 Aug 2026): disclose that the service is AI, extra protections for minors, a self-harm protocol with annual reports to the attorney general.",
+   "status_date": "2027-01-02",
+   "official_link": "https://leg.colorado.gov/bills/HB26-1263"
   }
  ]
 }

@@ -1,11 +1,11 @@
 {
- "snapshot": "2027-01-01",
- "date": "2027-01-01",
- "built": "2027-01-01T07:04:08Z",
+ "snapshot": "2027-01-02",
+ "date": "2027-01-02",
+ "built": "2027-01-02T09:55:31Z",
  "method_version": "1.1.0",
- "movement_basis": "recomputed: method 1.0.0 -> 1.1.0",
- "previous": "2026-12-31",
- "n_scored": 612,
+ "movement_basis": "recomputed: aliases",
+ "previous": "2027-01-01",
+ "n_scored": 535,
  "models": [
   {
    "rank": 1,
@@ -21,26 +21,26 @@
   },
   {
    "rank": 2,
-   "prev_rank": 2,
-   "movement": "–",
-   "model": "Gemini 4 Neon (xHigh)",
-   "lab": "Google",
-   "low_coverage": false,
-   "movement_parts": {
-    "scores": 0,
-    "entries": 0
-   }
-  },
-  {
-   "rank": 3,
    "prev_rank": 3,
-   "movement": "–",
+   "movement": "▲1",
    "model": "Claude Fable 5.2 (Max, Default Fallback)",
    "lab": "Anthropic",
    "low_coverage": false,
    "movement_parts": {
     "scores": 0,
-    "entries": 0
+    "entries": 1
+   }
+  },
+  {
+   "rank": 3,
+   "prev_rank": 2,
+   "movement": "▼1",
+   "model": "Gemini 4 Neon (xHigh)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -1
    }
   },
   {
@@ -57,172 +57,172 @@
   },
   {
    "rank": 5,
-   "prev_rank": 5,
-   "movement": "–",
-   "model": "Gemini Helium (xHigh)",
-   "lab": "Google",
-   "low_coverage": false,
-   "movement_parts": {
-    "scores": 0,
-    "entries": 0
-   }
-  },
-  {
-   "rank": 6,
    "prev_rank": 6,
-   "movement": "–",
+   "movement": "▲1",
    "model": "Claude Opus 5.6 (Medium)",
    "lab": "Anthropic",
    "low_coverage": false,
    "movement_parts": {
     "scores": 0,
-    "entries": 0
+    "entries": 1
+   }
+  },
+  {
+   "rank": 6,
+   "prev_rank": 5,
+   "movement": "▼1",
+   "model": "Gemini Helium (xHigh)",
+   "lab": "Google",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": -1
    }
   },
   {
    "rank": 7,
-   "prev_rank": 7,
-   "movement": "–",
-   "model": "Gemini 4 Argon (High)",
-   "lab": "Google",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": 0
-   }
-  },
-  {
-   "rank": 8,
    "prev_rank": 8,
-   "movement": "–",
+   "movement": "▲1",
    "model": "Gemini 4 Hydrogen (xHigh)",
    "lab": "Google",
    "low_coverage": false,
    "movement_parts": {
     "scores": 0,
-    "entries": 0
+    "entries": 1
    }
   },
   {
-   "rank": 9,
-   "prev_rank": 9,
-   "movement": "–",
-   "model": "Claude Fable 5.1 (Max)",
-   "lab": "Anthropic",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": 0
-   }
-  },
-  {
-   "rank": 10,
+   "rank": 8,
    "prev_rank": 10,
-   "movement": "–",
+   "movement": "▲2",
    "model": "Claude Opus 5.5 (High)",
    "lab": "Anthropic",
    "low_coverage": false,
    "movement_parts": {
     "scores": 0,
-    "entries": 0
-   }
-  }
- ],
- "movers": [
-  {
-   "rank": 283,
-   "prev_rank": 277,
-   "movement": "▼6",
-   "model": "o1 (2024-12-17)",
-   "lab": "OpenAI",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": -6
+    "entries": 2
    }
   },
   {
-   "rank": 153,
-   "prev_rank": 148,
-   "movement": "▼5",
-   "model": "Step 5 Preview",
-   "lab": "StepFun",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": -5
-   }
-  },
-  {
-   "rank": 177,
-   "prev_rank": 172,
-   "movement": "▼5",
-   "model": "Claude Opus 4.1 (Thinking 16K, 20250805)",
-   "lab": "Anthropic",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": -5
-   }
-  },
-  {
-   "rank": 216,
-   "prev_rank": 211,
-   "movement": "▼5",
-   "model": "Grok 4 Fast (Non-Reasoning)",
-   "lab": "SpaceXAI",
-   "low_coverage": true,
-   "movement_parts": {
-    "scores": 0,
-    "entries": -5
-   }
-  },
-  {
-   "rank": 422,
-   "prev_rank": 427,
+   "rank": 9,
+   "prev_rank": 14,
    "movement": "▲5",
-   "model": "GPT-4 Turbo Preview (0125)",
-   "lab": "OpenAI",
-   "low_coverage": true,
+   "model": "Claude Sonnet 5.6 (Medium)",
+   "lab": "Anthropic",
+   "low_coverage": false,
    "movement_parts": {
     "scores": 0,
     "entries": 5
    }
   },
   {
-   "rank": 194,
-   "prev_rank": 190,
-   "movement": "▼4",
-   "model": "Gemini 3.1 Flash-Lite Preview",
+   "rank": 10,
+   "prev_rank": 15,
+   "movement": "▲5",
+   "model": "Claude Sonnet 5.5 (xHigh)",
+   "lab": "Anthropic",
+   "low_coverage": false,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 5
+   }
+  }
+ ],
+ "movers": [
+  {
+   "rank": 296,
+   "prev_rank": 612,
+   "movement": "▲316",
+   "model": "NVIDIA-Nemotron-3.5-Lightning-30B-A3B (NVFP4)",
+   "lab": "NVIDIA",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 316
+   }
+  },
+  {
+   "rank": 150,
+   "prev_rank": 448,
+   "movement": "▲298",
+   "model": "Mistral Medium 3.5",
+   "lab": "Mistral",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 298
+   }
+  },
+  {
+   "rank": 220,
+   "prev_rank": 464,
+   "movement": "▲244",
+   "model": "Solar Pro 4",
+   "lab": "Upstage",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 244
+   }
+  },
+  {
+   "rank": 176,
+   "prev_rank": 412,
+   "movement": "▲236",
+   "model": "Inkling-Small",
+   "lab": "Thinking Machines",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 236
+   }
+  },
+  {
+   "rank": 120,
+   "prev_rank": 351,
+   "movement": "▲231",
+   "model": "Gemini 3.5 Flash-Lite",
    "lab": "Google",
    "low_coverage": true,
    "movement_parts": {
     "scores": 0,
-    "entries": -4
+    "entries": 231
    }
   },
   {
-   "rank": 385,
-   "prev_rank": 389,
-   "movement": "▲4",
-   "model": "GPT-4.1 nano (2025-04-14)",
+   "rank": 143,
+   "prev_rank": 322,
+   "movement": "▲179",
+   "model": "MiniMax-M3",
+   "lab": "MiniMax",
+   "low_coverage": true,
+   "movement_parts": {
+    "scores": 0,
+    "entries": 179
+   }
+  },
+  {
+   "rank": 195,
+   "prev_rank": 17,
+   "movement": "▼178",
+   "model": "GPT-6.2 Astra (Max)",
    "lab": "OpenAI",
    "low_coverage": true,
    "movement_parts": {
     "scores": 0,
-    "entries": 4
+    "entries": -178
    }
   },
   {
-   "rank": 122,
-   "prev_rank": 119,
-   "movement": "▼3",
-   "model": "GLM-4.6",
-   "lab": "Z.ai",
+   "rank": 91,
+   "prev_rank": 245,
+   "movement": "▲154",
+   "model": "DeepSeek-V4-Pro (High, 20260813)",
+   "lab": "DeepSeek",
    "low_coverage": true,
    "movement_parts": {
     "scores": 0,
-    "entries": -3
+    "entries": 154
    }
   }
  ]

@@ -1,6 +1,51 @@
 {
- "updated": "2027-01-01",
+ "updated": "2027-01-02",
  "items": [
+  {
+   "date": "2027-01-01",
+   "summary": "Anthropic says it sent Claude chat, project and artifact titles, some page addresses and some mobile location data to fraud-prevention vendor Sift by mistake (titles June 2024 to December 2026 on web and desktop), not full conversations; API and major cloud platforms were not affected. It is deleting the data and auditing vendors.",
+   "source": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider"
+  },
+  {
+   "date": "2027-01-01",
+   "summary": "Google's scheduled end of introductory pricing took effect: Gemini 3.8 Flash and 3.6 Flash list prices doubled, to $1.50 in and $7.50 out per 1M tokens on Google's own API.",
+   "source": "https://ai.google.dev/gemini-api/docs/pricing?authuser=9"
+  },
+  {
+   "date": "2027-01-01",
+   "summary": "China's full draft AI law is open for comment until 29 January; fines reach 10 million yuan, and Article 71 lets Beijing restrict a country's access to Chinese AI in response to discriminatory limits (The Next Web, unofficial translation).",
+   "source": "https://thenextweb.com/news/china-ai-law-draft-full-text-fines-countermeasures"
+  },
+  {
+   "date": "2027-01-01",
+   "summary": "Hakeem Jeffries, incoming US House speaker, told the Financial Times that development of advanced AI models should pause until safety can be assured (Reuters relay).",
+   "source": "https://www.yahoo.com/news/politics/articles/incoming-us-house-speaker-jeffries-183424753.html"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "OpenAI posted a new batch of machine-written mathematics manuscripts to its public repository, including claimed results on Navier-Stokes blow-up, cosmic censorship and the Grand Riemann Hypothesis. They are not peer reviewed (OfficeChai).",
+   "source": "https://officechai.com/ai/openai-ends-2026-with-claims-on-navier-stokes-blowup-cosmic-censorship-and-the-grand-riemann-hypothesis/"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "River AI released River-1-Base, an open-weight base model with 2.66 trillion parameters (52.8B active per token). Benchmarks are the company's own; its page has no safety section.",
+   "source": "https://river.ai/river-1-base"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "Elon Musk said on X that Grok 5 is not restricted for users' AI research; the company's use policy still bars building Grok-related products that compete with it, in wording the report calls unclear (The Next Web).",
+   "source": "https://thenextweb.com/news/musk-grok-5-not-nerfed-ai-research-rules-ban-rivals"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "Anthropic disabled a second undisclosed device-checking component in its desktop apps, Glistening Summit, which Axios reports could fingerprint machines (via StockAnalysis).",
+   "source": "https://stockanalysis.com/news/anthropic-claude-second-hidden-tracking-tool/"
+  },
+  {
+   "date": "2026-12-31",
+   "summary": "At least 18 banks in six European countries had restricted online services over two weeks; Italy's government points to AI-driven attacks, but no authority links the disruptions to one cause (The Record).",
+   "source": "https://therecord.media/european-banks-shut-online-services-amid-ai-fears"
+  },
   {
    "date": "2026-12-31",
    "summary": "SpaceXAI released a beta of Grok 5, a 1.8-trillion-parameter looped transformer, at $2/$6 per 1M tokens (half off during the beta). Access is by application; a full model card is promised later.",
